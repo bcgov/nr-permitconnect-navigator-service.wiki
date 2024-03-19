@@ -1,28 +1,14 @@
 # Product Roadmap
 
-## v0.1.0 - Pilot - Basic Navigator Case Management
+## v0.1.0 - MVP - Basic Navigator Case Management
 
-* [x] OIDC Authentication support
-  * [x] IDIR and (nominal) Basic BCeID authentication support
-  * [x] Simple home page
-* [x] Pull from CHEFS form and list view
-  * [x] Load into database
-  * [x] List submissions
-  * [x] Filter submissions, simple search
-  * [x] Link to edit page
+* [x] OIDC Authentication support for IDIR and (nominal) Basic BCeID
+* [x] Populate and list SHAS submission data from CHEFS
 * [x] Edit a submission
-  * [x] Incorporate LoVs; calendar picker; validation
-* [x] Files tab
-  * [x] Upload and display; link to COMS
-* [x] Notes tab
-  * [x] List
-  * [ ] Add a new note
-* [x] Permits tab
-  * [x] List
-  * [x] Add a new permit
-  * [x] Edit existing permit
-* [x] Statistics tab
-* [ ] Production preparation (tech debt/tests/prod object store/keycloak roles)
+* [x] Upload and display files with COMS
+* [x] Add and list notes
+* [x] Add, update, and list permits
+* [x] Submission statistics view
 
 ## v0.2.0 - Improve work management
 
