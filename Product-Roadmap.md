@@ -12,23 +12,22 @@
 
 ## v0.2.0 - Improve work management
 
-* [ ] Handle Enquiries
-* [ ] Initial Product Roadmap communication
-* [ ] Additional communication capabilities
-* [ ] Bring Forward capabilities
-* [ ] Potential write to ATS
+* [x] Initial Product Roadmap communication
+* [x] Bring Forward capabilities
+* [x] Edit/Delete notes - audit
 
 ## v0.3.0 - Improve Intake
 
 * [ ] SHAS/CHEFS into PCNS
-* [ ] Initial map
-* [ ] Some event-based notifications
-* [ ] Edit/Delete notes - audit
-* [ ] Permit Roadmap improvements
+* [ ] Initial map in the intake form
+* [ ] Handle Enquiries
+* [ ] Write to ATS
+* [ ] User Management
 
 ## v0.4.0 - TBD 
 
-* [ ] Integrate with work from Integrated Data team
+* [ ] Integrate with work from Data Hub
+* [ ] Client management
 
 
 
