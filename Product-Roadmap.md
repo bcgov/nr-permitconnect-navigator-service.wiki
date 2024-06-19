@@ -21,11 +21,16 @@
 * [ ] SHAS/CHEFS into PCNS
 * [ ] Initial map in the intake form
 * [ ] Handle Enquiries
+
+## v0.4.0 - ATS, User Management, Intake improvements 
+
 * [ ] Write to ATS
 * [ ] User Management
+* [ ] Simple map on intake
+* [ ] Initial proponent views of submissions
+* [ ] Initial status tracker
 
-## v0.4.0 - TBD 
-
+## v0.5.0 TBD
 * [ ] Integrate with work from Data Hub
 * [ ] Client management
 
