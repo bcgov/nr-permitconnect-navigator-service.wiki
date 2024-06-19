@@ -16,7 +16,7 @@
 * [x] Bring Forward capabilities
 * [x] Edit/Delete notes - audit
 
-## v0.3.0 - Improve Intake
+## v0.3.0 - Add Intake to PCNS
 
 * [ ] SHAS/CHEFS into PCNS
 * [ ] Handle Enquiries
