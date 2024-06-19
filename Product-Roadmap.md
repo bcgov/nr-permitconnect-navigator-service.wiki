@@ -20,6 +20,7 @@
 
 * [ ] SHAS/CHEFS into PCNS
 * [ ] Handle Enquiries
+* [ ] Improved Information, Permit and File tabs for Navigators
 
 ## v0.4.0 - ATS, User Management, Intake improvements 
 
