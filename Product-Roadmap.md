@@ -20,6 +20,7 @@
 
 * [ ] SHAS/CHEFS into PCNS
 * [ ] Handle Enquiries
+* [ ] Initial proponent views of submissions
 * [ ] Improved Information, Permit and File tabs for Navigators
 
 ## v0.4.0 - ATS, User Management, Intake improvements 
@@ -27,7 +28,7 @@
 * [ ] Write to ATS
 * [ ] User Management
 * [ ] Simple map on intake
-* [ ] Initial proponent views of submissions
+* [ ] Initial proponent views of permits
 * [ ] Initial status tracker
 
 ## v0.5.0 TBD
