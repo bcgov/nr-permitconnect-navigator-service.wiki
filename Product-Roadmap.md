@@ -19,7 +19,6 @@
 ## v0.3.0 - Improve Intake
 
 * [ ] SHAS/CHEFS into PCNS
-* [ ] Initial map in the intake form
 * [ ] Handle Enquiries
 
 ## v0.4.0 - ATS, User Management, Intake improvements 
