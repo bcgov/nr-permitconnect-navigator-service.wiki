@@ -25,15 +25,18 @@
 
 ## v0.4.0 - ATS, User Management, Intake improvements 
 
-* [ ] Write to ATS
-* [ ] User Management
+* [ ] Read Client and Read/Write Client and Enquiry to ATS
 * [ ] Simple map on intake
+* [ ] Intake Help and Assistance flow
+* [ ] User Management
+* [ ] RBAC flow
 * [ ] Initial proponent views of permits
 * [ ] Initial status tracker
 
 ## v0.5.0 TBD
 * [ ] Integrate with work from Data Hub
 * [ ] Client management
+* [ ] Proponent add information after intake - Files and/or Permit Applications
 
 
 
