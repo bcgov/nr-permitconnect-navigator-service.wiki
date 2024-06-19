@@ -10,7 +10,7 @@
 * [x] Add, update, and list permits
 * [x] Submission statistics view
 
-## v0.2.0 - Improve work management
+## v0.2.0 - Improve work management (release bundled with v0.3.0)
 
 * [x] Initial Product Roadmap communication
 * [x] Bring Forward capabilities
