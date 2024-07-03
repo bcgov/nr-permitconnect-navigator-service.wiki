@@ -19,16 +19,16 @@
 
 ## v0.3.0 - Add Intake to PCNS
 
-* [ ] SHAS/CHEFS into PCNS
-* [ ] Handle Enquiries
-* [ ] Initial proponent views of submissions
-* [ ] Improved Information, Permit and File tabs for Navigators
+* [x] SHAS/CHEFS into PCNS
+* [x] Handle Enquiries
+* [x] Initial proponent views of submissions
+* [x] Improved Information, Permit and File tabs for Navigators
+* [x] Simple map on intake
+* [x] Intake Help and Assistance flow
 
 ## v0.4.0 - ATS, User Management, Intake improvements 
 
 * [ ] Read Client and Read/Write Client and Enquiry to ATS
-* [ ] Simple map on intake
-* [ ] Intake Help and Assistance flow
 * [ ] User Management
 * [ ] RBAC flow
 * [ ] Initial proponent views of permits
