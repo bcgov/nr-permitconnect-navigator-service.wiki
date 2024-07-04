@@ -5,6 +5,7 @@ This page outlines the general architecture and design principles of the Permit 
 -	[Infrastructure](#Infrastructure)
 -	[Database design](#Database-design)
 -	[Code Design](#Code-Design)
+-       [Security and Rule-based Access Controls](#Security-and-Rule-based-Access-Controls)
 
 ## Infrastructure
 
@@ -130,8 +131,8 @@ A scope is an optional suffix to a permission. This can be used to define a subs
 The following is a list of currently identified scopes required and their use:
 
 * `self`
-** filters results to resources created by current user id
-** ideally accomplished by modifying the database query instead of filtering the full data set
+- filters results to resources created by current user id
+- ideally accomplished by modifying the database query instead of filtering the full data set
 
 More scopes may be added in the future.
 
