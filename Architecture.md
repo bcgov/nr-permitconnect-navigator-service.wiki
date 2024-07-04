@@ -38,9 +38,13 @@ We use a generic audit schema table to track any update and delete operations do
 
 ## Code Design
 
+The code structure in PCNS follows a simple, layered structure following best practice recommendations from Express, Node, ES6, and Typescript coding styles and utilize Eslint and Prettier to enforce those recommendations.
+
 ### Organization – Backend
 
-The code structure in PCNS follows a simple, layered structure following best practice recommendations from Express, Node, ES6, and Typescript coding styles. The application has the following discrete layers:
+The backend is an ExpressJs application managing a PostgresDB. We utilize the KnexJs package for database migration management and configuration and PrismaJs for database object-relation management.
+
+The codebase has the following discrete layers:
 
 | Layer | Purpose |
 | ----- | ----- |
@@ -61,3 +65,18 @@ PCNS middleware focuses on ensuring that the appropriate business logic filters 
 2.	Permission and authorization checks
 3.	Any remaining middleware hooks before invoking the controller
 
+### Organization – Frontend
+
+The frontend utilizes the VueJs framework to build the user interface, using Typescript. We utilize several library packages with this framework that shape the structure of our frontend. 
+
+The following is a partial list of important packages used in the frontend:
+
+| Package | Purpose |
+| ----- | ----- |
+| Axios | Library for making HTTP requests |
+| Pinia | State management framework for VueJs |
+| Primevue | Vue component and template library |
+| Vite | Javascript bundler, hot-module replacement capabilities |
+| Vitest | Javascript unit testing framework |
+| Vue-router | Client-side routing library for VueJs |
+| Vue-test-utils | VueJs unit test utility library |
