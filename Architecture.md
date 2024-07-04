@@ -20,13 +20,6 @@ The PostgreSQL database is written and handled via managed, code-first migration
 
 PCNS is a has a mono-repository architecture containing both a frontend and backend. The following figures depict the database schema structure as of July 2024.
 
-Team to describe the architecture...
-role management/trust boundaries
-Authentication
-Auditing and Logging; notifications
-Flow of data
-Security controls; encryption areas and methods
-
 ![image](https://github.com/bcgov/nr-permitconnect-navigator-service/assets/29000578/0d37e371-c73a-49dd-9e00-60024eb86e6b)
 
 __Figure 2 – The public schema for a PCNS database__
@@ -83,3 +76,73 @@ The following is a partial list of important packages used in the frontend:
 | Vitest | Javascript unit testing framework |
 | Vue-router | Client-side routing library for VueJs |
 | Vue-test-utils | VueJs unit test utility library |
+
+## Security and Rule-based Access Controls
+
+**Note: Currently under proposal status**
+
+### SSO Roles
+
+SSO Roles will have the following structure: `{initiative}.{user_type}`
+
+Examples
+* housing.admin
+* housing.navigator
+* housing.supervisor
+* pcns.developer
+* pcns.proponent
+
+From this we can differentiate between initiative specific roles, and application wide roles. Where `housing` is an example of a initiative specific role and `pcns` is an application wide role. There is no guarantee that a housing navigator will also be a navigator for a new initiative. But we can guarantee that a developer is an application wide developer, and a proponent is an application wide proponent.
+
+### Resources
+
+The following is a list of currently known resource types within the application as of July 4th, 2024. These are not restricted to DB tables, and can include possible separation of concerns within the application. Resources are subject to update.
+
+- `document`
+- `enquiry`
+- `note`
+- `permit`
+- `roadmap`
+- `sso`
+- `submission`
+- `user`
+
+The following resources are application concerns in addition to the above.
+
+- `navigation`
+- `testing`
+
+### Actions 
+
+These are defined actions that a piece of data may undergo. They are as follows:
+
+- `create`
+- `read`
+- `update`
+- `delete`
+
+There may be additional actions added in the future and are not limited to CRUD operations.
+
+### Scopes 
+
+A scope is an optional suffix to a permission. This can be used to define a subset of the resource the permission is allowed to access. If a scope is not defined for a permission it defaults to all resource access.
+
+The following is a list of currently identified scopes required and their use:
+
+* `self`
+** filters results to resources created by current user id
+** ideally accomplished by modifying the database query instead of filtering the full data set
+
+More scopes may be added in the future.
+
+### Permissions
+
+A permission is a grouping of an initiative, user type, resource, action, and an optional scope. Action is not required to be a CRUD operation. A piece of data may have the following permission:
+
+| initiative | user_type | resource   | action | scope |
+|------------|-----------|------------|--------|-------|
+| housing    | navigator | submission | read   |       |
+| housing    | proponent | submission | read   | self  |
+|            |           |            |        |       |
+
+In this case, a housing initiative's navigator may read all submission resources. And a housing initiative's proponent may read only their own submissions.
