@@ -5,7 +5,7 @@ This page outlines the general architecture and design principles of the Permit 
 - [Infrastructure](#Infrastructure)
 - [Database design](#Database-design)
 - [Code Design](#Code-Design)
-- [Security and Rule-based Access Controls](#Security-and-Rule-based-Access-Controls)
+- [Security and Role-based Access Controls](#Security-and-Role-based-Access-Controls)
 
 ## Infrastructure
 
@@ -31,7 +31,7 @@ The database tracks activities, initiatives, enquiries, permits, submissions, us
 
 __Figure 3 – The audit schema for a PCNS database__
 
-We use a generic audit schema table to track any update and delete operations done on the database. This table is only modified by database via table triggers, and is not normally accessible by the COMS application itself. This should meet most general security, tracking and auditing requirements.
+We use a generic audit schema table to track any update and delete operations done on the database. This table is only modified by database via table triggers, and is not normally accessible by the PCNS application itself. This should meet most general security, tracking and auditing requirements.
 
 ## Code Design
 
@@ -78,7 +78,7 @@ The following is a partial list of important packages used in the frontend:
 | Vue-router | Client-side routing library for VueJs |
 | Vue-test-utils | VueJs unit test utility library |
 
-## Security and Rule-based Access Controls
+## Security and Role-based Access Controls
 
 **Note: Currently under proposal status**
 
