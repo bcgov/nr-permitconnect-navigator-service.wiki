@@ -78,7 +78,7 @@ The following is a partial list of important packages used in the frontend:
 | Vue-router | Client-side routing library for VueJs |
 | Vue-test-utils | VueJs unit test utility library |
 
-## Security and Role-based Access Controls
+# Security and Role-based Access Controls
 
 **Note: Currently under proposal status**
 
