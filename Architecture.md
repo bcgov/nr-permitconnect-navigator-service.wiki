@@ -31,7 +31,7 @@ The database tracks activities, initiatives, enquiries, permits, submissions, us
 
 __Figure 3 – The audit schema for a PCNS database__
 
-We use a generic audit schema table to track any update and delete operations done on the database. This table is only modified by database via table triggers, and is not normally accessible by the PCNS application itself. This should meet most general security, tracking and auditing requirements.
+We use a generic audit schema table to track any update and delete operations done on the database. This table is only modified by database via table triggers, and is not accessible by the PCNS application itself. This meets most general security, tracking and auditing requirements.
 
 ## Code Design
 
@@ -52,7 +52,7 @@ The codebase has the following discrete layers:
 | Services | Contains logic for interacting with the Database, COMS API, or other external APIs for specific tasks |
 | Validators | Contains logic which examines and enforces incoming request shapes and patterns |
 
-Each layer is designed to focus on one specific aspect of business logic. Calls between layers are designed to be deliberate, scoped, and contained. This hopefully makes it easier to tell what each piece of code is doing and what it depends on. For example, the validation layer sits between the routes and controllers. It ensures that incoming network calls are properly formatted before proceeding with execution.
+Each layer is designed to focus on one specific aspect of business logic. Calls between layers are designed to be deliberate, scoped, and contained. This makes it easier to tell what each piece of code is doing and what it depends on. For example, the validation layer sits between the routes and controllers. It ensures that incoming network calls are properly formatted before proceeding with execution.
 
 __Middleware__
 
