@@ -5,7 +5,6 @@
   - [Storage Provision](#storage-provision)
   - [Backup Management](#backup-management)
     - [Network Policies](#network-policies)
-    - [Build](#build)
     - [Deploy](#deploy)
     - [Updating the CronJob](#updating-the-cronjob)
     - [Deleting the CronJob](#deleting-the-cronjob)
