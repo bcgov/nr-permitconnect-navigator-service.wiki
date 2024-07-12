@@ -104,7 +104,6 @@ oc process \
 
 Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 7 daily backups, 8 weekly backups, and 3 monthly backups. This is a continuous rolling window as shown below:
 
-![Rolling Retention Diagram](images/retention-diagram.jpg)
 **Figure 3 - Rolling Retention Schedule Diagram**
 
 With this schedule, we will be retaining at minimum the state of the database 90 days ago, and at most 119 days ago (4 months, or 120 days minus 1). We will also have more frequent resolution for recent database backups coming from the daily and weekly backups.
