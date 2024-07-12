@@ -344,5 +344,6 @@ The developer role will not be included in the database `permission` table. Inst
 ## Future considerations
 
 - Could we implement policy inheritance? This would allow easily setting up different policies with the same permissions sets but with different scopings.
+- The middleware db call to gather all the permissions is kind of expensive. We have a small user base currently, it's fine. But if this grows, we will need to watch out. There is a potential way around this, although kinda complicated? We can spin up our own keycloak instance in a namespace. This would allow us much more control than the standard realm gives us. Then we can physically attach permissions and scopes together in keycloak, instead of the db, and it will all be reflected in the jwt. No more db call required.
 
 ## Questions
