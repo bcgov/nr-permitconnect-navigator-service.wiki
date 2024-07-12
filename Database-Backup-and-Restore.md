@@ -6,6 +6,7 @@
   - [Backup Management](#backup-management)
     - [Network Policies](#network-policies)
     - [Deploy](#deploy)
+    - [Updating the Backup Container Version](#-updating-the-backup-container-version)
     - [Updating the CronJob](#updating-the-cronjob)
     - [Deleting the CronJob](#deleting-the-cronjob)
     - [Manual Run](#manual-run)
