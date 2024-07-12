@@ -108,13 +108,13 @@ Note that for the purposes of our backup retention policy, we have elected to ha
 
 With this schedule, we will be retaining at minimum the state of the database 90 days ago, and at most 119 days ago (4 months, or 120 days minus 1). We will also have more frequent resolution for recent database backups coming from the daily and weekly backups.
 
-#### Updating the CronJob
+#### Updating the Backup Container Version
 
 ```txt
 Change the version to the latest release in backup-postgres yaml and save:
 https://console.apps.silver.devops.gov.bc.ca/k8s/ns/d9d78e-<env>/cronjobs/backup-postgres/yaml
 ```
-OR
+#### Updating the CronJob
 
 In the event the CronJob parameters need to be updated, you will not be able to just oc apply and edit the existing CronJob object due to an int32 parsing error. Instead, you will need to know which part of the cronjob manifest you are intending on patching over. For example, if you want to pause/suspend an existing cronjob, you could run the following:
 
