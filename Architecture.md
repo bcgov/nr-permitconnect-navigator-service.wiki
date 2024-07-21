@@ -285,19 +285,20 @@ The following is a list of currently known actions within the application. These
     1. User roles will be obtained from the decoded JWT which is injected into the `currentUser` object within the request.
     1. Roles filtered to where there is a matching initiative. Recall SSO roles are in the form of `{initiative}.{user_type}`.
     1. Split filtered result into separate initiative and user type arrays.
-    1. A database query is executed to get a full relation of each roles policies and their permissions - this is untested pseudocode
+    1. A database query is executed to get a full relation of each roles policies and their permissions
 
     ```sql
-    select role.initiative, role.user_type, policy.name, scope.name, resource.name, action.name
-        from role
-        join role_policy on role_policy.roleId = role.roleId
-        join policy on policy.policyId = role_policy.policy_id
-        join scope on policy.scopeId = scope.scopeId
-        join policy_permission on policy_permission.policyId = policy.policyId
-        join permission on permission.permissionId = policy_permission.policyId
-        join resource on resource.resourceId = permission.resourceId
-        join action on action.actionId = permission.resourceId
-        where role.initiative = initiative and role.user_type = user_type and resource.name = resource and action.name = action
+    select initiative.label as initiative_name, role.user_type, policy.name as policy_name, scope.name as scope_name, resource.name as resource_name, action.name as action_name
+    from yars.role
+    inner join public.initiative on yars.role.initiative_id = public.initiative.initiative_id
+    inner join yars.role_policy on yars.role_policy.role_id = yars.role.role_id
+    inner join yars.policy on yars.policy.policy_id = yars.role_policy.policy_id
+    left join yars.scope on yars.policy.scope_id = yars.scope.scope_id
+    inner join yars.policy_permission on yars.policy_permission.policy_id = yars.policy.policy_id
+    inner join yars.permission on yars.permission.permission_id = yars.policy_permission.permission_id
+    inner join yars.resource on resource.resource_id = yars.permission.resource_id
+    inner join yars.action on yars.action.action_id = yars.permission.action_id
+    where yars.role.initiative_id = initiative_id and yars.role.user_type = user_type and yars.resource.name = resource and yars.action.name = action
     ```
 
      If not found, return a 403 Forbidden error. If found then we know the user has the required permission, inject the `scope.name` into the request if it exists, and continue stack. While extremely unlikely, this is an additive system, so multiple permissions could be found. In this event inject the most permissive scope.
