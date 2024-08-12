@@ -85,17 +85,17 @@ The following is a partial list of important packages used in the frontend:
 ![yarsschema](https://github.com/user-attachments/assets/9083a104-d440-4c82-9ee0-7e6c74330728)
 **Audit columns removed from image for readability**
 
-### Groups
+## Groups
 
-Users can belong to one or many groups. A group is associated with a specific initiative. A group is defined by its associated roles, which further dictate the exact policies & permission sets a user may have. 
+Users can belong to one or many groups. A group is associated with a specific initiative. A group is defined by its associated roles, which further dictate the exact policies & permission sets a user may have. User are tracked by their SSO identity ID, and user to group associations are kept in the `identity_group` table.
 
 ## Roles
 
-Roles are a collection of one to many policies. 
+Roles are defined by a unique name. Roles are a collection of zero to many policies. 
 
 ## Policy
 
-A policy is a unique set of an Action and a Resource. This defines a specific permission that will be granted in the application. Policies may have additional modifiers, called Attributes, which further define how a resource is acted upon.
+A policy is a unique set of an Action and a Resource. This defines a specific permission that will be granted to a user in the application. Policies may have additional modifiers, called Attributes, which further define how a resource is acted upon.
 
 ## Resources
 
