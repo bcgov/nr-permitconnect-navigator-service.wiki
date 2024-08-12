@@ -80,55 +80,22 @@ The following is a partial list of important packages used in the frontend:
 
 # Security and Role-based Access Controls
 
-**Note: Currently under proposal status**
-
 ## Database schema
 
-![pcns_rbac drawio](https://github.com/bcgov/nr-permitconnect-navigator-service/assets/145603627/870b674a-ca81-41bf-9774-a12652c9af71)
+![yarsschema](https://github.com/user-attachments/assets/9083a104-d440-4c82-9ee0-7e6c74330728)
+**Audit columns removed from image for readability**
 
-## SSO Roles
+### Groups
 
-Role are setup in the BCGov Common Hosted Single Sign-On. But for our purposes we will also be creating a matching entry in the database in order to properly link roles to their associated policies.
+Users can belong to one or many groups. A group is associated with a specific initiative. A group is defined by its associated roles, which further dictate the exact policies & permission sets a user may have. 
 
-### Current roles
+## Roles
 
-- `PCNS_ADMIN`
-- `PCNS_DEVELOPER`
-- `PCNS_NAVIGATOR`
-- `PCNS_PROPONENT`
-- `PCNS_SUPERVISOR`
+Roles are a collection of one to many policies. 
 
-### Proposed roles
+## Policy
 
-Using an **{initiative}.{user_type}** structure  
-
-- `housing.admin`
-- `housing.navigator`
-- `housing.supervisor`
-- `pcns.developer`
-- `pcns.proponent`
-
-From this we can differentiate between initiative specific roles, and application wide roles. There is no guarantee that a housing navigator will also be a navigator for a new initiative. But we can guarantee that a developer is an application wide developer, and a proponent is an application wide proponent.
-
-## Policies
-
-Policies are a collection of permissions. Roles can be given one or more policies to determine the roles overall permissions.
-
-## Scopes
-
-A scope is an optional limiter to a policy. This can be used to define a subset of the resource the assigned permissions are allowed to access. If a scope is not defined for a policy it defaults to all resource access.
-
-**Why are scopes needed?** Multiple roles may require access to the same resource and action, for instance navigators and proponents will both require submission/read. But proponents should only ever be able to view submissions they themselves have submitted. Therefore a method of filtering result was required.
-
-The following is a list of currently identified scopes required and their use:
-
-- `self`
-  - filters results to resources created by current user id
-  - ideally accomplished by modifying the database query instead of filtering the full data set
-
-## Permission
-
-A permission is a combination of a **resource** and **action**. A permission is linked to one or more policies to determine the permission set the policy is allowed to do within the application.
+A policy is a unique set of an Action and a Resource. This defines a specific permission that will be granted in the application. Policies may have additional modifiers, called Attributes, which further define how a resource is acted upon.
 
 ## Resources
 
@@ -145,11 +112,6 @@ The following is a list of currently known resources within the application. The
 - `submission`
 - `user`
 
-### Application concerns
-
-- `navigation`
-- `testing`
-
 ## Known actions
 
 The following is a list of currently known actions within the application. These are derived from the existing API requests and application concerns.
@@ -157,62 +119,51 @@ The following is a list of currently known actions within the application. These
 - `create`
 - `delete`
 - `read`
-- `roleoverride`
 - `update`
+
+## Attribute
+
+An attribute is an optional modifier for a policy. They can apply globally to all groups, or act specifically against a group. These are simply strings that the application will have to take into account accordingly. The primary use of an attribute is defining the scope of a resource a group can access (eg: only access resources created by current user vs access to all resources), but they could be used for just about anything.
 
 ## Database
 
 ### New tables
 
-| **role**   |                   |
+| **group**  |                   |
 |--------|-----------------------|
-| PK     | roleId: int           |
-|        | initiative: text      |
-|        | user_type: text       |
+| PK     | group_id: int           |
+| FK     | initiative_id: uuid |
+|        | name : text       |
+|        | description : text |
 |        | created_by: text      |
 |        | created_at: timestamp |
 |        | updated_by: text      |
 |        | updated_at: timestamp |
-| UNIQUE | initiative, user_type |
+| UNIQUE | group_id, initiative_id|
 
-| **policy**   |                 |
+| **role**   |                 |
 |--------|-----------------------|
-| PK     | policyId: int         |
-| FK     | scopeId: int          |
+| PK     | role_id: int         |
 |        | name: text            |
-|        | description: text     |
 |        | created_by: text      |
 |        | created_at: timestamp |
 |        | updated_by: text      |
 |        | updated_at: timestamp |
 | UNIQUE | name                  |
 
-| **scope**   |                  |
+| **policy**   |                  |
 |--------|-----------------------|
-| PK     | scopeId: int          |
-|        | name: text            |
-|        | description: text     |
+| PK     | policy_id: int          |
+| FK     | resource_id: int          |
+| FK     | action_id: int          |
 |        | created_by: text      |
 |        | created_at: timestamp |
 |        | updated_by: text      |
 |        | updated_at: timestamp |
-| UNIQUE | name                  |
-
-| **permission**   |             |
-|--------|-----------------------|
-| PK     | permissionId: int     |
-| FK     | resourceId: int       |
-| FK     | actionId: int         |
-|        | description: text     |
-|        | created_by: text      |
-|        | created_at: timestamp |
-|        | updated_by: text      |
-|        | updated_at: timestamp |
-| UNIQUE | resourceId, actionId  |
 
 | **resource**   |               |
 |--------|-----------------------|
-| PK     | resourceId: int       |
+| PK     | resource_id: int       |
 |        | name: text            |
 |        | created_by: text      |
 |        | created_at: timestamp |
@@ -222,7 +173,7 @@ The following is a list of currently known actions within the application. These
 
 | **action**   |                 |
 |--------|-----------------------|
-| PK     | actionId: int         |
+| PK     | action_id: int         |
 |        | name: text            |
 |        | created_by: text      |
 |        | created_at: timestamp |
@@ -230,121 +181,112 @@ The following is a list of currently known actions within the application. These
 |        | updated_at: timestamp |
 | UNIQUE | name                  |
 
-| **role_policy**   |            |
+| **attribute**   |                 |
 |--------|-----------------------|
-| PK     | role_policy_id: int   |
-| FK     | roleId: int           |
-| FK     | policyId: int         |
+| PK     | attribute_id: int         |
+|        | name: text            |
+|        | description: text            |
 |        | created_by: text      |
 |        | created_at: timestamp |
 |        | updated_by: text      |
 |        | updated_at: timestamp |
-| UNIQUE | roleId, policyId      |
+| UNIQUE | name                  |
 
-| **policy_permission**   |          |
+| **identity_group**   |          |
 |--------|---------------------------|
-| PK     | policy_permission_id: int |
-| FK     | policyId: int             |
-| FK     | permissionId: int         |
+| FK     | identity_id: int             |
+| FK     | group_id: int         |
 |        | created_by: text          |
 |        | created_at: timestamp     |
 |        | updated_by: text          |
 |        | updated_at: timestamp     |
-| UNIQUE | policyId, permissionId    |
+| UNIQUE | identity_id, group_id |
+
+| **group_role**   |            |
+|--------|-----------------------|
+| FK     | group_id: int           |
+| FK     | role_id: int         |
+|        | created_by: text      |
+|        | created_at: timestamp |
+|        | updated_by: text      |
+|        | updated_at: timestamp |
+| UNIQUE | group_id, role_id      |
+
+| **role_policy**   |            |
+|--------|-----------------------|
+| FK     | role_id: int           |
+| FK     | policy_id: int         |
+|        | created_by: text      |
+|        | created_at: timestamp |
+|        | updated_by: text      |
+|        | updated_at: timestamp |
+| UNIQUE | role_id, policy_id  |
+
+| **policy_attribute**   |          |
+|--------|---------------------------|
+| FK     | policy_id: int             |
+| FK     | attribute_id: int         |
+|        | created_by: text          |
+|        | created_at: timestamp     |
+|        | updated_by: text          |
+|        | updated_at: timestamp     |
+| UNIQUE | policy_id, attribute_id |
+
+| **attribute_group**   |          |
+|--------|---------------------------|
+| FK     | attribute_id: int             |
+| FK     | group_id: int         |
+|        | created_by: text          |
+|        | created_at: timestamp     |
+|        | updated_by: text          |
+|        | updated_at: timestamp     |
+| UNIQUE | attribute_id, group_id |
 
 ## Implementation
 
 ### Backend
 
 1. Database
-    1. Migration written which adds the above noted tables as designed
-    1. Initial data seeded
-
-1. New types
-
-    ```ts
-    type Permission {
-      initiative: string;
-      userType: string;
-      policyName: string;
-      scopeName?: string;
-      resourceName: string;
-      actionName: string;
-    }
-    ```
-
-    ```ts
-    type Scope {
-      name: string
-      userId?: string
-    }
-    ```
+    1. Knex migration written which adds the above noted tables as designed
+    1. Knex migration to seed initial groups, roles, policies, resources, actions, and attributes, and correctly link together
+    1. The migration will include a database view to easily view all associates (excluding attributes)
+    1. An initial seed containing developers roles which is run automatically on all PR deployments
 
 1. API Middleware
-    1. Rename existing `hasAccess` API middleware to `hasPermission` and adjust functionality. New implementation will return an async function taking three parameters, `initiative: string`, `resource: string`, and `action: string`. These will come from enums. Possible string can be replaced with an appropriate enum type. Scope is not required here.
-    1. User roles will be obtained from the decoded JWT which is injected into the `currentUser` object within the request.
-    1. Roles filtered to where there is a matching initiative. Recall SSO roles are in the form of `{initiative}.{user_type}`.
-    1. Split filtered result into separate initiative and user type arrays.
-    1. A database query is executed to get a full relation of each roles policies and their permissions
+    1. Two new middlewares will be created: `hasAuthorization` and `hasAccess`.
+    1. `hasAuthorization` will take two parameters, `resource` and `action`. The middleware has 3 primary responsibilities
+        1. To ensure a user without a role is granted the default role
+        1. To ensure the requesting user has a policy set matching the requested parameters
+        1. Inject the attributes associated to any matching policies into the request
+    1. `hasAccess` will take one parameter, being a route parameter of some kind (eg: `submissionId`). The middleware has 1 responsibility
+        1. To check if the attributes found in `hasAuthorization` contain resource access scoping. If so then this middleware will ensure that the requesting user created the resource in question.
 
-    ```sql
-    select initiative.label as initiative_name, role.user_type, policy.name as policy_name, scope.name as scope_name, resource.name as resource_name, action.name as action_name
-    from yars.role
-    inner join public.initiative on yars.role.initiative_id = public.initiative.initiative_id
-    inner join yars.role_policy on yars.role_policy.role_id = yars.role.role_id
-    inner join yars.policy on yars.policy.policy_id = yars.role_policy.policy_id
-    left join yars.scope on yars.policy.scope_id = yars.scope.scope_id
-    inner join yars.policy_permission on yars.policy_permission.policy_id = yars.policy.policy_id
-    inner join yars.permission on yars.permission.permission_id = yars.policy_permission.permission_id
-    inner join yars.resource on resource.resource_id = yars.permission.resource_id
-    inner join yars.action on yars.action.action_id = yars.permission.action_id
-    where yars.role.initiative_id = initiative_id and yars.role.user_type = user_type and yars.resource.name = resource and yars.action.name = action
-    ```
-
-     If not found, return a 403 Forbidden error. If found then we know the user has the required permission, inject the `scope.name` into the request if it exists, and continue stack. While extremely unlikely, this is an additive system, so multiple permissions could be found. In this event inject the most permissive scope.
-    1. `hasPermission` middleware will need to be added appropriately throughout all routing
 1. Controller layer
-    1. Unfortunately there is no straight forward approach to handling scopes. Developers will have to be cognizant of which routes may or may not have scoped access. In the event a scope may be present, the controller should retrieve it from the request, and create an appropriate `Scope` object passed as a parameter to the service layer.
+    1. Unfortunately there is no straight forward approach to handling attributes. Developers will have to be cognizant of which routes may or may not require attributes.
 1. Service layer
-    1. Any functions that may have scope present should be modified to take an additional optional parameter, `scope?: Scope`
+    1. Any service calls that may require resource scoping should be passed the scope from the controller.
     1. This scope should then be used to determine the correct database query to be used on the resource.
     1. Appropriate response will be returned to the controller.
 1. New endpoints
-    1. `/permission`
+    1. `/permissions`
         - Authenticated endpoint
         - Returns a list of permissions for the authenticated user
-        - Obtains the users SSO roles from the decoded JWT
-        - Executes a database query returning all permissions found where matching initiative and user type
 
 ### Frontend
 
-1. `permissionStore`
-    1. A new store to be created. This will store the full list of user permissions
+1. `authzStore`
+    1. A new store to be created. This will store the full list of user permissions obtained from the new `/permissions` endpoint, as well as front end navigation permission
     1. Provides a computed getter function to check if a user has the requested permission
-        - `can: computed(() => (initiative: string, resource: string, action: string) => state.permissions.value.find( x => x.initiative === initiative && x.resource === resource && x.action === action) !== -1);`
-    1. Possible string can be replaced with an appropriate enum type
+        - `can: computed(() => (initiative: Initiative, resource: Resource, action: Action, group?: GroupName) =>`
 1. Log in
-    1. Upon a user logging in, an api call should be made to the new `/permission` endpoint to obtain the appropriate front end permission set
-    1. This result will be stored in the new `permissionStore`
+    1. Upon a user logging in, an api call should be made to the new `/permissions` endpoint to obtain the appropriate front end permission set
+    1. This result will be stored in the new `authzStore`
 1. Checking permissions
-    1. Using the permissionStore, you can  check if a user has the necessary permission via `permissionStore.can(initiative, resource, action)`
+    1. Using the authzStore, you can check if a user has the necessary permission via `authzStore.can(initiative, resource, action, group?: GroupName)`
 1. Updating permissions
     1. At this time we are not concerned about real time permission updates
-    1. We could potentially query the `/permission` endpoint on token refresh and store the new set in the `permissionStore`. Any changes should then propogate automatically via the computed function.
+    1. We could potentially query the `/permissions` endpoint on token refresh and store the new set in the `authzStore`. Any changes should then propagate automatically via the computed function.
 
 ### Dealing with the developer role
 
-The developer role will not be included in the database `permission` table. Instead the front and back end authorization checks will check the JWT for the developer role. If present the action will automatically be allowed.
-
-## Initial permissions
-
-| initiative | user_type | resource   | action | scope |
-|------------|-----------|------------|--------|-------|
-| housing    | admin     | document   | read   |       |
-
-## Future considerations
-
-- Could we implement policy inheritance? This would allow easily setting up different policies with the same permissions sets but with different scopings.
-- The middleware db call to gather all the permissions is kind of expensive. We have a small user base currently, it's fine. But if this grows, we will need to watch out. There is a potential way around this, although kinda complicated? We can spin up our own keycloak instance in a namespace. This would allow us much more control than the standard realm gives us. Then we can physically attach permissions and scopes together in keycloak, instead of the db, and it will all be reflected in the jwt. No more db call required.
-
-## Questions
+The developer role will not be included in the database `permission` table. Instead the front and back end authorization checks will check the users groups for the developer role. If present the action will automatically be allowed.
