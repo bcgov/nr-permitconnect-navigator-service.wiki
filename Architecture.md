@@ -253,9 +253,9 @@ An attribute is an optional modifier for a policy. They can apply globally to al
     1. An initial seed containing developers roles which is run automatically on all PR deployments
 
 1. API Middleware
-    1. Two new middlewares will be created: `hasAuthorization` and `hasAccess`.
-    1. `hasAuthorization` will take two parameters, `resource` and `action`. The middleware has 3 primary responsibilities
-        1. To ensure a user without a role is granted the default role
+    1. Three new middlewares will be created: `requireSomeGroup`, `hasAuthorization`, and `hasAccess`.
+    1. `requireSomeGroup` will take zero parameters. It's sole responsibility is to check if a user is currently assigned to any groups. If not, it will attempt to assign the default group.
+    1. `hasAuthorization` will take two parameters, `resource` and `action`. The middleware has 2 primary responsibilities
         1. To ensure the requesting user has a policy set matching the requested parameters
         1. Inject the attributes associated to any matching policies into the request
     1. `hasAccess` will take one parameter, being a route parameter of some kind (eg: `submissionId`). The middleware has 1 responsibility
