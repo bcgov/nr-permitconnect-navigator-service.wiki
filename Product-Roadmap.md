@@ -26,18 +26,22 @@
 * [x] Simple map on intake
 * [x] Intake Help and Assistance flow
 
-## v0.4.0 - ATS, User Management, Intake improvements 
+## v0.4.0 - User Management, Intake improvements 
 
-* [ ] Read Client and Read/Write Client and Enquiry to ATS
 * [ ] User Management
 * [ ] RBAC flow
-* [ ] Initial proponent views of permits
-* [ ] Initial status tracker
+* [ ] Bugs and QA improvements to intake forms
+* [ ] Minor improvements to Navigator Service and ability to manage Enquiries separately from Projects/Activities and relate them
+* [ ] Initial proponent views of permits (Navs only)
+* [ ] Initial status tracker (Navs only)
 
 ## v0.5.0 TBD
-* [ ] Integrate with work from Data Hub
-* [ ] Client management
-* [ ] Proponent add information after intake - Files and/or Permit Applications
+* [ ] Read Client and Read/Write Client and Enquiry to ATS
+* [ ] Open up tracker to external users
+* [ ] Improve the intake map to include polygons
+* [ ] Technical debt on navigation behaviour and testing
+* [ ] Integrate with work from Data Hub and DAP
+* [ ] Client/Contact management
 
 
 
