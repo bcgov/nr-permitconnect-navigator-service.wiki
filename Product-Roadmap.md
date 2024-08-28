@@ -29,11 +29,11 @@
 ## v0.4.0 - User Management, Intake improvements 
 
 * [ ] User Management
-* [ ] RBAC flow
+* [x] RBAC flow
 * [ ] Bugs and QA improvements to intake forms
-* [ ] Minor improvements to Navigator Service and ability to manage Enquiries separately from Projects/Activities and relate them
-* [ ] Initial proponent views of permits (Navs only)
-* [ ] Initial status tracker (Navs only)
+* [x] Minor improvements to Navigator Service and ability to manage Enquiries separately from Projects/Activities and relate them
+* [x] Initial proponent views of permits (Navs only)
+* [x] Initial status tracker (Navs only)
 
 ## v0.5.0 TBD
 * [ ] Read Client and Read/Write Client and Enquiry to ATS
