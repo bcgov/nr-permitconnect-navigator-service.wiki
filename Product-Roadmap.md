@@ -26,16 +26,17 @@
 * [x] Simple map on intake
 * [x] Intake Help and Assistance flow
 
-## v0.4.0 - User Management, Intake improvements 
+## v0.4.0 - User Management, Intake improvements, First formal intake release 
 
-* [ ] User Management
+* [x] User Management (except Revoke)
 * [x] RBAC flow
-* [ ] Bugs and QA improvements to intake forms
+* [x] Bugs and QA improvements to intake forms
 * [x] Minor improvements to Navigator Service and ability to manage Enquiries separately from Projects/Activities and relate them
 * [x] Initial proponent views of permits (Navs only)
 * [x] Initial status tracker (Navs only)
 
-## v0.5.0 TBD
+## v0.5.0 ATS Integration, Initial Tracker, Technical Debt and cleanup
+* [ ] Complete User Management (revoke)
 * [ ] Read Client and Read/Write Client and Enquiry to ATS
 * [ ] Open up tracker to external users
 * [ ] Improve the intake map to include polygons
