@@ -3,7 +3,7 @@ This page outlines the general architecture and design principles of the Permit 
 ## Table of Contents
 
 - [Infrastructure](#Infrastructure)
-- [Database design](#Database-design)
+- [Database structure](#Database-structure)
 - [Code Design](#Code-Design)
 
 ## Infrastructure
