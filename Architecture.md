@@ -5,7 +5,6 @@ This page outlines the general architecture and design principles of the Permit 
 - [Infrastructure](#Infrastructure)
 - [Database design](#Database-design)
 - [Code Design](#Code-Design)
-- [Security and Role-based Access Controls](#Security-and-Role-based-Access-Controls)
 
 ## Infrastructure
 
