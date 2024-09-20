@@ -1,15 +1,27 @@
-# Security and Role-based Access Controls
+This page outlines the architecture and design principles of the Permit Connect Navigator Service (PCNS) role based access control (RBAC) system.
+
+## Table of Contents
+
+- [Database schema](#Database-schema)
+- [Group](#Group)
+- [Role](#Role)
+- [Policy](#Policy)
+- [Resource](#Resource)
+- [Action](#Action)
+- [Attribute](#Attribute)
+- [Database](#Database)
+- [Implementation](#Implementation)
 
 ## Database schema
 
 ![yarsschema](https://github.com/user-attachments/assets/9083a104-d440-4c82-9ee0-7e6c74330728)
 **Audit columns removed from image for readability**
 
-## Groups
+## Group
 
 Users can belong to one or many groups. A group is associated with a specific initiative. A group is defined by its associated roles, which further dictate the exact policies & permission sets a user may have. User are tracked by their SSO identity ID, and user to group associations are kept in the `identity_group` table.
 
-## Roles
+## Role
 
 Roles are defined by a unique name. Roles are a collection of zero to many policies. 
 
@@ -17,7 +29,7 @@ Roles are defined by a unique name. Roles are a collection of zero to many polic
 
 A policy is a unique set of an Action and a Resource. This defines a specific permission that will be granted to a user in the application. Policies may have additional modifiers, called Attributes, which further define how a resource is acted upon.
 
-## Resources
+## Resource
 
 The following is a list of currently known resources within the application. These are derived from the existing API routes and application concerns.
 
@@ -32,7 +44,7 @@ The following is a list of currently known resources within the application. The
 - `submission`
 - `user`
 
-## Known actions
+## Action
 
 The following is a list of currently known actions within the application. These are derived from the existing API requests and application concerns.
 
