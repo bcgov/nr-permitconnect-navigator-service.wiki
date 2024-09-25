@@ -14,7 +14,8 @@ This page outlines the architecture and design principles of the Permit Connect 
 
 ## Database schema
 
-![yarsschema](https://github.com/user-attachments/assets/9083a104-d440-4c82-9ee0-7e6c74330728)
+![yarsschema](https://github.com/user-attachments/assets/4472fd84-1b79-48d8-aa4b-64e5d3d88cc4)
+
 **Audit columns removed from image for readability**
 
 ## Group
@@ -31,27 +32,16 @@ A policy is a unique set of an Action and a Resource. This defines a specific pe
 
 ## Resource
 
-The following is a list of currently known resources within the application. These are derived from the existing API routes and application concerns.
+A Resource is a collection of data. These are typically defined by existing API routes and database tables, but could be extended to anything, including front end application concerns.
 
-### Routes & Services
+Examples: `Submission` & `Permit`
 
-- `document`
-- `enquiry`
-- `note`
-- `permit`
-- `roadmap`
-- `sso`
-- `submission`
-- `user`
 
 ## Action
 
-The following is a list of currently known actions within the application. These are derived from the existing API requests and application concerns.
+An Action is an allowable action within the application. These are typically defined by existing API methods, but could be extended to anything, including front end application concerns.
 
-- `create`
-- `delete`
-- `read`
-- `update`
+Examples: `Create` & `Read`
 
 ## Attribute
 
@@ -124,15 +114,15 @@ An attribute is an optional modifier for a policy. They can apply globally to al
 |        | updated_at: timestamp |
 | UNIQUE | name                  |
 
-| **identity_group**   |          |
+| **subject_group**   |          |
 |--------|---------------------------|
-| FK     | identity_id: int             |
+| FK     | sub: int             |
 | FK     | group_id: int         |
 |        | created_by: text          |
 |        | created_at: timestamp     |
 |        | updated_by: text          |
 |        | updated_at: timestamp     |
-| UNIQUE | identity_id, group_id |
+| UNIQUE | sub, group_id |
 
 | **group_role**   |            |
 |--------|-----------------------|
@@ -178,20 +168,14 @@ An attribute is an optional modifier for a policy. They can apply globally to al
 
 ### Backend
 
-1. Database
-    1. Knex migration written which adds the above noted tables as designed
-    1. Knex migration to seed initial groups, roles, policies, resources, actions, and attributes, and correctly link together
-    1. The migration will include a database view to easily view all associates (excluding attributes)
-    1. An initial seed containing developers roles which is run automatically on all PR deployments
-
-1. API Middleware
+1. Middleware
     1. Three new middlewares will be created: `requireSomeGroup`, `hasAuthorization`, and `hasAccess`.
-    1. `requireSomeGroup` will take zero parameters. It's sole responsibility is to check if a user is currently assigned to any groups. If not, it will attempt to assign the default group.
+    1. `requireSomeGroup` takes zero parameters. It's sole responsibility is to check if a user is currently assigned to any groups. If not, it will attempt to assign the default group.
     1. `hasAuthorization` will take two parameters, `resource` and `action`. The middleware has 2 primary responsibilities
         1. To ensure the requesting user has a policy set matching the requested parameters
         1. Inject the attributes associated to any matching policies into the request
     1. `hasAccess` will take one parameter, being a route parameter of some kind (eg: `submissionId`). The middleware has 1 responsibility
-        1. To check if the attributes found in `hasAuthorization` contain resource access scoping. If so then this middleware will ensure that the requesting user created the resource in question.
+        1. To check if the attributes injected in `hasAuthorization` contain resource access scoping. If so then this middleware will ensure that the requesting user is allowed to access the resource in question.
 
 1. Controller layer
     1. Unfortunately there is no straight forward approach to handling attributes. Developers will have to be cognizant of which routes may or may not require attributes.
