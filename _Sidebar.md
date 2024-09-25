@@ -6,7 +6,7 @@ Table of Contents
     -   [Product Roadmap](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Product-Roadmap)
     -   [RBAC](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Role-Based-Access-Control)
 - Data Persistence
-    -   [Database Backup](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Database-Backup)
+    -   [Database Backup](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Database-Backup-and-Restore)
 -   Developer Resources
     -   [Coding Style Guide](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide)
     -   [Release Checklist](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Release-Checklist)
