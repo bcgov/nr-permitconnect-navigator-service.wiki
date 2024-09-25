@@ -5,7 +5,7 @@
     -   [Architecture](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Architecture)
     -   [Product Roadmap](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Product-Roadmap)
     -   [RBAC](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Role-Based-Access-Control)
-Data Persistence
+- Data Persistence
     -   [Database Backup](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Database-Backup)
 -   Developer Resources
     -   [Coding Style Guide](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide)
