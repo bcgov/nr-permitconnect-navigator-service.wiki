@@ -1,4 +1,4 @@
-#### Table of Contents
+Table of Contents
 
 -   [Home](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Home)
 -   Permit Connect Navigator Service
