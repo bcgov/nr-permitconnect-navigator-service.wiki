@@ -1,0 +1,32 @@
+---
+apiVersion: template.openshift.io/v1
+kind: Template
+labels:
+  template: backup-pvc-template
+objects:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: "backup-${NAMESPACE}"
+    spec:
+      accessModes:
+        - ReadWriteMany
+      storageClassName: "${DATA_PERSISTENT_VOLUME_CLASS}"
+      resources:
+        requests:
+          storage: "${DATA_VOLUME_CAPACITY}"
+parameters:
+  - name: DATA_VOLUME_CAPACITY
+    description: Volume space available for Data
+    displayName: Data Volume Capacity (use M or G, not Mi or Gi)
+    required: true
+    value: 5Gi
+  - name: DATA_PERSISTENT_VOLUME_CLASS
+    description: The storage class of the volume
+    displayName: Persistent Volume Class name
+    required: true
+    value: netapp-file-backup
+  - name: NAMESPACE
+    description: Target namespace reference (i.e. 'k8vopl-dev')
+    displayName: Target Namespace
+    required: true

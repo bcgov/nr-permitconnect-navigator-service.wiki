@@ -35,7 +35,7 @@ If your target namespace does not have a backup PVC yet, run the following [temp
 ``` sh
 export NAMESPACE=YOURNAMESPACE
 
-oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/templates/backup.pvc.yaml -p NAMESPACE=$NAMESPACE -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/nr-permitconnect-navigator-service/assets/templates/backup.pvc.yaml -p NAMESPACE=$NAMESPACE -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
 You should expect to see a new PVC with the following pattern in your namespace: `backup-YOURNAMESPACE`.
@@ -54,7 +54,7 @@ On OCP4, you will need to ensure that your backup-postgres container is allowed 
 export NAMESPACE=YOURNAMESPACE
 export INSTANCE=YOURAPPDBINSTANCE
 
-oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/common-service-showcase/assets/templates/backup.np.yaml -p INSTANCE=$INSTANCE -o yaml | oc -n $NAMESPACE apply -f -
+oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/nr-permitconnect-navigator-service/assets/templates/backup.np.yaml -p INSTANCE=$INSTANCE -o yaml | oc -n $NAMESPACE apply -f -
 ```
 
 _Note: The above template assumes you are connecting to a Patroni cluster. If you are connecting to a Postgres database instead, make sure you manually update the podSelector labels accordingly depending on your deployment configuration!_
@@ -73,7 +73,7 @@ oc get -n $NAMESPACE pvc
 
 On OCP4. you will be looking for a PVC with StorageClass of `netapp-file-backup` with a name following the pattern `backup-YOURNAMESPACE`.
 
-A copy of the template is here: [backup-cronjob.yml](assets/templates/backup-cronjob.yml)
+A copy of the template is here: [backup-cronjob.yaml](assets/templates/backup-cronjob.yaml)
 Run the following, with the template file either stored locally or via a URL, updating the export variables as necessary:
 
 ``` sh
