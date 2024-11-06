@@ -37,15 +37,15 @@
 
 ## v0.5.0 ATS Integration, Initial Tracker, Technical Debt and cleanup
 * [ ] Complete User Management (revoke)
-* [ ] Read Client and Read/Write Client and Enquiry to ATS
+* [ ] Read Client and Read/Write Client to ATS
 * [ ] Open up tracker to external users
 * [ ] Improve the intake map to include polygons
 * [ ] Technical debt on navigation behaviour and testing
-* [ ] Integrate with work from Data Hub and DAP
 * [ ] Client/Contact management
 * [ ] Manage completed permits/projects in PCNS
 
-
-
+## v0.6.0 TBD
+* [ ] Write Enquiries to ATS
+* [ ] Integrate with work from Data Hub and DAP
 
 
