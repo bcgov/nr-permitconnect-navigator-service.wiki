@@ -24,9 +24,11 @@ Below are some of the resources that were used in order to achieve our backup st
 
 ## Backup
 
-The main goal is to be able to generate full database snapshot dumps at a regular schedule and store these files in a different location. In order to achieve this, we need an off-cluster space to store exported files, and a scheduled job that will perform the database snapshots.
+The main goal is to be able to generate full database snapshot dumps at a regular schedule and store these files in a different location. In order to achieve this, we need an off-cluster space to store exported files, and a scheduled job that will perform the database snapshots. Currently two versions of backups are created, one version stored in a Persistent Volume Claim (PVC), another to an S3 bucket.
 
 ### Storage Provision
+
+#### Backing up with netapp PVC
 
 On OCP4, the storage class we will normally be using for backup is called `netapp-file-backup`. More background details can be found [here](https://developer.gov.bc.ca/OCP4-Backup-and-Restore).
 
@@ -39,6 +41,14 @@ oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/nr-perm
 ```
 
 You should expect to see a new PVC with the following pattern in your namespace: `backup-YOURNAMESPACE`.
+
+#### Backing up with s3 bucket
+
+An NRM service desk ticket is required to provision an s3 bucket for storage if they do not exist.
+Request should be under "Object Storage and GeoDrive Access"
+Note that when requesting a bucket for backup purposes, you may need to provide a retention policy.
+
+When provisioned, bucket credentials will be provided for you.
 
 ### Backup Management
 
@@ -63,7 +73,7 @@ If you haven't already done so, make sure you have set up dockerhub auth credent
 
 #### Deploy
 
-Once your NFS PVC has been provisioned and your Network Policies have been applied, you can then deploy the OpenShift CronJob which will manage your database backups. You can figure out what your NFS PVC is called with the following command:
+Once your NFS PVC and s3 buckets have been provisioned and your Network Policies have been applied, you can then deploy the OpenShift CronJob which will manage your database backups. You can figure out what your NFS PVC is called with the following command:
 
 ``` sh
 export NAMESPACE=YOURNAMESPACE
@@ -72,6 +82,15 @@ oc get -n $NAMESPACE pvc
 ```
 
 On OCP4. you will be looking for a PVC with StorageClass of `netapp-file-backup` with a name following the pattern `backup-YOURNAMESPACE`.
+
+With s3 buckets, you will need to setup the credentials obtained after provisioning and place them in your secrets in order for the cronjob below to access them. In the appropriate environment in OCP4, under secrets, create a category named "backup-s3" with the following keys and appropriate values:
+
+- S3_BUCKET
+- S3_ENDPOINT
+- S3_USER
+- S3_PASSWORD
+
+If provided, the cronjob below will place the backups into the buckets. If the credentials are not provided, no s3 backup will be made.
 
 A copy of the template is here: [backup-cronjob.yaml](assets/templates/backup-cronjob.yaml)
 Run the following, with the template file either stored locally or via a URL, updating the export variables as necessary:
@@ -91,23 +110,19 @@ oc process \
 -p SOURCE_IMAGE_NAME=backup-container \
 -p TAG_NAME=$GIT_REF \
 -p DATABASE_SERVICE_NAME=patroni-master \
--p DATABASE_NAME=$DBNAME  # eg: `app` or `ches` \
+-p DATABASE_NAME=$DBNAME \
 -p DATABASE_DEPLOYMENT_NAME=patroni-master \
 -p DATABASE_USER_KEY_NAME=app-db-username \
 -p DATABASE_PASSWORD_KEY_NAME=app-db-password \
 -p SCHEDULE="0 8 * * *" \
 -p DAILY_BACKUPS=7 \
 -p WEEKLY_BACKUPS=8 \
--p MONTHLY_BACKUPS=3\
--o yaml | oc -n $NAMESPACE apply -f -\
+-p MONTHLY_BACKUPS=3 \
+-o yaml | oc -n $NAMESPACE apply -f -
 
 ```
 
-Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 7 daily backups, 8 weekly backups, and 3 monthly backups. This is a continuous rolling window as shown below:
-
-**Figure 3 - Rolling Retention Schedule Diagram**
-
-With this schedule, we will be retaining at minimum the state of the database 90 days ago, and at most 119 days ago (4 months, or 120 days minus 1). We will also have more frequent resolution for recent database backups coming from the daily and weekly backups.
+Note that for the purposes of our backup retention policy, we have elected to have our CronJob run daily at 1 AM, and we will be keeping 7 daily backups, 8 weekly backups, and 3 monthly backups. With this schedule, we will be retaining at minimum the state of the database 90 days ago, and at most 119 days ago (4 months, or 120 days minus 1). We will also have more frequent resolution for recent database backups coming from the daily and weekly backups.
 
 #### Updating the Backup Container Version
 
@@ -115,6 +130,7 @@ With this schedule, we will be retaining at minimum the state of the database 90
 Change the version to the latest release in backup-postgres yaml and save:
 https://console.apps.silver.devops.gov.bc.ca/k8s/ns/d9d78e-<env>/cronjobs/backup-postgres/yaml
 ```
+
 #### Updating the CronJob
 
 In the event the CronJob parameters need to be updated, you will not be able to just oc apply and edit the existing CronJob object due to an int32 parsing error. Instead, you will need to know which part of the cronjob manifest you are intending on patching over. For example, if you want to pause/suspend an existing cronjob, you could run the following:
@@ -186,7 +202,11 @@ While there exists documentation on how to leverage the backup-container to perf
 
 ### Acquire Backup
 
-If the database in question is being regularly backed up with the backup-container, we can leverage the dump generated by that cronjob to perform the restore. In order to get the backup files, we will need to debug the pod representing the latest run of the cronjob. The following command will figure out which is the most recent pod, and start up a debug instance of it:
+If the database in question is being regularly backed up with the backup-container, we can leverage the dump generated by that cronjob to perform the restore. You can utilize either the PVC or S3 backup.
+
+#### Netapp PVC backup
+
+In order to get the backup files, we will need to debug the pod representing the latest run of the cronjob. The following command will figure out which is the most recent pod, and start up a debug instance of it:
 
 ``` sh
 export NAMESPACE=<YOURNAMESPACE>
@@ -206,6 +226,15 @@ oc rsync -n $NAMESPACE $(oc get -n $NAMESPACE pods -o name | grep "debug$" | tai
 ```
 
 If the operation was successful, you should see at least one file in the local backups folder with an extension of `.sql.gz`. Make a note of this filename as you will need it later.
+
+#### S3 bucket backup
+
+You can use a file browser to download the file.
+
+- Windows: S3 Browser - https://s3browser.com/
+- MacOS: Commander One - https://ftp-mac.com/amazon-mac.html (Enable Use path-style URLs to access buckets)
+
+Utilize the bucket credentials to access the bucket, then download the correct backup file with an extension of `.sql.gz`. Make a note of this filename as you will need it later.
 
 ### Connect to Remote DB
 
