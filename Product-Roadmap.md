@@ -36,16 +36,23 @@
 * [x] Initial status tracker (Navs only)
 
 ## v0.5.0 ATS Integration, Initial Tracker, Technical Debt and cleanup
-* [ ] Complete User Management (revoke)
-* [ ] Read Client and Read/Write Client to ATS
+* [x] Complete User Management (revoke)
+* [x] Read Client and Read/Write Client to ATS
+* [x] Complete initial tracker
+* [x] Technical debt on navigation behaviour and unit testing
+* [x] Manage completed permits/projects in PCNS
+* [ ] Update headers and footers to match Design Guide
 * [ ] Open up tracker to external users
-* [ ] Improve the intake map to include polygons
-* [ ] Technical debt on navigation behaviour and testing
-* [ ] Client/Contact management
-* [ ] Manage completed permits/projects in PCNS
 
-## v0.6.0 TBD
+## v0.6.0 Improved Proponent service, Contact Management
+* [ ] Improvements to the Proponent home page and WCAG improvements
+* [ ] Improve the intake map to include polygons
+* [ ] Intake form and menu improvements
+* [ ] Enquiry improvements
+* [ ] Client/Contact management
+
+## v0.7.0 TBD
 * [ ] Write Enquiries to ATS
-* [ ] Integrate with work from Data Hub and DAP
+* [ ] Integrate with work from Data Hub 
 
 
