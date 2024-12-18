@@ -41,11 +41,11 @@
 * [x] Complete initial tracker
 * [x] Technical debt on navigation behaviour and unit testing
 * [x] Manage completed permits/projects in PCNS
-* [ ] Update headers and footers to match Design Guide
+* [x] Update headers and footers to match Design Guide
 * [ ] Open up tracker to external users
 
 ## v0.6.0 Improved Proponent service, Contact Management
-* [ ] Improvements to the Proponent home page and WCAG improvements
+* [x] Improvements to the Proponent home page and WCAG improvements
 * [ ] Improve the intake map to include polygons
 * [ ] Intake form and menu improvements
 * [ ] Enquiry improvements
