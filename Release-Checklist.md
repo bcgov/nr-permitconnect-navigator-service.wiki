@@ -81,6 +81,9 @@ Core deployment infrastructure must also be updated as a part of the release pro
 -   On our `Dockerfile`, if the image is alpine-based, update the image tag to point to the noted down LTS release version (e.g. `docker.io/node:20.11.1-alpine`).
 -   In the rare event the docker image fails to build or run after the version update, consult with the Technical Lead for next steps and risk impact assessment.
 
+### Package Updates
+- Run `npm version minor` (or `major`/`patch` depending on the new version number) for both the front and backends to update the package.json and package-lock.json versions.
+
 ### Helm Updates
 
 [](https://github.com/bcgov/common-service-showcase/wiki/Release-Checklist#helm-updates)
