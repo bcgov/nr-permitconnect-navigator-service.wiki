@@ -42,14 +42,14 @@
 * [x] Technical debt on navigation behaviour and unit testing
 * [x] Manage completed permits/projects in PCNS
 * [x] Update headers and footers to match Design Guide
-* [ ] Open up tracker to external users
 
 ## v0.6.0 Improved Proponent service, Contact Management
 * [x] Improvements to the Proponent home page and WCAG improvements
+* [ ] Open up tracker to external users
 * [ ] Improve the intake map to include polygons
 * [ ] Intake form and menu improvements
 * [ ] Enquiry improvements
-* [ ] Client/Contact management
+* [ ] Client/Contact management and auto-fill
 
 ## v0.7.0 TBD
 * [ ] Write Enquiries to ATS
