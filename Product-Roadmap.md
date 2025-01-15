@@ -47,7 +47,7 @@
 * [x] Improvements to the Proponent home page and WCAG improvements
 * [ ] Open up tracker to external users
 * [ ] Improve the intake map to include polygons
-* [ ] Intake form and menu improvements
+* [ ] Intake form and breadcrumb/navigation improvements
 * [ ] Enquiry improvements
 * [ ] Client/Contact management and auto-fill
 
