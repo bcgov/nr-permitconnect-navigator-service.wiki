@@ -11,3 +11,5 @@ Table of Contents
 -   Developer Resources
     -   [Coding Style Guide](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide)
     -   [Release Checklist](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Release-Checklist)
+-   Process of preparing for Node Typescript execution
+    -   [Node Typescript Preparations](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Node-Typescript-Preparations)
