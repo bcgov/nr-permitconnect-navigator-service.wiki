@@ -48,8 +48,8 @@
 * [ ] Open up tracker to external users
 * [ ] Improve the intake map to include polygons
 * [ ] Intake form and breadcrumb/navigation improvements
-* [ ] Enquiry improvements
-* [ ] Client/Contact management and auto-fill
+* [X] Enquiry improvements
+* [X] Client/Contact management and auto-fill
 
 ## v0.7.0 TBD
 * [ ] Write Enquiries to ATS
