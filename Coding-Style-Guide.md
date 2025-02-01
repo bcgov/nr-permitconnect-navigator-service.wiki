@@ -1,43 +1,43 @@
 Coding Style Guide
 ==================
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#coding-style-guide)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#coding-style-guide)
 
 In order to produce consistent, highly quality and readable code, our team follows certain coding styles and conventions. This document is a reflection of our team's commitment to continuous improvement. Please use this guide as a guidepost on how to keep the code reviews and the overall quality of code high.
 
 Table of Contents
 -----------------
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#table-of-contents)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#table-of-contents)
 
--   [General Formatting](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#general-formatting)
-    -   [Repository Files](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#repository-files)
-        -   [Example Resources](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#example-resources)
-    -   [File Formating](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#file-formatting)
-    -   [Logging](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#logging)
-    -   [Testing](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#testing)
--   [Languages](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#languages)
-    -   [Groovy](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#groovy)
-    -   [Javascript](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#javascript)
-        -   [Documentation](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#documentation)
-        -   [Formatting](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#formatting)
-        -   [Node.js](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#nodejs)
-        -   [React.js](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#react)
-        -   [Vue.js](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#vue)
-    -   [Typescript](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#typescript)
-    -   [SQL](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#sql)
-    -   [YAML](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#yaml)
+-   [General Formatting](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#general-formatting)
+    -   [Repository Files](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#repository-files)
+        -   [Example Resources](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#example-resources)
+    -   [File Formating](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#file-formatting)
+    -   [Logging](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#logging)
+    -   [Testing](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#testing)
+-   [Languages](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#languages)
+    -   [Groovy](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#groovy)
+    -   [Javascript](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#javascript)
+        -   [Documentation](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#documentation)
+        -   [Formatting](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#formatting)
+        -   [Node.js](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#nodejs)
+        -   [React.js](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#react)
+        -   [Vue.js](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#vue)
+    -   [Typescript](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#typescript)
+    -   [SQL](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#sql)
+    -   [YAML](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#yaml)
 
 General Formatting
 ------------------
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#general-formatting)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#general-formatting)
 
 Independent of any programming languages, we strive to make sure that all of our source code content can be utilized in both Windows, Mac and Unix, with an emphasis on Unix conventions.
 
 ### Repository Files
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#repository-files)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#repository-files)
 
 In each of our repositories, we leverage the following tools in order to programatically enforce certain formatting and styles:
 
@@ -50,14 +50,14 @@ If you are starting out a new repository, one of the first few commits should be
 
 #### Example Resources
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#example-resources)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#example-resources)
 
--   [.editorconfig](https://github.com/bcgov/common-service-showcase/wiki/assets/.editorconfig) - Editor Config File
--   [.gitattributes](https://github.com/bcgov/common-service-showcase/wiki/assets/.gitattributes) - Git Attributes File
+-   [.editorconfig](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/assets/.editorconfig) - Editor Config File
+-   [.gitattributes](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/assets/.gitattributes) - Git Attributes File
 
 ### File Formatting
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#file-formatting)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#file-formatting)
 
 For all of our source code, please ensure that they adhere to the following guidelines:
 
@@ -68,7 +68,7 @@ For all of our source code, please ensure that they adhere to the following guid
 
 ### Logging
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#logging)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#logging)
 
 As with any application, there will usually be multiple levels of logging severity. With event logging, we attempt to conform to the syslog protocol as defined in [RFC5424](https://tools.ietf.org/html/rfc5424). Depending on the content that needs to be emitted, we suggest the following contexts in order of severity:
 
@@ -89,7 +89,7 @@ debug generateDocument generated filename abc_123__.docx
 
 ### Testing
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#testing)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#testing)
 
 Our team strives to ensure that all of our code is reasonably well unit tested in order to provide assurances that our code behaves as intended. We suggest the following guidelines:
 
@@ -107,13 +107,13 @@ Our team strives to ensure that all of our code is reasonably well unit tested i
 Languages
 ---------
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#languages)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#languages)
 
 While the above guidelines apply to all types of source code, there are also additional conventions that we try to adhere to based on the language and framework being used.
 
 ### Groovy
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#groovy)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#groovy)
 
 For the most part, Groovy code is mainly used in our Jenkinsfiles to dictate what needs to occur in our pipelines for deployment. While Groovy is very Java-like in syntax, we generally try to adhere to the [Official Apache Groovy Style Guide](https://groovy-lang.org/style-guide.html) as it emphasizes the use of more idiomatic and concise Groovy code. Key things of note are the following:
 
@@ -127,19 +127,19 @@ For the most part, Groovy code is mainly used in our Jenkinsfiles to dictate wha
 
 ### Javascript
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#javascript)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#javascript)
 
 While there are plenty of Javascript style guidelines out there, we generally tend to loosely adhere to the [Google Javascript Style Guide](https://google.github.io/styleguide/jsguide.html) as that it generally aligns with most of the reasonable guidelines from [ESLint](https://eslint.org/docs/rules/) recommended defaults. For our codebases in Javascript, we store our ESLint configurations in the eslintrc file or equivalent.
 
 #### Documentation
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#documentation)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#documentation)
 
 We generally emphasize the use of [JSDoc](https://jsdoc.app/) to annotate our code. This has the added benefit of allowing certain IDEs to immediately pick up on things such as code descriptions, parameters, return values, errors, and more upon hover-over, which can help other developers when they use our codebase. Each function should have an attached JSDoc to describe its function and purpose.
 
 #### Formatting (JS)
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#formatting-js)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#formatting-js)
 
 In general, the Google style guide on formatting [here](https://google.github.io/styleguide/jsguide.html#formatting) provides a very good framework of the type of code style we would expect in the source code. Key things of note are the following:
 
@@ -154,7 +154,7 @@ Generally we will want to let our IDE's formatter handle the formatting as the .
 
 #### Node.js
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#nodejs)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#nodejs)
 
 For the most part, Node.js does not have anything special on top of standard Javascript. The only major difference is that as of Node.js v12, we still need to import objects through the CommonJS syntax. At the time of writing (Jan 2020), native ES6 style imports are possible and allowed by default on Node.js v13 and above. However, until Node.js v14 LTS is out (which is what we use for production releases), we will continue to use the CommonJS style of import. A quick difference between the two formats is shown below:
 
@@ -174,7 +174,7 @@ Aside from the import differences, the only other main guideline is to focus on 
 
 #### React
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#react)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#react)
 
 For React code, we currently enforce the `eslint:recommended` and `plugin:react/recommended` guidelines and have them implemented as part of the package.json. While we do not have an official style guide at this time, one commonly used style is the [Airbnb JavaScript Style Guide](https://airbnb.io/javascript/react/). Key things of note are the following:
 
@@ -187,7 +187,7 @@ Generally we will want to let our IDE's formatter handle the formatting as the .
 
 #### Vue
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#vue)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#vue)
 
 For any Vue code, we generally adhere to the [Official Vue Style Guide](https://vuejs.org/v2/style-guide/). We will specifically attempt to adhere to their Priority A and B priorities. Key things of note are the following:
 
@@ -202,13 +202,13 @@ Generally we will want to let our IDE's formatter handle the formatting as the .
 
 ### Typescript
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#typescript)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#typescript)
 
 While there are plenty of Typescript style guidelines out there, we generally tend to loosely adhere to the [Google Typescript Style Guide](https://google.github.io/styleguide/tsguide.html) as that it generally aligns with most of the reasonable guidelines already in place from Javascript.
 
 #### Formatting (TS)
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#formatting-ts)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#formatting-ts)
 
 In general, the Google style guide on formatting from the Javascript guide provides a very good framework of the type of code style we would expect in the source code. Key things of note are the following:
 
@@ -223,13 +223,13 @@ Generally we will want to let our IDE's formatter handle the formatting as the .
 
 ### SQL
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#sql)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#sql)
 
 While we do not currently have too much explicit SQL code in our codebases, we will ideally want to focus more on consistency than anything else. For any non-trivial SQL statements, we recommend using the [Mozilla SQL Style Guide](https://docs.telemetry.mozilla.org/concepts/sql_style.html) as a starting point.
 
 ### YAML
 
-[](https://github.com/bcgov/common-service-showcase/wiki/Coding-Style-Guide#yaml)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#yaml)
 
 We mainly use YAML in two places - the OpenAPI 3 specifications for our APIs, and any OpenShift / Kubernetes templates. Since YAML is technically a superset language of JSON ([ref](https://yaml.org/spec/1.2/spec.html#id2759572)) and focuses on human readability, we suggest the following general guidelines:
 
