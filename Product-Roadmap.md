@@ -43,15 +43,23 @@
 * [x] Manage completed permits/projects in PCNS
 * [x] Update headers and footers to match Design Guide
 
-## v0.6.0 Improved Proponent service, Contact Management
+## v0.6.0 Improved Proponent service, Proponent Contact Management
 * [x] Improvements to the Proponent home page and WCAG improvements
-* [ ] Open up tracker to external users
-* [ ] Improve the intake map to include polygons
-* [ ] Intake form and breadcrumb/navigation improvements
-* [X] Enquiry improvements
-* [X] Client/Contact management and auto-fill
+* [x] Open up tracker to external users
+* [x] Intake form improvements
+* [ ] Breadcrumb/navigation improvements
+* [X] Enquiry improvements and Enquiries can search/add Clients to ATS
+* [X] Proponent side Client/Contact management and auto-fill
+* [ ] Navigator data export to csv
 
-## v0.7.0 TBD
+## v0.7.0 Polygon intake, Navigator Contact management, Navbar and login improvements 
+* [ ] Improve the intake map to include polygons and expose GeoJSON to Navigators
+* [ ] Navigator side Contact management
+* [ ] Login improvements
+* [ ] Navbar improvements
+* [ ] Usability improvements
+
+## v0.8.0 TBD
 * [ ] Write Enquiries to ATS
 * [ ] Integrate with work from Data Hub 
 
