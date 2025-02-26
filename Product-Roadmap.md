@@ -49,7 +49,7 @@
 * [x] Intake form improvements
 * [X] Enquiry improvements and Enquiries can search/add Clients to ATS
 * [X] Proponent side Client/Contact management and auto-fill
-* [ ] Navigator data export to csv
+* [X] Navigator data export to csv
 
 ## v0.7.0 Polygon intake, Navigator Contact management, Navbar and login improvements 
 * [ ] Breadcrumb/navigation improvements
@@ -58,6 +58,7 @@
 * [ ] Login improvements
 * [ ] Navbar improvements
 * [ ] Usability improvements
+* [ ] Reusability improvements (prep for next project type)
 
 ## v0.8.0 TBD
 * [ ] Write Enquiries to ATS
