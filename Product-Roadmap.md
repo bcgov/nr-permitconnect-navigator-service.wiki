@@ -47,12 +47,12 @@
 * [x] Improvements to the Proponent home page and WCAG improvements
 * [x] Open up tracker to external users
 * [x] Intake form improvements
-* [ ] Breadcrumb/navigation improvements
 * [X] Enquiry improvements and Enquiries can search/add Clients to ATS
 * [X] Proponent side Client/Contact management and auto-fill
 * [ ] Navigator data export to csv
 
 ## v0.7.0 Polygon intake, Navigator Contact management, Navbar and login improvements 
+* [ ] Breadcrumb/navigation improvements
 * [ ] Improve the intake map to include polygons and expose GeoJSON to Navigators
 * [ ] Navigator side Contact management
 * [ ] Login improvements
