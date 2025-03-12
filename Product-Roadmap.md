@@ -53,12 +53,13 @@
 
 ## v0.7.0 Polygon intake, Navigator Contact management, Navbar and login improvements 
 * [ ] Breadcrumb/navigation improvements
-* [ ] Improve the intake map to include polygons and expose GeoJSON to Navigators
-* [ ] Navigator side Contact management
+* [X] Improve the intake map to include polygons and expose GeoJSON to Navigators
+* [X] Navigator side Contact management
 * [ ] Login improvements
 * [ ] Navbar improvements
 * [ ] Usability improvements
-* [ ] Reusability improvements (prep for next project type)
+* [ ] Reusability improvements (ready for next project type)
+* [ ] Notifications to Proponents on status change
 
 ## v0.8.0 TBD
 * [ ] Write Enquiries to ATS
