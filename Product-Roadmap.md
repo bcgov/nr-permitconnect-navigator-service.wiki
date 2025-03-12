@@ -55,11 +55,12 @@
 * [ ] Breadcrumb/navigation improvements
 * [X] Improve the intake map to include polygons and expose GeoJSON to Navigators
 * [X] Navigator side Contact management
-* [ ] Login improvements
+* [ ] Login improvements and first-time login to contact profile
 * [ ] Navbar improvements
 * [ ] Usability improvements
 * [ ] Reusability improvements (ready for next project type)
 * [ ] Notifications to Proponents on status change
+* [ ] Contact name selection available on new submissions to avoid duplication
 
 ## v0.8.0 TBD
 * [ ] Write Enquiries to ATS
