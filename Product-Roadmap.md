@@ -52,18 +52,18 @@
 * [X] Navigator data export to csv
 
 ## v0.7.0 Polygon intake, Navigator Contact management, Navbar and login improvements, Next Project type ready 
-* [ ] Breadcrumb/navigation improvements
+* [X] Breadcrumb/navigation improvements
 * [X] Improve the intake map to include polygons and expose GeoJSON to Navigators
 * [X] Navigator side Contact management
-* [ ] Login improvements and 
+* [X] Login - improved screen 
 * [ ] First-time login going straight to contact profile
 * [ ] Navbar improvements
 * [ ] Usability improvements (Tracker)
 * [ ] Usability improvements (Navigator Service)
-* [ ] Reusability improvements (ready for next project type)
+* [X] Reusability improvements (ready for next project type)
 * [ ] Notifications to Proponents on note additions
 * [ ] Contact name selection available on new submissions to avoid duplication
-* [ ] Next project type added to PCNS
+* [ ] Electrification project type added to PCNS
 
 ## v0.8.0 TBD
 * [ ] Write Enquiries to ATS
