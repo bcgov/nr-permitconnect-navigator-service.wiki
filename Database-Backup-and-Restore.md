@@ -34,7 +34,7 @@ On OCP4, the storage class we will normally be using for backup is called `netap
 
 If your target namespace does not have a backup PVC yet, run the following [template](assets/templates/backup.pvc.yaml):
 
-``` sh
+```sh
 export NAMESPACE=YOURNAMESPACE
 
 oc process -n $NAMESPACE -f https://raw.githubusercontent.com/wiki/bcgov/nr-permitconnect-navigator-service/assets/templates/backup.pvc.yaml -p NAMESPACE=$NAMESPACE -o yaml | oc -n $NAMESPACE apply -f -
@@ -60,7 +60,7 @@ _Note: At the time of writing, we are currently using version 2.9.0 of the backu
 
 On OCP4, you will need to ensure that your backup-postgres container is allowed to connect with the Patroni database. To do that, run the following [template](assets/templates/backup.np.yaml):
 
-``` sh
+```sh
 export NAMESPACE=YOURNAMESPACE
 export INSTANCE=YOURAPPDBINSTANCE
 
@@ -75,7 +75,7 @@ If you haven't already done so, make sure you have set up dockerhub auth credent
 
 Once your NFS PVC and s3 buckets have been provisioned and your Network Policies have been applied, you can then deploy the OpenShift CronJob which will manage your database backups. You can figure out what your NFS PVC is called with the following command:
 
-``` sh
+```sh
 export NAMESPACE=YOURNAMESPACE
 
 oc get -n $NAMESPACE pvc
@@ -95,7 +95,7 @@ If provided, the cronjob below will place the backups into the buckets. If the c
 A copy of the template is here: [backup-cronjob.yaml](assets/templates/backup-cronjob.yaml)
 Run the following, with the template file either stored locally or via a URL, updating the export variables as necessary:
 
-``` sh
+```sh
 export NAMESPACE=YOURNAMESPACE
 export GIT_REF=2.9.0
 export PVC=backup-$NAMESPACE
@@ -135,7 +135,7 @@ https://console.apps.silver.devops.gov.bc.ca/k8s/ns/d9d78e-<env>/cronjobs/backup
 
 In the event the CronJob parameters need to be updated, you will not be able to just oc apply and edit the existing CronJob object due to an int32 parsing error. Instead, you will need to know which part of the cronjob manifest you are intending on patching over. For example, if you want to pause/suspend an existing cronjob, you could run the following:
 
-``` sh
+```sh
 export NAMESPACE=YOURNAMESPACE
 
 oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"suspend":true}}'
@@ -143,7 +143,7 @@ oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"suspend":true}}'
 
 If you want to resume a paused cronjob, you could run the following:
 
-``` sh
+```sh
 export NAMESPACE=YOURNAMESPACE
 
 oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"suspend":false}}'
@@ -151,7 +151,7 @@ oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"suspend":false}}'
 
 If you want to change the cronjob's schedule, you could run the following:
 
-``` sh
+```sh
 export NAMESPACE=YOURNAMESPACE
 
 oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"schedule":"0 8 * * *"}}'
@@ -159,7 +159,7 @@ oc patch -n $NAMESPACE cronjob backup-postgres -p '{"spec":{"schedule":"0 8 * * 
 
 If you wanted to change backup cronjobs across all of the namespaces you manage, you could run the following:
 
-``` sh
+```sh
 oc projects -q | xargs -t -n1 oc patch cronjob backup-postgres -p '{"spec":{"schedule":"0 8 * * *"}}' -n
 ```
 
@@ -169,7 +169,7 @@ Since there is an int32 parsing error when running `oc apply` on an existing cro
 
 To delete the CronJob object, you can run the following:
 
-``` sh
+```sh
 export NAMESPACE=YOURNAMESPACE
 
 oc delete -n $NAMESPACE cronjob backup-postgres
@@ -179,7 +179,7 @@ oc delete -n $NAMESPACE cronjob backup-postgres
 
 Using the schedule `"0 8 * * *"`, the cronjob will run with a new pod at 1 AM daily. However, manual runs can also be done if you're looking to get an immediate snapshot of the state of the database (potentially for auditing or restore/migration operations). You can manually run the cronjob controller with the following:
 
-``` sh
+```sh
 export NAMESPACE=<YOURNAMESPACE>
 
 oc create -n $NAMESPACE job --from=cronjob/backup-postgres "backup-postgres-manual-$(date +%s)"
@@ -189,7 +189,7 @@ If the backup runs successfully, it will show as 'Completed', and you can inspec
 
 Make sure to clean up your temporary pod when you are done with the following:
 
-``` sh
+```sh
 export NAMESPACE=<YOURNAMESPACE>
 
 # Note: When there are no jobs to delete, you will get an error for oc delete.
@@ -208,7 +208,7 @@ If the database in question is being regularly backed up with the backup-contain
 
 In order to get the backup files, we will need to debug the pod representing the latest run of the cronjob. The following command will figure out which is the most recent pod, and start up a debug instance of it:
 
-``` sh
+```sh
 export NAMESPACE=<YOURNAMESPACE>
 
 oc debug -n $NAMESPACE $(oc get -n $NAMESPACE pods -o name | grep "backup-postgres" | tail -n1)
@@ -218,7 +218,7 @@ Once your debug pod is running, you can run the command `./backup.sh -l` to list
 
 To copy the latest backup folder to your local machine, run the following:
 
-``` sh
+```sh
 export NAMESPACE=<YOURNAMESPACE>
 
 mkdir backups
@@ -240,7 +240,7 @@ Utilize the bucket credentials to access the bucket, then download the correct b
 
 To wipe and restore the DB, you will need a working connection to your target database by running `oc port-forward`. If you are connecting to a Patroni DB on OpenShift, you can run the following command:
 
-``` sh
+```sh
 export NAMESPACE=<YOURNAMESPACE>
 export DBPORT=<YOURDBPORT>
 
@@ -251,11 +251,11 @@ If successful, your local machine will be able to forward any network traffic to
 
 ### Wipe Existing DB
 
-Before wiping the database, you must terminate ALL open network connections to the database. You should temporarily drop any dependent client application replica counts to 0. You may need to kill the master Patroni node if there are still residual connections preventing a database drop.
+Before wiping the database, you must terminate ALL open application network connections to the database. You should temporarily drop any dependent client application replica counts to 0. You may need to kill the master Patroni node if there are still residual connections preventing a database drop. We don't want any SQL queries on the wiped database to take place and don't want any application trying to comunicate with the wiped db.
 
 Assuming you have a working connection to your target database, run the following commands to do a hard wipe of the database. **This is a destructive operation: make sure you know what you are doing before proceeding!**
 
-``` sh
+```sh
 export DBHOST=<YOURDBHOST>
 export DBPORT=<YOURDBPORT>
 
@@ -273,7 +273,7 @@ psql -h $DBHOST -p $DBPORT -U $DBSUPERUSER -ac "GRANT ALL ON DATABASE $DBNAME TO
 
 You can check to see if the database has been re-instantiated correctly with the following command:
 
-``` sh
+```sh
 psql -h $DBHOST -p $DBPORT -U $DBSUPERUSER -ac "\l"
 ```
 
@@ -283,13 +283,13 @@ Once you have verified you have a fresh and empty database from the previous sec
 
 _Note 1: The backup generated by backup-container will automatically assign each table to be owned by an app user. For most of our cases, the user will just be called `app`. If you get any errors related to the role `app` not being found, you can either hard redeploy your Patroni cluster, or manually jump into the DB and create the missing user._
 
-_Note 2: roles `app`, `postgres` and `replication` may already exist if patroni is running. You can edit your sql file to remove those `CREATE role` statements. 
+\_Note 2: roles `app`, `postgres` and `replication` may already exist if patroni is running. You can edit your sql file to remove those `CREATE role` statements.
 
 _Note 3: If you end up getting an error like `stdin is not a tty` on Windows MINGW64, replace `psql` with `psql.exe` instead ([SO Reference](https://stackoverflow.com/a/44727575))._
 
 _Note 4: `DBPORT` can be any unused port on your system. However, using `15432` is usually a safe bet._
 
-``` sh
+```sh
 export BACKUPSOURCE=<YOURSOURCEFILE>
 export NAMESPACE=<YOURNAMESPACE>
 export DBHOST=<YOURDBHOST>
@@ -304,7 +304,7 @@ psql -h $DBHOST -p $DBPORT -U $DBSUPERUSER -d $DBNAME -f $BACKUPSOURCE
 
 You can check to see if the database tables have been restored correctly with the following command:
 
-``` sh
+```sh
 PGPASSWORD=$(oc -n $NAMESPACE get secret patroni-master -o jsonpath='{.data.app-db-password}' | base64 -d) psql -h $DBHOST -p $DBPORT -U $DBUSER -d $DBNAME -c "\d"
 ```
 
