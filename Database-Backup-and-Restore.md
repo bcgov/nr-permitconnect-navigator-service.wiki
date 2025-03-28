@@ -222,7 +222,7 @@ To copy the latest backup folder to your local machine, run the following:
 export NAMESPACE=<YOURNAMESPACE>
 
 mkdir backups
-oc rsync -n $NAMESPACE $(oc get -n $NAMESPACE pods -o name | grep "debug$" | tail -n1 | sed "s|pod/||g"):/backups/daily/$(date +%Y-%m-%d)/ ./backups
+oc rsync -n $NAMESPACE $(oc get -n $NAMESPACE pods -o name | grep "debug" | tail -n1 | sed "s|pod/||g"):/backups/daily/$(date +%Y-%m-%d)/ ./backups
 ```
 
 If the operation was successful, you should see at least one file in the local backups folder with an extension of `.sql.gz`. Make a note of this filename as you will need it later.
