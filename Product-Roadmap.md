@@ -56,8 +56,6 @@
 * [X] Improve the intake map to include polygons and expose GeoJSON to Navigators
 * [X] Navigator side Contact management
 * [X] Login - improved screen 
-* [ ] First-time login going straight to contact profile
-* [ ] Navbar improvements
 * [ ] Usability improvements (Tracker)
 * [ ] Usability improvements (Navigator Service)
 * [X] Reusability improvements (ready for next project type)
@@ -68,5 +66,7 @@
 ## v0.8.0 TBD
 * [ ] Write Enquiries to ATS
 * [ ] Integrate with work from Data Hub 
+* [ ] First-time login going straight to contact profile
+* [ ] Navbar improvements
 
 
