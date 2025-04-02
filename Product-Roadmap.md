@@ -51,7 +51,7 @@
 * [X] Proponent side Client/Contact management and auto-fill
 * [X] Navigator data export to csv
 
-## v0.7.0 Polygon intake, Navigator Contact management, Navbar and login improvements, Next Project type ready 
+## v0.7.0 Polygon intake, Navigator Contact management, Login improvements, Next Project type ready 
 * [X] Breadcrumb/navigation improvements
 * [X] Improve the intake map to include polygons and expose GeoJSON to Navigators
 * [X] Navigator side Contact management
