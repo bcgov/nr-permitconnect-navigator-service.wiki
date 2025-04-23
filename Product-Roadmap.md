@@ -59,7 +59,7 @@
 * [ ] Usability improvements (Tracker)
 * [ ] Usability improvements (Navigator Service)
 * [X] Reusability improvements (ready for next project type)
-* [ ] Notifications to Proponents on note additions
+* [X] Notifications to Proponents on note additions
 * [ ] Contact name selection available on new submissions to avoid duplication
 * [ ] Electrification project type added to PCNS
 
