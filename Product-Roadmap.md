@@ -56,16 +56,20 @@
 * [X] Improve the intake map to include polygons and expose GeoJSON to Navigators
 * [X] Navigator side Contact management
 * [X] Login - improved screen 
-* [ ] Usability improvements (Tracker)
-* [ ] Usability improvements (Navigator Service)
 * [X] Reusability improvements (ready for next project type)
 * [X] Notifications to Proponents on note additions
 * [ ] Contact name selection available on new submissions to avoid duplication
 * [ ] Electrification project type added to PCNS
 
-## v0.8.0 TBD
+## v0.8.0 Continuous Improvement
 * [ ] Write Enquiries to ATS
-* [ ] Integrate with work from Data Hub 
+* [ ] Integrate with initial work from Data Hub (nr-peach)
+* [ ] Usability improvements (Tracker)
+* [ ] Usability improvements (Navigator Service)
+* [ ] Escalating BF notes
+* [ ] Patroni to Crunchydb (tech debt)
+
+## v0.9.0 TBD
 * [ ] First-time login going straight to contact profile
 * [ ] Navbar improvements
 
