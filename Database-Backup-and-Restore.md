@@ -15,6 +15,7 @@
   - [Connect to Remote DB](#connect-to-remote-db)
   - [Wipe Existing DB](#wipe-existing-db)
   - [Restore from Backup](#restore-from-backup)
+  - [Resetting Postgres Data Directory Permissions](#resetting-postgres-data-directory-permissions)
 
 ## Resources
 
@@ -309,3 +310,13 @@ PGPASSWORD=$(oc -n $NAMESPACE get secret patroni-master -o jsonpath='{.data.app-
 ```
 
 If you temporarily set your client application replica count to 0, you should revert it back to the original count. Your application should now be functional assuming the database restore was successful.
+
+### Resetting Postgres Data Directory Permissions
+
+Postgres refuses to start if /home/postgres/pgdata/pgroot/data isn’t mode 0700 (or 0750). A failed Patroni shutdown can leave the SGID bit set (2770), so the pod stays unready.
+
+Run this in the affected pod's terminal to strip out the extra group bits and allow Postgres to start:
+
+```sh
+chmod 700 /home/postgres/pgdata/pgroot/data
+```
