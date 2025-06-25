@@ -96,7 +96,7 @@ graph LR
 
 **Rules/Steps**:
 
-1. Sort process events in process event set by `event.start_datetime || event.start_date` or `event.start_datetime || event.start_date` if applicable.
+1. Sort process events in process event set by `event.start_datetime || event.start_date` and/or `event.start_datetime || event.start_date` if applicable.
 2. TODO: More logic/sorting for isolating/setting **most recent/accurate** process event beyond dates will likely be needed.
 2. “Current stage and status” is the "last/assigned" event in the sorted/transformed list.
 3. Build ts object to reflect defined type to be passed to UI (TODO: type not yet formalized).
