@@ -77,8 +77,8 @@ graph LR
 
 ##### Responses
 
-- `200 OK` - Body contains `ProcessEventSummary`.
-- `404 Not Found` - Record not found in PEACH.
+- `200 OK` - Body contains `ProcessEventSummary` DTO.
+- `404 Not Found` - Record not found in PEACH DB.
 - `409 Conflict` - Multiple records share `record_id`; client must retry with `system_id`.
 
 #### Controller Layer
@@ -86,7 +86,7 @@ graph LR
 `ProcessEventController.getProcessEventSet(req, res)`
 
 1. Invoke `peachProcessEventService.fetchProcessEvents(recordId, systemId?)`.
-2. Parse and return DTO.
+2. Parse service call result and return DTO.
 3. Handle and map PEACH error codes to PCNS error schema.
 
 ##### Process Event Parser
@@ -97,9 +97,9 @@ graph LR
 **Rules/Steps**:
 
 1. Sort process events in process event set by `event.start_datetime || event.start_date` or `event.start_datetime || event.start_date` if applicable.
-2. TODO: More logic/sorting for isolating **most recent/accurate** process event beyond dates will likely be needed
+2. TODO: More logic/sorting for isolating/setting **most recent/accurate** process event beyond dates will likely be needed.
 2. “Current stage and status” is the "last/assigned" event in the sorted/transformed list.
-3. Build ts object to reflect defined type to be passed to UI (TODO: type not yet formalized)
+3. Build ts object to reflect defined type to be passed to UI (TODO: type not yet formalized).
 
 ```typescript
 type ProcessEventsSummary {
@@ -116,7 +116,7 @@ type ProcessEventsSummary {
 
 ##### PeachProcessEventService
 
-Isolate all PEACH communication.
+Isolate PEACH api calls.
 
 `fetchProcessEvents(recordId, systemId?)` - Returns raw `ProcessEventSet` JSON from PEACH, using axios.
 
@@ -126,16 +126,15 @@ No relational changes.
 
 #### Front-End Integration
 
-- Replace existing mock tracker data with a call to `/records/:recordId/events`.
-- Display **Current Phase** prominently.
-- Render **timeline** as a vertical stepper (component already exists) using `start → end`.
-- If API returns `202`, show loading shimmer; retry after 2 s (max 5 attempts).
+- Replace existing tracker data source with a call to `/records/:recordId/events`.
+- Display **Current Phase/Stage/Status** in Tracker UI.
+- Render **timeline/tracker** (component already exists - new design coming).
 
 ---
 
 ### Error Handling  &  Retry Strategy
 
-- **PEACH 409** - Controller forwards as 409; UI prompts user to retry with specific `system_id`.
+- **PEACH 409** - Controller forwards as 409; If applicable, UI prompts user to retry with specific `system_id`.
 - **Network / 5xx** - Controller responds 503.
 
 ---
@@ -156,6 +155,6 @@ No relational changes.
 
 ### Open Questions & Future Work
 
-1. Do we need to persist any data in PCNS DB for analytics?
-2. Should we utilize an in memory cache to hold commonly fetched PEACH data and expose a `POST peach/process/:recordId/refresh` for refreshing cache?
+1. Do we need to persist any data in PCNS DB?
+2. Should we utilize an in memory cache to hold commonly fetched PEACH data and expose a `POST peach/process/:recordId/refresh` or some kind of cronjob/scheduling for refreshing cache?
 3. Confirm final UI tracker/timeline design.
