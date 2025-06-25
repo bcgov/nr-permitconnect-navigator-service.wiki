@@ -1,8 +1,6 @@
 # PCNS ↔ PEACH Integration Designs
 
-This living document is the single home for **all** design work that connects the **Permit Connect Navigator Service (PCNS)** to the **Permitting Exchange, Aggregation & Collection Hub (PEACH)**. Each integration feature is documented as the self contained section design modules.
-
-> **Scope** - Designs only.
+This living document is the single home for **all** design work that connects the **Permit Connect Navigator Service (PCNS)** to the **Permitting Exchange, Aggregation & Collection Hub (PEACH)**. Each integration feature is documented within the [Design Modules](#design-modules) section.
 
 ---
 
