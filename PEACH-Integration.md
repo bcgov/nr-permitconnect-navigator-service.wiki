@@ -96,11 +96,27 @@ graph LR
 **Input**: Raw `ProcessEventSet` payload from PEACH.
 **Output**: `ProcessEventSummary` DTO
 
-**Rules**:
+**Rules/Steps**:
 
-1. Sort `process_event` by `event.start_datetime || event.start_date`.
-2. “Current phase” is the **last** event in the sorted list.
-3. TODO: More TBD?
+1. Sort process events in process event set by `event.start_datetime || event.start_date` or `event.start_datetime || event.start_date` if applicable.
+2. TODO: More logic/sorting for isolating **most recent/accurate** process event beyond dates will likely be needed
+2. “Current stage and status” is the "last/assigned" event in the sorted/transformed list.
+3. Build ts object to reflect defined type to be passed to UI (TODO: type not yet formalized)
+
+```typescript
+type ProcessEventsSummary {
+  recordId: string;
+  systemId: string;
+  stage: string;
+  status: string;
+  statusLastVerified: string;
+  stageLastVerified: string;
+}
+```
+
+function greet(user: User): string {
+  return `Hello, ${user.name}!`;
+}
 
 #### Service Layer
 
