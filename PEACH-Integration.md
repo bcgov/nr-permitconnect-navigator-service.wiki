@@ -114,10 +114,6 @@ type ProcessEventsSummary {
 }
 ```
 
-function greet(user: User): string {
-  return `Hello, ${user.name}!`;
-}
-
 #### Service Layer
 
 ##### PeachProcessEventService
