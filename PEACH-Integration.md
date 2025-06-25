@@ -38,7 +38,7 @@ This living document is the single home for **all** design work that connects th
 
 ### Process Event Set Parsing
 
-#### Background & Goals
+### Background & Goals
 
 PCNS must display up-to-date permit lifecycle information drawn from PEACH [**Process Event Sets**](https://bcgov.github.io/nr-pies/docs/spec/element/message/process_event_set). A Process Event Set groups all application process codes (e.g., *Pre-Application*, *Referral*, *Decision*) for a single permit record.
 
@@ -47,13 +47,13 @@ The goals of this design are:
 - **Automate** tracker updates so that staff are not manually reconciling data.
 - **Parse** the raw PIES payload into a minimal object that the PCNS front-end can consume efficiently.
 
-#### Executive Level Changes
+### Executive Level Changes
 
 - **No PEACH calls from the browser.** Introduce a dedicated **PeachProcessEventService** in the PCNS back-end.
 - **New PCNS Endpoint** - `GET peach/process/:recordId` with optional `system_id` query param.
 - **Parser** - Converts raw `ProcessEventSet` to a compact summary DTO for the UI.
 
-#### Architecture
+### Architecture
 
 ```mermaid
 graph LR
@@ -65,25 +65,25 @@ graph LR
 
 *Flow description* - The UI requests data from PCNS. The backend fetches from PEACH, parses, and returns DTO to the UI.
 
-#### Detailed Design
+### Detailed Design
 
-##### API Layer
+#### API Layer
 
 | Method | Path                        | Purpose                                                                                                                |
 | ------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `GET`  | `peach/process/:recordId`   | Authenticate and validate params / query. Return parsed process event summary for a given record. Accepts optional `system_id` to disambiguate 409 conflicts.    |
 
-###### Query Parameters
+##### Query Parameters
 
 - `system_id` - optional string; recommended for clients that already know their LoB source system identifier.
 
-###### Responses
+##### Responses
 
 - `200 OK` - Body contains `ProcessEventSummary`.
 - `404 Not Found` - Record not found in PEACH.
 - `409 Conflict` - Multiple records share `record_id`; client must retry with `system_id`.
 
-##### Controller Layer
+#### Controller Layer
 
 `ProcessEventController.getProcessEventSet(req, res)`
 
@@ -91,7 +91,7 @@ graph LR
 2. Parse and return DTO.
 3. Handle and map PEACH error codes to PCNS error schema.
 
-###### Process Event Parser
+##### Process Event Parser
 
 **Input**: Raw `ProcessEventSet` payload from PEACH.
 **Output**: `ProcessEventSummary` DTO
@@ -102,7 +102,7 @@ graph LR
 2. “Current phase” is the **last** event in the sorted list.
 3. TODO: More TBD?
 
-##### Service Layer
+#### Service Layer
 
 ##### PeachProcessEventService
 
@@ -110,11 +110,11 @@ Isolate all PEACH communication.
 
 `fetchProcessEvents(recordId, systemId?)` - Returns raw `ProcessEventSet` JSON from PEACH, using axios.
 
-##### Data Model
+#### Data Model
 
 No relational changes.
 
-##### Front-End Integration
+#### Front-End Integration
 
 - Replace existing mock tracker data with a call to `/records/:recordId/events`.
 - Display **Current Phase** prominently.
@@ -123,7 +123,7 @@ No relational changes.
 
 ---
 
-#### Error Handling  &  Retry Strategy
+### Error Handling  &  Retry Strategy
 
 - **PEACH 409** - Controller forwards as 409; UI prompts user to retry with specific `system_id`.
 - **Network / 5xx** - Controller responds 503.
