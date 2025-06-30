@@ -58,11 +58,13 @@
 * [X] Login - improved screen 
 * [X] Reusability improvements (ready for next project type)
 * [X] Notifications to Proponents on note additions
-* [ ] Contact name selection available on new submissions to avoid duplication
-* [ ] Electrification project type added to PCNS
+* [X] Contact name selection available on new submissions to avoid duplication
+* [X] Electrification project type added to PCNS
 
 ## v0.8.0 Continuous Improvement
 * [ ] Write Enquiries to ATS
+* [ ] Project level notes and note history
+* [ ] Allowing multiple tracking ids per authorization
 * [ ] Integrate with initial work from Data Hub (nr-peach)
 * [ ] Usability improvements (Tracker)
 * [ ] Usability improvements (Navigator Service)
