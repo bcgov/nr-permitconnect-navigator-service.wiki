@@ -62,7 +62,7 @@
 * [X] Electrification project type added to PCNS
 
 ## v0.8.0 Continuous Improvement
-* [ ] Write Enquiries to ATS
+* [X] Write Enquiries to ATS
 * [ ] Project level notes and note history
 * [ ] Allowing multiple tracking ids per authorization
 * [ ] Integrate with initial work from Data Hub (nr-peach)
