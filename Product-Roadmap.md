@@ -65,14 +65,14 @@
 * [X] Write Enquiries to ATS
 * [ ] Project level notes and note history
 * [ ] Allowing multiple tracking ids per authorization
-* [ ] Integrate with initial work from Data Hub (nr-peach)
 * [ ] Usability improvements (Tracker)
 * [ ] Usability improvements (Navigator Service)
 * [ ] Escalating BF notes
+* [ ] Adding project team delegates
 * [ ] Patroni to Crunchydb (tech debt)
 
-## v0.9.0 TBD
-* [ ] First-time login going straight to contact profile
-* [ ] Navbar improvements
+## v0.9.0 Integration with PEACH
+* [ ] Integrate with initial work from Data Hub (nr-peach)
+* [ ] Navbar improvements?
 
 
