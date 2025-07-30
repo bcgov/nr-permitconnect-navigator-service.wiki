@@ -64,7 +64,7 @@
 ## v0.8.0 Continuous Improvement
 * [X] Write Enquiries to ATS
 * [ ] Project level notes and note history
-* [ ] Allowing multiple tracking ids per authorization
+* [X] Allowing multiple tracking ids per authorization
 * [ ] Usability improvements (Tracker)
 * [ ] Usability improvements (Navigator Service)
 * [ ] Escalating BF notes
