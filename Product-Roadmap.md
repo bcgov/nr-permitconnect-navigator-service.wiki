@@ -65,8 +65,8 @@
 * [X] Write Enquiries to ATS
 * [ ] Project level notes and note history
 * [X] Allowing multiple tracking ids per authorization
-* [ ] Usability improvements (Tracker)
-* [ ] Usability improvements (Navigator Service)
+* [X] Usability improvements (Tracker)
+* [X] Usability improvements (Navigator Service)
 * [ ] Escalating BF notes
 * [ ] Adding project team delegates
 * [ ] Patroni to Crunchydb (tech debt)
