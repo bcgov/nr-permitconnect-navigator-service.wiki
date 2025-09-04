@@ -8,7 +8,7 @@ This living document is the single home for **all** design work that connects th
 
 - [Guiding Principles](#guiding-design-principles)
 - [Design Modules](#design-modules)
-  - [Process Event Set Parsing](#process-event-set-parsing)
+  - [Record Parsing](#record-parsing)
     - Background & Goals
     - Executive Level Changes
     - Architecture
@@ -34,91 +34,97 @@ This living document is the single home for **all** design work that connects th
 
 ## Design Modules
 
-### Process Event Set Parsing
+### Record Parsing
 
 ### Background & Goals
 
-PCNS must display up-to-date permit lifecycle information drawn from PEACH [**Process Event Sets**](https://bcgov.github.io/nr-pies/docs/spec/element/message/process_event_set). A Process Event Set groups all application process codes (e.g., *Pre-Application*, *Referral*, *Decision*) for a single permit record.
+PCNS must display up-to-date permit lifecycle information drawn from PEACH [**Record**](https://bcgov.github.io/nr-pies/docs/spec/element/message/record)s. A Record groups authorization application events and process codes (e.g., *Pre-Application*, *Referral*, *Decision*) from a source system. One or more Records may be needed to be parsed to create complete tracking data for one authentication.
 
 The goals of this design are:
 
 - **Automate** tracker updates so that staff are not manually reconciling data.
-- **Parse** the raw PIES payload into a minimal object that the PCNS front-end can consume efficiently.
+- **Parse** the raw PIES payload into a minimal object that can be used to update PCNS DB.
 
 ### Executive Level Changes
 
-- **No PEACH calls from the browser.** Introduce a dedicated **PeachProcessEventService** in the PCNS back-end.
-- **New PCNS Endpoint** - `GET peach/process/:recordId` with optional `system_id` query param.
-- **Parser** - Converts raw `ProcessEventSet` to a compact summary DTO for the UI.
+- ~~**New PCNS Endpoint** - `GET peach/process/:recordId` with optional `system_id` query param.~~ Frontend will continue to call PCNS API for status/stage info.
+- **No PEACH calls from the frontend.** 
+- **New PCNS Endpoint** `POST peach/records` - This will be called from a Cron job in OpenShift triggering the data fetching, parsing process, and updating of PCNS database.
+- **New PEACH service and controller layer** in PCNS' backend.
+- **Parser** - Converts raw (PIES) `Record` data from PEACH into status tracking data for a PCNS authorization.
 
 ### Architecture
 
 ```mermaid
 graph LR
-    UI["PCNS UI"] <-- GET peach/process-events --> Router["PeachProcessEvent Router"]
-    Router <--> Controller["PeachProcessEvent Controller"]
-    Controller <--> Service["PeachProcessEvent Service"]
-    Service <-- "HTTP GET /process-events" --> PEACH["PEACH API"]
+    OpenShiftCronjob["CronJob"] -- POST peach/records --> Router["Peach Router"]
+    Router --> Controller["Peach Controller"]
+    Controller <--> PeachService["Peach Service"] 
+    PeachService <-- HTTP GET /records --> PEACH["PEACH API"]
+    Controller --> PermitService["Permit Service"]
+    PermitService --> DB["PCNS DB"]
 ```
 
-*Flow description* - The UI requests data from PCNS. The backend fetches from PEACH, parses, and returns DTO to the UI.
+*Flow description* - The CronJob makes PCNS API call. The backend fetches from PEACH, parses, and updates PCNS DB Permit table.
 
-### Detailed Design
+### Detailed API Design
 
-#### API Layer
+#### Route Layer
 
 | Method | Path                        | Purpose                                                                                                                |
 | ------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `GET`  | `peach/process/:recordId`   | Authenticate and validate params / query. Return parsed process event summary for a given record. Accepts optional `system_id` to disambiguate 409 conflicts.    |
-
-##### Query Parameters
-
-- `system_id` - optional string; recommended for clients that already know their LoB source system identifier.
+| `POST`  | `peach/records`   | A trigger endpoint. Starts the backend process of calling PEACH and updating PCNS.    |
 
 ##### Responses
 
-- `200 OK` - Body contains `ProcessEventSummary` DTO.
-- `404 Not Found` - Record not found in PEACH DB.
-- `409 Conflict` - Multiple records share `record_id`; client must retry with `system_id`.
+- `202` - Ok, Accepted
+- `401` - Unauthorized.
+- `500` - Internal Server Error.
 
 #### Controller Layer
 
-`ProcessEventController.getProcessEventSet(req, res)`
+`syncPeachRecords(req, res)`
 
-1. Invoke `peachProcessEventService.fetchProcessEvents(recordId, systemId?)`.
-2. Parse service call result and return DTO.
-3. Handle and map PEACH error codes to PCNS error schema.
+1. Invokes Peach Service Layer function `getRecords()`.
+  - If any PEACH error codes catch and throw as a PCNS Problem.
+2. Passes data to parser.
+4. Passes parser result to Permit Service Layer `batchUpdatePermits(permitsToPatch)`
 
-##### Process Event Parser
+##### Record Parser
 
-**Input**: Raw `ProcessEventSet` payload from PEACH.
-**Output**: `ProcessEventSummary` DTO
+**Input**: Raw [`Record` payload](https://bcgov.github.io/nr-pies/docs/spec/element/message/record?tab=example#specification) from PEACH.
+**Output**: `ParsedPermits: Permit[]`
 
 **Rules/Steps**:
 
-1. Sort process events in process event set by `event.start_datetime || event.start_date` and/or `event.end_datetime || event.end_date` if applicable.
-2. TODO: More logic/sorting for isolating/setting **most recent/accurate** process event beyond dates will likely be needed.
+1. Sort Records by their process event(s) in `process_event_set` and/or `on_hold_event_set` by the `event.start_datetime || event.start_date` and/or `event.end_datetime || event.end_date` if applicable.
+2. TODO: More logic/sorting for isolating/setting **most recent/accurate** process event beyond dates will likely be needed. To add when implemented.
 2. “Current stage and status” is the "last/assigned" event in the sorted/transformed list.
-3. Build ts object to reflect defined type to be passed to UI (TODO: type not yet formalized).
+3. Build `Permit` object(s) to reflect the permits to be passed to PCNS DB.
 
-```typescript
-type ProcessEventsSummary {
-  recordId: string;
-  systemId: string;
-  stage: string;
-  status: string;
-  statusLastVerified: string;
-  stageLastVerified: string;
-}
-```
+#### Peach Service Layer
 
-#### Service Layer
+##### PeachService
 
-##### PeachProcessEventService
+Isolate PEACH api call(s).
 
-Isolate PEACH api calls.
+`getRecords()` - Returns raw `Record` JSONs from PEACH API, using Axios.
 
-`fetchProcessEvents(recordId, systemId?)` - Returns raw `ProcessEventSet` JSON from PEACH, using axios.
+`getRecord(recordId, sourceSystemId?)` - Returns a raw `Record` JSON from PEACH, using Axios.
+
+#### Permit Service Layer
+
+##### PermitService
+
+Adding a service call to the current `service/permit.ts`. 
+
+`patchPermits(permits)` - Returns patched permits.
+
+##### PermitController
+
+Adding a trigger to `upsertPermitController` to fetch peach status data and call parser before updating new permit. Do not fail if nothing return from PEACH API, only return permit with no status updates.
+
+`patchPermits(permits)` - Returns patched permits.
 
 #### Data Model
 
@@ -126,35 +132,41 @@ No relational changes.
 
 #### Front-End Integration
 
-- Replace existing tracker data source with a call to `/records/:recordId/events`.
-- Display **Current Phase/Stage/Status** in Tracker UI.
-- Render **timeline/tracker** (component already exists - new design coming).
+- Continue to get tracking data with same service calls - no change.
+- Prop side - Display **Current Phase/Stage/Status** in Tracker UI - no change.
+- Prop side - Render **timeline/tracker** (component already exists - new design coming) - no change.
+- Nav side - Grey out tracking fields for all water and lands authorizations.
+- Nav side - Trigger one time PEACH update for adding new water/land authorizations on "Publish" button click. If no data return display popup message.
 
 ---
 
 ### Error Handling  &  Retry Strategy
 
-- **PEACH 409** - Controller forwards as 409; If applicable, UI prompts user to retry with specific `system_id`.
-- **Network / 5xx** - Controller responds 503.
+All errors from PEACH will be converted to a PCNS `Problem`
 
 ---
 
 ### Configuration & Deployment
 
-- `PEACH_API_BASE_URL` - e.g. `https://<PEACH_API_URL_TBD>/api/v1`.
-- `PEACH_CLIENT_ID` / `PEACH_CLIENT_SECRET` - Injected by OpenShift secret.
+#### CronJob
+
+Will be deployed onto Openshift, simple CronJob to hit `POST` endpoint described above.
+
+ENV Variables:
+- `PEACH_API_BASE_URL` - e.g. `https://<AZURE_PEACH_API_URL>/api/v1`.
+- `PEACH_CLIENT_ID` / `PEACH_CLIENT_SECRET` - Injected by OpenShift secret. - TODO: Currently not needed as api endpoint is public, will implement when security is implemented on PEACH side.
 
 ---
 
 ### Risks & Mitigations
 
 - **PEACH schema drift** - Mitigated by single parsing service; update parser only.
-- **Rate limiting** - Adopt conservative polling, (optional) implement a cache.
+- **Rate limiting** - Implement simple change detection in controller.
 
 ---
 
 ### Open Questions & Future Work
 
-1. Do we need to persist any data in PCNS DB?
-2. Should we utilize an in memory cache to hold commonly fetched PEACH data and expose a `POST peach/process/:recordId/refresh` or some kind of cronjob/scheduling for refreshing cache?
-3. Confirm final UI tracker/timeline design.
+1. ~~Do we need to persist any data in PCNS DB?~~ Yes, for now until PEACH evolves
+2. ~~Should we utilize an in memory cache to hold commonly fetched PEACH data and expose a `POST peach/process/:recordId/refresh` or some kind of cronjob/scheduling for refreshing cache?~~ CronJob to trigger process that updates PCNS DB
+3. ~~Confirm final UI tracker/timeline design.~~ Done
