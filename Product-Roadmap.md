@@ -68,11 +68,12 @@
 * [X] Usability improvements (Tracker)
 * [X] Usability improvements (Navigator Service)
 * [ ] Escalating BF notes
-* [ ] Adding project team delegates
-* [ ] Patroni to Crunchydb (tech debt)
 
 ## v0.9.0 Integration with PEACH
 * [ ] Integrate with initial work from Data Hub (nr-peach)
-* [ ] Navbar improvements?
+* [ ] Adding project team delegates
+* [ ] Patroni to Crunchydb (tech debt)
+* [ ] Housing Info tab UI improvements
+* [ ] Enquiry UI improvements
 
 
