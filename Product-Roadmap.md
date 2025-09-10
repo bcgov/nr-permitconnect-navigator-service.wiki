@@ -63,13 +63,13 @@
 
 ## v0.8.0 Continuous Improvement
 * [X] Write Enquiries to ATS
-* [ ] Project level notes and note history
+* [X] Project level notes and note history
 * [X] Allowing multiple tracking ids per authorization
 * [X] Usability improvements (Tracker)
 * [X] Usability improvements (Navigator Service)
 * [ ] Escalating BF notes
 
-## v0.9.0 Integration with PEACH
+## v0.9.0 Integration with PEACH (Status data) and Project Team Delegate addition
 * [ ] Integrate with initial work from Data Hub (nr-peach)
 * [ ] Adding project team delegates
 * [ ] Patroni to Crunchydb (tech debt)
