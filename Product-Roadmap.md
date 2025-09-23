@@ -67,7 +67,7 @@
 * [X] Allowing multiple tracking ids per authorization
 * [X] Usability improvements (Tracker)
 * [X] Usability improvements (Navigator Service)
-* [ ] Escalating BF notes
+* [X] Escalating BF notes
 
 ## v0.9.0 Integration with PEACH (Status data) and Project Team Delegate addition
 * [ ] Integrate with initial work from Data Hub (nr-peach)
