@@ -73,7 +73,7 @@
 * [ ] Integrate with initial work from Data Hub (nr-peach)
 * [ ] Adding project team delegates
 * [ ] Patroni to Crunchydb (tech debt)
-* [ ] Housing Info tab UI improvements
-* [ ] Enquiry UI improvements
+* [X] Housing Info tab UI improvements
+* [X] Enquiry UI improvements
 
 
