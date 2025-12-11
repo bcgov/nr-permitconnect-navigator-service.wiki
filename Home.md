@@ -7,7 +7,7 @@ PCNS is a case management application meant to serve the needs of the NRM Permit
 - [Architecture](Architecture)
 - [Localization](Localization)
 - [Role Based Access Control](Role-Based-Access-Control)
-- [NR Permitting Exchange, Aggregation and Collection Hub](PEACH)
+- [NR Permitting Exchange, Aggregation and Collection Hub](PEACH-Integration)
 
 ## Developer Resources
 
