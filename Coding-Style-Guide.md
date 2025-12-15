@@ -17,14 +17,12 @@ Table of Contents
     -   [Logging](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#logging)
     -   [Testing](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#testing)
 -   [Languages](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#languages)
-    -   [Groovy](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#groovy)
-    -   [Javascript](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#javascript)
+    -   [Typescript](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#typescript)
         -   [Documentation](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#documentation)
         -   [Formatting](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#formatting)
         -   [Node.js](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#nodejs)
         -   [React.js](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#react)
         -   [Vue.js](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#vue)
-    -   [Typescript](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#typescript)
     -   [SQL](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#sql)
     -   [YAML](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#yaml)
 
@@ -111,106 +109,23 @@ Languages
 
 While the above guidelines apply to all types of source code, there are also additional conventions that we try to adhere to based on the language and framework being used.
 
-### Groovy
+### Typescript
 
-[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#groovy)
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#typescript)
 
-For the most part, Groovy code is mainly used in our Jenkinsfiles to dictate what needs to occur in our pipelines for deployment. While Groovy is very Java-like in syntax, we generally try to adhere to the [Official Apache Groovy Style Guide](https://groovy-lang.org/style-guide.html) as it emphasizes the use of more idiomatic and concise Groovy code. Key things of note are the following:
-
--   2 spaces for indentation
--   No semicolons at the end - they are optional and are not needed at all
--   Return statements are optional - the last evaluated expression is always implicitly the return value
--   Prefer using `def` keyword over exact types - Groovy is an optionally typed language so let the language handle the type handling
--   Omit parentheses unless they improve code readability
--   Use single quotes for string literals without interpretation
--   Use double quotes for interpreted strings
-
-### Javascript
-
-[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#javascript)
-
-While there are plenty of Javascript style guidelines out there, we generally tend to loosely adhere to the [Google Javascript Style Guide](https://google.github.io/styleguide/jsguide.html) as that it generally aligns with most of the reasonable guidelines from [ESLint](https://eslint.org/docs/rules/) recommended defaults. For our codebases in Javascript, we store our ESLint configurations in the eslintrc file or equivalent.
+While there are plenty of Typescript style guidelines out there, we generally tend to loosely adhere to the [Google Typescript Style Guide](https://google.github.io/styleguide/tsguide.html).
 
 #### Documentation
 
 [](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#documentation)
 
-We generally emphasize the use of [JSDoc](https://jsdoc.app/) to annotate our code. This has the added benefit of allowing certain IDEs to immediately pick up on things such as code descriptions, parameters, return values, errors, and more upon hover-over, which can help other developers when they use our codebase. Each function should have an attached JSDoc to describe its function and purpose.
-
-#### Formatting (JS)
-
-[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#formatting-js)
-
-In general, the Google style guide on formatting [here](https://google.github.io/styleguide/jsguide.html#formatting) provides a very good framework of the type of code style we would expect in the source code. Key things of note are the following:
-
--   Use braces for all control structures
--   2 spaces for indentation
--   Prefer using functional expressions (i.e. `(arg1, arg2) => { code stuff... }`)
--   Indent 2 spaces for switch statements
--   Semicolons are required at end of statement
--   Attempt to limit lines to 80 characters
-
-Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style.
-
-#### Node.js
-
-[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#nodejs)
-
-For the most part, Node.js does not have anything special on top of standard Javascript. The only major difference is that as of Node.js v12, we still need to import objects through the CommonJS syntax. At the time of writing (Jan 2020), native ES6 style imports are possible and allowed by default on Node.js v13 and above. However, until Node.js v14 LTS is out (which is what we use for production releases), we will continue to use the CommonJS style of import. A quick difference between the two formats is shown below:
-
-CommonJS
-
-```source-js
-const axios = require('axios');
-```
-
-Native ES6
-
-```source-js
-import axios from 'axios';
-```
-
-Aside from the import differences, the only other main guideline is to focus on ensuring the code is logically broken down into logical components and parts in order to facilitate ease of code traversal.
-
-#### React
-
-[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#react)
-
-For React code, we currently enforce the `eslint:recommended` and `plugin:react/recommended` guidelines and have them implemented as part of the package.json. While we do not have an official style guide at this time, one commonly used style is the [Airbnb JavaScript Style Guide](https://airbnb.io/javascript/react/). Key things of note are the following:
-
--   2 spaces for indentation
--   Prefer class notation for any components with internal state
--   Avoid using mixins - they needlessly increase code complexity
--   Use PascalCase for React components and camelCase for their instances
-
-Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style.
-
-#### Vue
-
-[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#vue)
-
-For any Vue code, we generally adhere to the [Official Vue Style Guide](https://vuejs.org/v2/style-guide/). We will specifically attempt to adhere to their Priority A and B priorities. Key things of note are the following:
-
--   2 spaces for indentation
--   Component names should always be multi-word to avoid collisions ([ref](https://vuejs.org/v2/style-guide/#Multi-word-component-names-essential))
--   Data must always be a function ([ref](https://vuejs.org/v2/style-guide/#Component-data-essential))
--   Filenames of single-file components will always be in PascalCase
--   Prefer self-closing components for components with no content ([ref](https://vuejs.org/v2/style-guide/#Self-closing-components-strongly-recommended))
--   Use PascalCase for referring to components ([ref](https://vuejs.org/v2/style-guide/#Component-name-casing-in-templates-strongly-recommended))
-
-Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. For Visual Studio Code users, we leverage the [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur) plugin and let it manage our code formatting and consistency as its defaults generally align with the official Vue style guide.
-
-### Typescript
-
-[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#typescript)
-
-While there are plenty of Typescript style guidelines out there, we generally tend to loosely adhere to the [Google Typescript Style Guide](https://google.github.io/styleguide/tsguide.html) as that it generally aligns with most of the reasonable guidelines already in place from Javascript.
+We generally emphasize the use of [TSDoc](https://tsdoc.org/) to annotate our code. This has the added benefit of allowing certain IDEs to immediately pick up on things such as code descriptions, parameters, return values, errors, and more upon hover-over, which can help other developers when they use our codebase. Each function should have an attached TSDoc to describe its function and purpose.
 
 #### Formatting (TS)
 
 [](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#formatting-ts)
 
-In general, the Google style guide on formatting from the Javascript guide provides a very good framework of the type of code style we would expect in the source code. Key things of note are the following:
+In general, the Google style guide on formatting from the TypeScript guide provides a very good framework of the type of code style we would expect in the source code. Key things of note are the following:
 
 -   Use braces for all control structures
 -   2 spaces for indentation
@@ -220,6 +135,26 @@ In general, the Google style guide on formatting from the Javascript guide provi
 -   Attempt to limit lines to 80 characters
 
 Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. Make sure if you are using VSCode that all workspace recommended extensions are installed, as auto-formatting should be in place to ensure your files are properly formatted on save.
+
+#### Node.js
+
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#nodejs)
+
+For the most part, Node.js does not have anything special on top of standard TypeScript. The only other main guideline is to focus on ensuring the code is logically broken down into logical components and parts in order to facilitate ease of code traversal.
+
+#### Vue
+
+[](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#vue)
+
+For any Vue code, we generally adhere to the [Official Vue Style Guide](https://vuejs.org/style-guide/). We will specifically attempt to adhere to their Priority A and B priorities. Key things of note are the following:
+
+-   2 spaces for indentation
+-   Component names should always be multi-word to avoid collisions ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#full-word-component-names))
+-   Filenames of single-file components will always be in PascalCase ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#single-file-component-filename-casing))
+-   Prefer self-closing components for components with no content ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#self-closing-components))
+-   Use PascalCase for referring to components ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#component-name-casing-in-templates))
+
+Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. For Visual Studio Code users, we leverage the [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur) plugin and let it manage our code formatting and consistency as its defaults generally align with the official Vue style guide.
 
 ### SQL
 
