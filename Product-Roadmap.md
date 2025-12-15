@@ -70,12 +70,15 @@
 * [X] Escalating BF notes
 
 ## v0.9.0 Integration with PEACH (Status data) and Project Team Delegate addition
-* [ ] Integrate with initial work from Data Hub (nr-peach) - statuses now automate for data available in PEACH
-* [ ] Adding project team delegates
+* [X] Integrate with initial work from Data Hub (nr-peach) - Lands/Water statuses now automate for data available in PEACH
+* [X] Adding project team delegates
 * [X] Housing Info tab UI improvements
 * [X] Enquiry UI improvements
 * [X] Misc. usability improvements
+* [ ] Store BC Registry ID for businesses
 
 ## v0.10.0 Technical Debt and TBD improvements
-* [ ] Patroni to Crunchydb (tech debt)
+* [ ] Misc. usability improvements
+* [ ] Add On Hold events to authorization statuses
+* [ ] Address various technical debt
 
