@@ -8,9 +8,16 @@ This page outlines the general architecture and design principles of the Permit 
 
 ## Infrastructure
 
-![image](https://github.com/bcgov/nr-permitconnect-navigator-service/assets/29000578/24c6fc9a-ac9f-46c3-a8b7-d2868cebd225)
+* [PCNS high level Infrastructure overview](https://github.com/user-attachments/assets/ed06135a-e15a-4283-8b90-ea434ac34046)
 
-We receive data from an external service Common Hosted Forms Service [(CHEFS)](https://github.com/bcgov/common-hosted-form-service) and from our PCNS client written in VueJs, managed by our PCNS NodeJs application. File upload/download is managed by the external service Common Object Management Service [(COMS)](https://bcgov.github.io/common-service-showcase/services/coms.html). The NodeJs application interfaces with our PCNS Postgres database.
+### 3rd Party APIs
+* Common Object Management Service (COMS) ([ref](https://github.com/bcgov/common-object-management-service/))
+* BC Address Geocoder ([ref](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder)]
+* OpenStreet Map ([ref](https://operations.osmfoundation.org/policies/tiles/)]
+* Orgbook ([ref](https://orgbook.gov.bc.ca/search)]
+* ATS
+* Common Hosted Email Service ([ref](https://github.com/bcgov/common-hosted-email-service)]
+* NR Permitting Exchange, Aggregation and Collection Hub (PEACH) ([ref](https://github.com/bcgov/nr-peach)]
 
 ## Database Schema
 
