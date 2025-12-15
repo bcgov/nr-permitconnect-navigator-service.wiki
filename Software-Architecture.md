@@ -28,13 +28,9 @@ We use a generic audit schema table to track any update and delete operations do
 
 ## Code Design
 
-The code structure in PCNS follows a simple, layered structure following best practice recommendations from Express, Node, ES6, and Typescript coding styles and utilize Eslint and Prettier to enforce those recommendations.
-
 ### Organization – Backend
 
-The backend is an ExpressJs application managing a PostgresDB. We utilize the KnexJs package for database migration management and configuration and PrismaJs for database object-relation management.
-
-The codebase has the following discrete layers:
+The backend code structure in PCNS follows a simple, layered structure adhering to best practice recommendations from Express, Node, and TypeScript coding styles, and utilizes ESLint and Prettier to enforce those recommendations. The codebase has the following discrete layers:
 
 | Layer | Purpose |
 | ----- | ----- |
@@ -95,20 +91,38 @@ Error handling in PCNS is designed to be consistent and informative. Any thrown 
 For known response errors, we will leverage the [Problem](https://github.com/bcgov/nr-permitconnect-navigator-service/blob/master/app/src/utils/problem.ts) utility to generate a standardized error response compliant with RFC9457. This ensures that all known errors are handled in a consistent manner, providing clear and actionable feedback to the client. For all other unexpected errors, a simple and generic throw new Error() will cover the majority of cases, as these are typically indicative of bugs or issues that need to be addressed in the codebase. This approach allows us to differentiate between expected and unexpected errors, making it easier to debug and maintain the application.
 
 > [!NOTE]
-> As a convention, only controllers and middlewares should throw Problem errors; the rest of the codebase should not throw Problem errors, and instead only throw generic errors. This helps ensure that we only expose and handle network request concerns at the appropriate layers, while keeping the rest of the codebase focused on business logic and data manipulation.
+> As a convention, only controllers and middleware should throw Problem errors; the rest of the codebase should not throw Problem errors, and instead only throw generic errors. This helps ensure that we only expose and handle network request concerns at the appropriate layers, while keeping the rest of the codebase focused on business logic and data manipulation.
 
 ### Organization – Frontend
 
-The frontend utilizes the VueJs framework to build the user interface, using Typescript. We utilize several library packages with this framework that shape the structure of our frontend. 
+The frontend code structure in PCNS follows a simple, layered structure adhering to best practice recommendations from Vue, and TypeScript coding styles, and utilizes ESLint and Prettier to enforce those recommendations. The codebase has the following discrete layers:
 
-The following is a partial list of important packages used in the frontend:
+| Layer | Purpose |
+| ----- | ----- |
+| assets | Contains public facing images and primary CSS designs |
+| components | Contains the independent and reusable UI pieces |
+| composables | Contains reusable stateful logic functions leveraging Vue's Composition API |
+| interfaces | Contains the TypeScript interfaces |
+| lib | Contains wrappers around 3rd party package dependenciefs |
+| locales | Contains localization files |
+| router | Contains defined vue-router routes for defining the PCNS web application shape |
+| services | Contains logic for interacting with the PCNS API or other external APIs for specific tasks |
+| store | Contains global state and business logic |
+| types | Contains the TypeScript types and domains to transform between |
+| utils | Contains useful utilities and functions that are generic and may be used across the codebase |
+| validators | Contains logic which examines and enforces form and outgoing request shapes and patterns |
+| views | Contains top level components directly referenced by the router |
+
+### Dependencies
+
+The following is a partial list of important package dependencies in the frontend:
 
 | Package | Purpose |
 | ----- | ----- |
 | Axios | Library for making HTTP requests |
-| Pinia | State management framework for VueJs |
+| Pinia | State management framework for Vue |
 | Primevue | Vue component and template library |
 | Vite | Javascript bundler, hot-module replacement capabilities |
 | Vitest | Javascript unit testing framework |
-| Vue-router | Client-side routing library for VueJs |
-| Vue-test-utils | VueJs unit test utility library |
+| Vue Router | Client-side routing library for Vue |
+| Vue Test Utils | Vue unit test utility library |
