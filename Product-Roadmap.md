@@ -75,9 +75,9 @@
 * [X] Housing Info tab UI improvements
 * [X] Enquiry UI improvements
 * [X] Misc. usability improvements
-* [ ] Store BC Registry ID for businesses
 
 ## v0.10.0 Technical Debt and TBD improvements
+* [ ] Store BC Registry ID for businesses
 * [ ] Misc. usability improvements
 * [ ] Add On Hold events to authorization statuses
 * [ ] Address various technical debt
