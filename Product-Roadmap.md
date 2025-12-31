@@ -79,6 +79,7 @@
 ## v0.10.0 Technical Debt and TBD improvements
 * [X] Store BC Registry ID for businesses
 * [X] Misc. usability improvements
+* [ ] Restore ability for Navigators to create submissions on behalf of others
 * [ ] Add On Hold events to authorization statuses
 * [ ] Address various technical debt
 
