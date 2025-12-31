@@ -77,8 +77,8 @@
 * [X] Misc. usability improvements
 
 ## v0.10.0 Technical Debt and TBD improvements
-* [ ] Store BC Registry ID for businesses
-* [ ] Misc. usability improvements
+* [X] Store BC Registry ID for businesses
+* [X] Misc. usability improvements
 * [ ] Add On Hold events to authorization statuses
 * [ ] Address various technical debt
 
