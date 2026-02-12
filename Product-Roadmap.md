@@ -83,4 +83,5 @@
 * [ ] Add On Hold events to authorization statuses
 * [X] Address various technical debt
 * [ ] Add generic project types to PCNS
+* [ ] Proponents will be directed to their contact profile on first login
 
