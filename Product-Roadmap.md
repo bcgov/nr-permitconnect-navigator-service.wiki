@@ -81,6 +81,6 @@
 * [X] Misc. usability improvements
 * [X] Restore ability for Navigators to create submissions on behalf of others
 * [ ] Add On Hold events to authorization statuses
-* [ ] Address various technical debt
+* [X] Address various technical debt
 * [ ] Add generic project types to PCNS
 
