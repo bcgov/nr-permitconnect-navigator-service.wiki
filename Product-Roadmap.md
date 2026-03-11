@@ -82,6 +82,7 @@
 * [X] Restore ability for Navigators to create submissions on behalf of others
 * [ ] Add On Hold events to authorization statuses
 * [X] Address various technical debt
-* [ ] Add generic project types to PCNS
-* [ ] Proponents will be directed to their contact profile on first login
+* [ ] Add generic project types to PCNS (actual release dependent on change management)
+* [X] Proponents will be directed to their contact profile on first login
+* [ ] Navigators can manage project team members and change Primary proponent if necessary
 
