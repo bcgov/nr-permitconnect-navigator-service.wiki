@@ -84,5 +84,12 @@
 * [X] Address various technical debt
 * [ ] Add generic project types to PCNS (actual release dependent on change management)
 * [X] Proponents will be directed to their contact profile on first login
-* [ ] Navigators can manage project team members and change Primary proponent if necessary
+* [X] Navigators can manage project team members and change Primary proponent if necessary
+* [ ] Add ability to search by Authorization rather than by Project
+
+## v0.11.0 Technical Debt, Innovation and Prototyping
+* [ ] Navigation bar redesign
+* [ ] Addition of more PEACH integrations
+* [ ] New features based on business requirements (update this as known)
+
 
