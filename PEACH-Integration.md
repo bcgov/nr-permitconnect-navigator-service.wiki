@@ -34,11 +34,13 @@ This living document is the single home for **all** design work that connects th
 
 ## Design Modules
 
+**IMPORTANT**: PCNS uses the Typscript types defined by PEACH in the backend peach layers and the PCNS [file](https://github.com/bcgov/nr-permitconnect-navigator-service/blob/master/app/src/types/pies.d.ts) "re-defining" them will have to be updated when type/element changes are made to PEACH/PIES.
+
 ### Record Parsing
 
 ### Background & Goals
 
-PCNS must display up-to-date permit lifecycle information drawn from PEACH [**Record**](https://bcgov.github.io/nr-pies/docs/spec/element/message/record)s. A Record groups authorization application events and process codes (e.g., *Pre-Application*, *Referral*, *Decision*) from a source system. One or more Records may be needed to be parsed to create complete tracking data for one authentication.
+PCNS must display up-to-date permit lifecycle information drawn from [**PIES Records**](https://bcgov.github.io/nr-pies/docs/spec/element/message/record) stored in PEACH. A Record groups authorization application [events](https://bcgov.github.io/nr-pies/docs/spec/element/data/event) and [process codes](https://bcgov.github.io/nr-pies/docs/spec/code_system/application_process) (e.g., *Pre-Application*, *Referral*, *Decision*) from a source system. One or more Records may be needed to be parsed to create complete tracking data for one authentication. (*Note: Currently a record represents an entire authrorization of the associated `record_id`. This could be changed with upcoming Record Linkage changes.*)
 
 The goals of this design are:
 
@@ -47,25 +49,28 @@ The goals of this design are:
 
 ### Executive Level Changes
 
-- ~~**New PCNS Endpoint** - `GET peach/process/:recordId` with optional `system_id` query param.~~ Frontend will continue to call PCNS API for status/stage info.
-- **No PEACH calls from the frontend.** 
-- **New PCNS Endpoint** `POST peach/records` - This will be called from a Cron job in OpenShift triggering the data fetching, parsing process, and updating of PCNS database.
-- **New PEACH service and controller layer** in PCNS' backend.
-- **Parser** - Converts raw (PIES) `Record` data from PEACH into status tracking data for a PCNS authorization.
+- **New PCNS Endpoint** `POST peach/record` - This is a fetching endpoint coupled with a body (hence the post) that has permit tracking info to be used to call PEACH through PCNS' API and get up to date PEACH information for given tracking information.
+- **No direct PEACH API calls from the frontend.**
+- **PEACH Sync entry point and Cron Job** - A PCNS pod "copy" to allow a CRON scheduled job to execute a script for syncing of PEACH data to PCNS.
+- **New PEACH route, controller, and service layer** - Route to allow frontend to fetch PEACH data through PCNS, controller to facilitate new route and PEACH data syncing, service layer to connect to PEACH API.
+- **Parser** - Converts raw PIES `Record` data from PEACH into status tracking data for a PCNS authorization.
 
 ### Architecture
 
 ```mermaid
 graph LR
-    OpenShiftCronjob["CronJob"] -- POST peach/records --> Router["Peach Router"]
-    Router --> Controller["Peach Controller"]
-    Controller <--> PeachService["Peach Service"] 
-    PeachService <-- HTTP GET /records --> PEACH["PEACH API"]
-    Controller --> PermitService["Permit Service"]
+    OpenShiftCronjob["CronJob"] -- run peachSync.ts --> Entrypoint["Entrypoint \n peachSync.ts"]
+    Entrypoint  --> Controller["Controller \n peach.ts"]
+    Controller <--> PeachService["Service \n peach.ts"] 
+    PeachService <-- HTTP GET peach/api/records --> PEACH["PEACH API"]
+    Controller --> PermitService["Service \n permit.ts"]
     PermitService --> DB["PCNS DB"]
+    Frontend <-- POST pcns/peach/record --> Router[Router \n peach.ts]
+    Router <--> Controller
+    Controller <--> Parser["Parser \n peach.ts"]
 ```
 
-*Flow description* - The CronJob makes PCNS API call. The backend fetches from PEACH, parses, and updates PCNS DB Permit table.
+*Flow description* - The CronJob calls `peachSync.ts` entry point script triggering the backend to fetch needed data from PEACH API, parse, and update PCNS DB Permit and Permit Treacking tables.
 
 ### Detailed API Design
 
@@ -73,34 +78,46 @@ graph LR
 
 | Method | Path                        | Purpose                                                                                                                |
 | ------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `POST`  | `peach/records`   | A trigger endpoint. Starts the backend process of calling PEACH and updating PCNS.    |
+| `POST` | `peach/record`              | A fetching endpoint. Allows frontend to fetch PEACH status data for immediate status updates in the frontend.          |
 
 ##### Responses
 
-- `202` - Ok, Accepted
+- `200` - Found and status data returned
 - `401` - Unauthorized.
+- `420` - Record not found.
 - `500` - Internal Server Error.
 
 #### Controller Layer
 
-`syncPeachRecords(req, res)`
+`findPriorityPermitTracking`: Used to find the permit tracking with the highest priority to use for fetching most up to date PEACH data. (*Note: this is in lieu of combining records to make one true sorce which was the original intention of PIES/PEACH. This may change with future versions of PEACH*)
+
+`getPeachSummaryController`: Calls PEACH API to get up to date status data and uses `peachParser.ts` to get a usable data format to return to frontend.
+
+`syncPeachRecords(req, res)`:
 
 1. Invokes Peach Service Layer function `getRecords()`.
-  - If any PEACH error codes catch and throw as a PCNS Problem.
+    - If any PEACH error codes catch and throw as a PCNS Problem.
 2. Passes data to parser.
-4. Passes parser result to Permit Service Layer `batchUpdatePermits(permitsToPatch)`
+3. Iterates through parser results to check differential and call Permit Service Layer `upsertPermit`
 
-##### Record Parser
+##### Record Parser - `peachParser.ts`
 
-**Input**: Raw [`Record` payload](https://bcgov.github.io/nr-pies/docs/spec/element/message/record?tab=example#specification) from PEACH.
-**Output**: `ParsedPermits: Permit[]`
+**Input**: Raw PIES Records from PEACH API - `PiesRecord[]`.
+**Output**: `parsedRecords: Record<string, PeachSummary>` - Where the key is a concatination of the `PiesRecord`'s `record_id` + `system_id`
+
+`PeachSummary` - Is an interface that contains all needed status data parsed from the PIES Record
 
 **Rules/Steps**:
 
-1. Sort Records by their process event(s) in `process_event_set` and/or `on_hold_event_set` by the `event.start_datetime || event.start_date` and/or `event.end_datetime || event.end_date` if applicable.
-2. TODO: More logic/sorting for isolating/setting **most recent/accurate** process event beyond dates will likely be needed. To add when implemented.
-2. “Current stage and status” is the "last/assigned" event in the sorted/transformed list.
-3. Build `Permit` object(s) to reflect the permits to be passed to PCNS DB.
+Iterate through each given PIES Record and do the following:
+
+1. Sort the items in the Record's event sets (`process_event_set` and/or `on_hold_event_set`) by the event's `start_datetime` or `event.start_date`. 
+2. Generate status data using the most recent process event or on hold event. The latest item is always used for status data, unless:
+    - The most recent item is an on hold event and it has an `end_datetime` or `end_date` then the process event will be used.
+    - The most recent item is an on hold event and the reason for the on hold is NOT missing information (`MISSING_INFORMATION`). (*Note: This may be temporary depending on if PCNS decides to handle more on hold reasons)
+3. Build `PeachSummary` object(s) to reflect the status of the permits to be passed to PCNS DB.
+
+*Note: More logic/sorting for isolating/setting **most recent/accurate** process event beyond dates may be needed in the future.*
 
 #### Peach Service Layer
 
@@ -108,35 +125,19 @@ graph LR
 
 Isolate PEACH api call(s).
 
-`getRecords()` - Returns raw `Record` JSONs from PEACH API, using Axios.
-
 `getRecord(recordId, sourceSystemId?)` - Returns a raw `Record` JSON from PEACH, using Axios.
-
-#### Permit Service Layer
-
-##### PermitService
-
-Adding a service call to the current `service/permit.ts`. 
-
-`patchPermits(permits)` - Returns patched permits.
-
-##### PermitController
-
-Adding a trigger to `upsertPermitController` to fetch peach status data and call parser before updating new permit. Do not fail if nothing return from PEACH API, only return permit with no status updates.
-
-`patchPermits(permits)` - Returns patched permits.
 
 #### Data Model
 
-No relational changes.
+No relational changes. Peach sync and parsing will intigrate into PCNS' data model so that non PEACH integrate permit types won't be affected.
 
 #### Front-End Integration
 
 - Continue to get tracking data with same service calls - no change.
 - Prop side - Display **Current Phase/Stage/Status** in Tracker UI - no change.
 - Prop side - Render **timeline/tracker** (component already exists - new design coming) - no change.
-- Nav side - Grey out tracking fields for all water and lands authorizations.
-- Nav side - Trigger one time PEACH update for adding new water/land authorizations on "Publish" button click. If no data return display popup message.
+- Nav side - Grey out tracking fields for all PEACH integrated Permit types authorizations.
+- Nav side - Trigger one time PEACH update for adding new authorizations on "Automate & Publish" button click. If no data return display popup message.
 
 ---
 
@@ -150,11 +151,14 @@ All errors from PEACH will be converted to a PCNS `Problem`
 
 #### CronJob
 
-Will be deployed onto Openshift, simple CronJob to hit `POST` endpoint described above.
+Will be deployed onto Openshift, simple CronJob to run peach sync script/entrypoint, described above.
 
-ENV Variables:
-- `PEACH_API_BASE_URL` - e.g. `https://<AZURE_PEACH_API_URL>/api/v1`.
-- `PEACH_CLIENT_ID` / `PEACH_CLIENT_SECRET` - Injected by OpenShift secret. - TODO: Currently not needed as api endpoint is public, will implement when security is implemented on PEACH side.
+ENV Variables/Secrets:
+
+- `SERVER_PEACH_APIPATH` - URL for PEACH API e.g. `https://<AZURE_PEACH_API_URL>/api/v1`.
+- `SERVER_PEACH_TOKENURL` - Token url for keycloak.
+- `SERVER_PEACH_CLIENTID` - Keycloak provide client id from PEACH.
+- `SERVER_PEACH_CLIENTSECRET` - Keycloak provide client secret from PEACH.
 
 ---
 
@@ -168,5 +172,13 @@ ENV Variables:
 ### Open Questions & Future Work
 
 1. ~~Do we need to persist any data in PCNS DB?~~ Yes, for now until PEACH evolves
-2. ~~Should we utilize an in memory cache to hold commonly fetched PEACH data and expose a `POST peach/process/:recordId/refresh` or some kind of cronjob/scheduling for refreshing cache?~~ CronJob to trigger process that updates PCNS DB
+2. ~~Should we utilize an in memory cache to hold commonly fetched PEACH data and expose a `POST peach/process/:recordId/refresh` or some kind of cronjob/scheduling for refreshing cache?~~ CronJob to trigger script/entrypoint that updates PCNS DB
 3. ~~Confirm final UI tracker/timeline design.~~ Done
+
+#### Adding Future Business Domains
+
+Currently, the PCNS ↔ PEACH integration is explicitly scoped to the **Water** and **Lands** business domains. Extending this integration to support additional domains will require updates in both backend and frontend. Changes include, but are not limited to:
+
+- **Tracking ID Prioritization:** The `findPriorityPermitTracking` function dictates which permit tracking ID is used to fetch the most up to date PEACH data. Different business domains may need different prioritization logic. At a bare minimum, any new domain's tracking IDs must be appended to the `PEACH_TRACKING_PRIORITY` constant within the PEACH Controller to be utilizzed by the sync function.
+- **Source System Kinds:** The `source_system_kind` database table will have to set `integrated` field to `true` for all the corresponding row(s) for the new business domain tracking IDs.
+- **Frontend Refactoring:** The current UI implementation relies on specific components, props, local states, and constants tailored the current integrated business domains. Introducing a new domain requires evaluating and potentially refactoring these frontend elements to handle conditional rendering, new status types, and appropriate field-locking mechanisms.
