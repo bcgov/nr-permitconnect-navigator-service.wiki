@@ -80,15 +80,18 @@
 * [X] Store BC Registry ID for businesses
 * [X] Misc. usability improvements
 * [X] Restore ability for Navigators to create submissions on behalf of others
-* [ ] Add On Hold events to authorization statuses
+* [X] Add On Hold events to authorization statuses
 * [X] Address various technical debt
-* [ ] Add generic project types to PCNS (actual release dependent on change management)
+* [ ] Add generic project types to PCNS (IDIR ONLY)
 * [X] Proponents will be directed to their contact profile on first login
 * [X] Navigators can manage project team members and change Primary proponent if necessary
 * [ ] Add ability to search by Authorization rather than by Project
 
 ## v0.11.0 Technical Debt, Innovation and Prototyping
+* [ ] Show On Hold reasons from PEACH to Navigators
+* [ ] Add Target Date to authorization status updates for Navigator case management
 * [ ] Navigation bar redesign
+* [ ] Add generic project types to PCNS (non-IDIR users - pending change management)
 * [ ] Addition of more PEACH integrations
 * [ ] New features based on business requirements (update this as known)
 
