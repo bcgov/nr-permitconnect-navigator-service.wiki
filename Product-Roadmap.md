@@ -82,10 +82,10 @@
 * [X] Restore ability for Navigators to create submissions on behalf of others
 * [X] Add On Hold events to authorization statuses
 * [X] Address various technical debt
-* [ ] Add generic project types to PCNS (IDIR ONLY)
+* [X] Add generic project types to PCNS (IDIR ONLY)
 * [X] Proponents will be directed to their contact profile on first login
 * [X] Navigators can manage project team members and change Primary proponent if necessary
-* [ ] Add ability to search by Authorization rather than by Project
+* [X] Add ability to search by Authorization rather than by Project
 
 ## v0.11.0 Technical Debt, Innovation and Prototyping
 * [ ] Show On Hold reasons from PEACH to Navigators
