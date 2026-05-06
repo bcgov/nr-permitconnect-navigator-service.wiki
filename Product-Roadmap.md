@@ -70,7 +70,7 @@
 * [X] Escalating BF notes
 
 ## v0.9.0 Integration with PEACH (Status data) and Project Team Delegate addition
-* [X] Integrate with initial work from Data Hub (nr-peach) - Lands/Water statuses now automate for data available in PEACH
+* [X] Integrate with initial work from Data Hub (nr-peach) - Lands/Water statuses now automate for data available in PEACH (officially in Prod May 4/2026)
 * [X] Adding project team delegates
 * [X] Housing Info tab UI improvements
 * [X] Enquiry UI improvements
@@ -89,9 +89,9 @@
 
 ## v0.11.0 Technical Debt, Innovation and Prototyping
 * [ ] Show On Hold reasons from PEACH to Navigators
-* [ ] Add Target Date to authorization status updates for Navigator case management
+* [X] Add Target Date to authorization status updates for Navigator case management
 * [ ] Navigation bar redesign
-* [ ] Add generic project types to PCNS (non-IDIR users - pending change management)
+* [ ] Add generic project types to PCNS (non-IDIR users - PENDING CHANGE MANAGEMENT)
 * [ ] Addition of more PEACH integrations
 * [ ] New features based on business requirements (update this as known)
 
