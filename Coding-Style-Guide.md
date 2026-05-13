@@ -155,6 +155,48 @@ For any Vue code, we generally adhere to the [Official Vue Style Guide](https:/
 
 Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. For Visual Studio Code users, we leverage the [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur) plugin and let it manage our code formatting and consistency as its defaults generally align with the official Vue style guide.
 
+.vue file block order shall be `script`, `template`, `style`
+
+Content within `script` shall follow the defined order below. Excluding imports, if a component uses one or more items under a header the appropriate leading comment is to be included as defined here.
+```ts
+<script setup lang="ts">
+// 3rd party imports
+
+// 1st party imports
+
+// 3rd party type imports
+// 1st party type imports
+
+// Constants
+
+// Props
+
+// Interfaces
+
+// Types
+
+// Emits
+
+// Store
+- with `useXStore()` and `storeToRefs(xStore)`
+
+// State
+- ref states followed by computed states, separated by a new line
+
+// Composables
+- excluding `useXStore()`
+
+// Actions
+- functions alphabetized by name, followed by vue lifecycle functions alphabetized by name
+</script>
+
+<template>
+</template>
+
+<style lang="scss" scoped>
+</style>
+```
+
 ### SQL
 
 [](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#sql)
