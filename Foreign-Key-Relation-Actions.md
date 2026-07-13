@@ -8,7 +8,7 @@ This wiki document outlines the relational actions (`onDelete` and `onUpdate`) c
 
 This schema contains the core business domain entities, including activities, projects, permits, and users.
 
-| Model | Foreign Key (Field) | References (Target) | `onDelete` | `onUpdate` |
+| Model | Foreign Key | References (Field) | `onDelete` | `onUpdate` |
 | :--- | :--- | :--- | :--- | :--- |
 | **`access_request`** | `userId` | `user(userId)` | **Cascade** | **Cascade** |
 | **`access_request`** | `groupId` | `group(groupId)` | **Cascade** | **Cascade** |
