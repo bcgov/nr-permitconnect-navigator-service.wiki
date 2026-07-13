@@ -21,8 +21,8 @@ This schema contains the core business domain entities, including activities, pr
 | **`draft`** | `draftCode` | `draft_code(code)` | **Cascade** | **Cascade** |
 | **`electrification_project`** | `activityId` | `activity` | **Cascade** | **Cascade** |
 | **`electrification_project`** | `assignedUserId` | `(userId)` | **SetNull** | **Cascade** |
-| **`electrification_project`** | `projectCategory` | `elect...ect_category_code(code)` | **SetNull** | **Cascade** |
-| **`electrification_project`** | `projectType` | `elect...ect_type_code(code)` | **SetNull** | **Cascade** |
+| **`electrification_project`** | `projectCategory` | `ele...ect_category_code(code)` | **SetNull** | **Cascade** |
+| **`electrification_project`** | `projectType` | `ele...ect_type_code(code)` | **SetNull** | **Cascade** |
 | **`enquiry`** | `activityId` | `activity` | **Cascade** | **Cascade** |
 | **`enquiry`** | `assignedUserId` | `user(userId)` | **SetNull** | **Cascade** |
 | **`general_project`** | `activityId` | `activity` | **Cascade** | **Cascade** |
@@ -42,10 +42,10 @@ This schema contains the core business domain entities, including activities, pr
 | **`permit_tracking`** | `permitId` | `permit` | **Cascade** | **Cascade** |
 | **`permit_tracking`** | `sourceSystemKindId` | `source_system_kind` | **SetNull** | **Cascade** |
 | **`permit_type`** | `sourceSystem` | `source_system_code(code)` | **SetNull** | **Cascade** |
-| **`permit_type_initiative_xref`** | `initiativeId` | `initiative` | **Cascade** | **Cascade** |
-| **`permit_type_initiative_xref`** | `permitTypeId` | `permit_type` | **Cascade** | **Cascade** |
-| **`permit_type_source_system...`** | `permitTypeId` | `permit_type` | **Cascade** | **Cascade** |
-| **`permit_type_source_system...`** | `sourceSystemKindId` | `source_system_kind` | **Cascade** | **Cascade** |
+| **`permit...initiative_xref`** | `initiativeId` | `initiative` | **Cascade** | **Cascade** |
+| **`permit...initiative_xref`** | `permitTypeId` | `permit_type` | **Cascade** | **Cascade** |
+| **`permit...kind_xref`** | `permitTypeId` | `permit_type` | **Cascade** | **Cascade** |
+| **`permit...kind_xref`** | `sourceSystemKindId` | `source_system_kind` | **Cascade** | **Cascade** |
 | **`source_system_kind`** | `sourceSystem` | `source_system_code(code)` | **Restrict** | **Cascade** |
 | **`user`** | `idp` | `identity_provider` | **Restrict** | **Cascade** |
 
