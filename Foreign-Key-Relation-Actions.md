@@ -55,19 +55,19 @@ This schema contains the core business domain entities, including activities, pr
 
 This schema primarily handles access control, authorization (roles, policies, attributes), and group mapping. Every documented foreign key in the `yars` schema enforces a Cascade configuration for both updates and deletions.
 
-| Model | Foreign Key (Field) | References (Target) | `onDelete` | `onUpdate` |
+| Model | Foreign Key | References | `onDelete` | `onUpdate` |
 | :--- | :--- | :--- | :--- | :--- |
-| **`attribute_group`** | `attributeId` | `attribute(attributeId)` | **Cascade** | **Cascade** |
-| **`attribute_group`** | `groupId` | `group(groupId)` | **Cascade** | **Cascade** |
-| **`group`** | `initiativeId` | `initiative(initiativeId)` | **Cascade** | **Cascade** |
-| **`group_role`** | `groupId` | `group(groupId)` | **Cascade** | **Cascade** |
-| **`group_role`** | `roleId` | `role(roleId)` | **Cascade** | **Cascade** |
-| **`policy`** | `actionId` | `action(actionId)` | **Cascade** | **Cascade** |
-| **`policy`** | `resourceId` | `resource(resourceId)` | **Cascade** | **Cascade** |
-| **`policy_attribute`** | `attributeId` | `attribute(attributeId)` | **Cascade** | **Cascade** |
-| **`policy_attribute`** | `policyId` | `policy(policyId)` | **Cascade** | **Cascade** |
-| **`role_policy`** | `policyId` | `policy(policyId)` | **Cascade** | **Cascade** |
-| **`role_policy`** | `roleId` | `role(roleId)` | **Cascade** | **Cascade** |
-| **`subject_group`** | `groupId` | `group(groupId)` | **Cascade** | **Cascade** |
+| **`attribute_group`** | `attributeId` | `attribute` | **Cascade** | **Cascade** |
+| **`attribute_group`** | `groupId` | `group` | **Cascade** | **Cascade** |
+| **`group`** | `initiativeId` | `initiative` | **Cascade** | **Cascade** |
+| **`group_role`** | `groupId` | `group` | **Cascade** | **Cascade** |
+| **`group_role`** | `roleId` | `role` | **Cascade** | **Cascade** |
+| **`policy`** | `actionId` | `action` | **Cascade** | **Cascade** |
+| **`policy`** | `resourceId` | `resource` | **Cascade** | **Cascade** |
+| **`policy_attribute`** | `attributeId` | `attribute` | **Cascade** | **Cascade** |
+| **`policy_attribute`** | `policyId` | `policy` | **Cascade** | **Cascade** |
+| **`role_policy`** | `policyId` | `policy` | **Cascade** | **Cascade** |
+| **`role_policy`** | `roleId` | `role` | **Cascade** | **Cascade** |
+| **`subject_group`** | `groupId` | `group` | **Cascade** | **Cascade** |
 
 ---
