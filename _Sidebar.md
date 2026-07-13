@@ -13,6 +13,7 @@ Table of Contents
     -   [Coding Style Guide](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide)
     -   [Release Checklist](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Release-Checklist)
     -   [Node Typescript Preparations](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Node-Typescript-Preparations)
+    -   [Foreign Key Relation Actions](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Foreign-Key-Relation-Actions)
 
 -   Product Roadmap
     -   [Product Roadmap](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Product-Roadmap)
