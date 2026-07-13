@@ -21,8 +21,8 @@ This schema contains the core business domain entities, including activities, pr
 | **`draft`** | `draftCode` | `draft_code(draftCode)` | **Cascade** | **Cascade** |
 | **`electrification_project`** | `activityId` | `activity(activityId)` | **Cascade** | **Cascade** |
 | **`electrification_project`** | `assignedUserId` | `user(userId)` | **SetNull** | **Cascade** |
-| **`electrification_project`** | `projectCategory` | `electrification_project_category_code(code)` | **SetNull** | **Cascade** |
-| **`electrification_project`** | `projectType` | `electrification_project_type_code(code)` | **SetNull** | **Cascade** |
+| **`electrification_project`** | `projectCategory` | `elect...ect_category_code(code)` | **SetNull** | **Cascade** |
+| **`electrification_project`** | `projectType` | `elect...ect_type_code(code)` | **SetNull** | **Cascade** |
 | **`enquiry`** | `activityId` | `activity(activityId)` | **Cascade** | **Cascade** |
 | **`enquiry`** | `assignedUserId` | `user(userId)` | **SetNull** | **Cascade** |
 | **`general_project`** | `activityId` | `activity(activityId)` | **Cascade** | **Cascade** |
