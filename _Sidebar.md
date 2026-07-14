@@ -6,7 +6,7 @@ Table of Contents
     -   [Software Architecture](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Software-Architecture)
     -   [Localization](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Localization)
     -   [Role Based Access Control](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Role-Based-Access-Control)
-    -   [NR Permitting Exchange, Aggregation and Collection Hub](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/PEACH-Integration)
+    -   [NR Permitting Exchange, Aggregation and Collection Hub (PEACH)](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/PEACH-Integration)
 
 - Developer Resources
     -   [Database Backup](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Database-Backup-and-Restore)
