@@ -111,7 +111,7 @@ graph LR
 
 Iterate through each given PIES Record and do the following:
 
-1. Sort the items in the Record's event sets (`process_event_set` and/or `on_hold_event_set`) by the event's `start_datetime` or `event.start_date`. 
+1. Sort the items in the Record's event sets (`process_event_set` and/or `on_hold_event_set`) by the event's `start_datetime` or `event.start_date`.
 2. Generate status data using the most recent process event or on hold event. The latest item is always used for status data, unless:
     - The most recent item is an on hold event and it has an `end_datetime` or `end_date` then the process event will be used.
     - The most recent item is an on hold event and the reason for the on hold is NOT missing information (`MISSING_INFORMATION`). (*Note: This may be temporary depending on if PCNS decides to handle more on hold reasons)

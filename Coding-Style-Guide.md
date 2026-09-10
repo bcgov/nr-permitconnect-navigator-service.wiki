@@ -1,32 +1,29 @@
-Coding Style Guide
-==================
+# Coding Style Guide
 
 [](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#coding-style-guide)
 
 In order to produce consistent, highly quality and readable code, our team follows certain coding styles and conventions. This document is a reflection of our team's commitment to continuous improvement. Please use this guide as a guidepost on how to keep the code reviews and the overall quality of code high.
 
-Table of Contents
------------------
+## Table of Contents
 
 [](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#table-of-contents)
 
--   [General Formatting](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#general-formatting)
-    -   [Repository Files](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#repository-files)
-        -   [Example Resources](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#example-resources)
-    -   [File Formating](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#file-formatting)
-    -   [Logging](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#logging)
-    -   [Testing](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#testing)
--   [Languages](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#languages)
-    -   [Typescript](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#typescript)
-        -   [Documentation](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#documentation)
-        -   [Formatting](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#formatting-ts)
-        -   [Node.js](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#nodejs)
-        -   [Vue.js](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#vue)
-    -   [SQL](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#sql)
-    -   [YAML](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#yaml)
+- [General Formatting](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#general-formatting)
+  - [Repository Files](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#repository-files)
+    - [Example Resources](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#example-resources)
+  - [File Formating](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#file-formatting)
+  - [Logging](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#logging)
+  - [Testing](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#testing)
+- [Languages](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#languages)
+  - [Typescript](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#typescript)
+    - [Documentation](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#documentation)
+    - [Formatting](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#formatting-ts)
+    - [Node.js](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#nodejs)
+    - [Vue.js](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#vue)
+  - [SQL](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#sql)
+  - [YAML](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#yaml)
 
-General Formatting
-------------------
+## General Formatting
 
 [](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#general-formatting)
 
@@ -38,10 +35,10 @@ Independent of any programming languages, we strive to make sure that all of our
 
 In each of our repositories, we leverage the following tools in order to programatically enforce certain formatting and styles:
 
--   [Editor Config](https://editorconfig.org/) - General coding styles for consistency across IDEs.
-    -   *For Visual Studio Code users, you will need [this](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig) extension*
--   [Git Attributes](https://git-scm.com/docs/gitattributes) - Enforces certain source control formatting paradigms such as line endings.
-    -   In our case, we want to force all text files to use Unix style line endings. This is necessary in order to prevent many headaches on Windows as we code for Unix platforms. Most of the time, this file will only contain the following line: `* text=auto eol=lf`
+- [Editor Config](https://editorconfig.org/) - General coding styles for consistency across IDEs.
+  - *For Visual Studio Code users, you will need [this](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig) extension*
+- [Git Attributes](https://git-scm.com/docs/gitattributes) - Enforces certain source control formatting paradigms such as line endings.
+  - In our case, we want to force all text files to use Unix style line endings. This is necessary in order to prevent many headaches on Windows as we code for Unix platforms. Most of the time, this file will only contain the following line: `* text=auto eol=lf`
 
 If you are starting out a new repository, one of the first few commits should be adding the above tools into source control as it will help ensure that all developers are able to produce consistently styled and formatted code. Check the following section for these example files to use.
 
@@ -49,8 +46,8 @@ If you are starting out a new repository, one of the first few commits should be
 
 [](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#example-resources)
 
--   [.editorconfig](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/assets/.editorconfig) - Editor Config File
--   [.gitattributes](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/assets/.gitattributes) - Git Attributes File
+- [.editorconfig](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/assets/.editorconfig) - Editor Config File
+- [.gitattributes](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/assets/.gitattributes) - Git Attributes File
 
 ### File Formatting
 
@@ -58,10 +55,10 @@ If you are starting out a new repository, one of the first few commits should be
 
 For all of our source code, please ensure that they adhere to the following guidelines:
 
--   Unix style line endings - as that our deployment platform is Unix based, we want to ensure that all line endings use LF and not the Windows style CRLF ending. Make sure to check your git settings and have `autocrlf = true` or `autocrlf = input` ([ref](https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration#_formatting_and_whitespace)).
--   Newline at end of source file - All file should have a newline at the end of source. This mainly prevents the `\ No newline at end of file` message from showing up in Git diffs. However, we also follow this style as that it makes whitespace changes at the end of a file much more succinct, and also prevents any chance of older legacy parsers from choking on file reads due to a lack of an ending newline.
--   UTF-8 File encoding - Unless there exists a reason to do otherwise, all source code shall be formatted in UTF-8 character encoding.
--   Use special characters inline - Unless there exists a reason to do otherwise, it is best to use the special non-ASCII character directly as part of the code as it improves readability (i.e. `const units = 'μs';` vs `const units = '\u03bcs';`).
+- Unix style line endings - as that our deployment platform is Unix based, we want to ensure that all line endings use LF and not the Windows style CRLF ending. Make sure to check your git settings and have `autocrlf = true` or `autocrlf = input` ([ref](https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration#_formatting_and_whitespace)).
+- Newline at end of source file - All file should have a newline at the end of source. This mainly prevents the `\ No newline at end of file` message from showing up in Git diffs. However, we also follow this style as that it makes whitespace changes at the end of a file much more succinct, and also prevents any chance of older legacy parsers from choking on file reads due to a lack of an ending newline.
+- UTF-8 File encoding - Unless there exists a reason to do otherwise, all source code shall be formatted in UTF-8 character encoding.
+- Use special characters inline - Unless there exists a reason to do otherwise, it is best to use the special non-ASCII character directly as part of the code as it improves readability (i.e. `const units = 'μs';` vs `const units = '\u03bcs';`).
 
 ### Logging
 
@@ -69,17 +66,17 @@ For all of our source code, please ensure that they adhere to the following guid
 
 As with any application, there will usually be multiple levels of logging severity. With event logging, we attempt to conform to the syslog protocol as defined in [RFC5424](https://tools.ietf.org/html/rfc5424). Depending on the content that needs to be emitted, we suggest the following contexts in order of severity:
 
--   error - Any code failures or exceptions
--   warning - Any potentially concerning or unintended behaviors here
--   info - Any general operation logging statements - Do NOT emit any potentially identifiable information and secrets at this level
--   http - Only network level access event logging
--   verbose - Any general operation logging statements which provides "in-depth" detail of the runtime/process. Consider this a noisier version of info level
--   debug - Emit generalized debugging messages here - Potentially identifiable information and secrets MAY appear here ONLY with good reason depending on context
--   silly / trace - If required, use this level for any function entry/exit tracing and anything else that would only be useful for fine-grained code behavior tracking
+- error - Any code failures or exceptions
+- warning - Any potentially concerning or unintended behaviors here
+- info - Any general operation logging statements - Do NOT emit any potentially identifiable information and secrets at this level
+- http - Only network level access event logging
+- verbose - Any general operation logging statements which provides "in-depth" detail of the runtime/process. Consider this a noisier version of info level
+- debug - Emit generalized debugging messages here - Potentially identifiable information and secrets MAY appear here ONLY with good reason depending on context
+- silly / trace - If required, use this level for any function entry/exit tracing and anything else that would only be useful for fine-grained code behavior tracking
 
 Whenever possible, when emitting logs, aim to ensure that the name of the function it is being emitted from is also a part of the log message. We suggest this convention as to ensure that we can more easily isolate any bugs or defects just from looking at the logs at a glance and know where to look next. For example, suppose you have a debug level statement coming from the `generateDocument` method. You would ideally want a log statement which looks similar to the following:
 
-```
+```log
 debug generateDocument generated filename abc_123__.docx
 
 ```
@@ -90,19 +87,18 @@ debug generateDocument generated filename abc_123__.docx
 
 Our team strives to ensure that all of our code is reasonably well unit tested in order to provide assurances that our code behaves as intended. We suggest the following guidelines:
 
--   There should be a separate tests directory in the repository.
-    -   This directory should be structured so that it has `common`, `fixtures`, `integration` and `unit` test folders if they apply.
-    -   Common should store any test framework level constructs that are used across many tests. Fixtures should contain any static data objects that are used as part of testing. Integration tests should reside in here if they exist, and unit tests should reside in the unit test folder.
--   Whenever possible, attempt to mimic the code structure in the main source code, including its directory structure.
-    -   Try to ensure there is a one-to-one correspondence with a source code file and its associated code test file.
-    -   Group tests together based on logical functions and units of functionality.
-    -   Whenever possible, describe the path to the component to be tested as discretely as possible. Suppose you are testing the `content` function inside the attachment object which is a part of the models class. A good descriptor for this would be `models.attachment.content` as it shows where the function you are testing is in the object structure.
--   Tests should be written to follow the Arrange, Act, Assert model ([ref](http://wiki.c2.com/?ArrangeActAssert)). While there will be exceptions, the AAA model helps improve test code readability.
--   Ensure that your tests are as concise and specific as possible. While it is easy to get caught up in the environmental details which can affect the outcome of a test, strive to either mock or eliminate those variables from your tests so that they can test exact, specific and concise cases.
--   It is easier to read many small discrete tests checking for assertions than it is to have a large test function which tests many conditions at once.
+- There should be a separate tests directory in the repository.
+  - This directory should be structured so that it has `common`, `fixtures`, `integration` and `unit` test folders if they apply.
+  - Common should store any test framework level constructs that are used across many tests. Fixtures should contain any static data objects that are used as part of testing. Integration tests should reside in here if they exist, and unit tests should reside in the unit test folder.
+- Whenever possible, attempt to mimic the code structure in the main source code, including its directory structure.
+  - Try to ensure there is a one-to-one correspondence with a source code file and its associated code test file.
+  - Group tests together based on logical functions and units of functionality.
+  - Whenever possible, describe the path to the component to be tested as discretely as possible. Suppose you are testing the `content` function inside the attachment object which is a part of the models class. A good descriptor for this would be `models.attachment.content` as it shows where the function you are testing is in the object structure.
+- Tests should be written to follow the Arrange, Act, Assert model ([ref](http://wiki.c2.com/?ArrangeActAssert)). While there will be exceptions, the AAA model helps improve test code readability.
+- Ensure that your tests are as concise and specific as possible. While it is easy to get caught up in the environmental details which can affect the outcome of a test, strive to either mock or eliminate those variables from your tests so that they can test exact, specific and concise cases.
+- It is easier to read many small discrete tests checking for assertions than it is to have a large test function which tests many conditions at once.
 
-Languages
----------
+## Languages
 
 [](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide#languages)
 
@@ -126,12 +122,12 @@ We generally emphasize the use of [TSDoc](https://tsdoc.org/) to annotate our 
 
 In general, the Google style guide on formatting from the TypeScript guide provides a very good framework of the type of code style we would expect in the source code. Key things of note are the following:
 
--   Use braces for all control structures
--   2 spaces for indentation
--   Prefer using functional expressions (i.e. `(arg1, arg2) => { code stuff... }`)
--   Indent 2 spaces for switch statements
--   Semicolons are required at end of statement
--   Attempt to limit lines to 80 characters
+- Use braces for all control structures
+- 2 spaces for indentation
+- Prefer using functional expressions (i.e. `(arg1, arg2) => { code stuff... }`)
+- Indent 2 spaces for switch statements
+- Semicolons are required at end of statement
+- Attempt to limit lines to 80 characters
 
 Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. Make sure if you are using VSCode that all workspace recommended extensions are installed, as auto-formatting should be in place to ensure your files are properly formatted on save.
 
@@ -147,17 +143,18 @@ For the most part, Node.js does not have anything special on top of standard Typ
 
 For any Vue code, we generally adhere to the [Official Vue Style Guide](https://vuejs.org/style-guide/). We will specifically attempt to adhere to their Priority A and B priorities. Key things of note are the following:
 
--   2 spaces for indentation
--   Component names should always be multi-word to avoid collisions ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#full-word-component-names))
--   Filenames of single-file components will always be in PascalCase ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#single-file-component-filename-casing))
--   Prefer self-closing components for components with no content ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#self-closing-components))
--   Use PascalCase for referring to components ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#component-name-casing-in-templates))
+- 2 spaces for indentation
+- Component names should always be multi-word to avoid collisions ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#full-word-component-names))
+- Filenames of single-file components will always be in PascalCase ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#single-file-component-filename-casing))
+- Prefer self-closing components for components with no content ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#self-closing-components))
+- Use PascalCase for referring to components ([ref](https://vuejs.org/style-guide/rules-strongly-recommended.html#component-name-casing-in-templates))
 
 Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. For Visual Studio Code users, we leverage the [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur) plugin and let it manage our code formatting and consistency as its defaults generally align with the official Vue style guide.
 
 .vue file block order shall be `script`, `template`, `style`
 
 Content within `script` shall follow the defined order below. Excluding imports, if a component uses one or more items under a header the appropriate leading comment is to be included as defined here.
+
 ```ts
 <script setup lang="ts">
 // 3rd party imports
@@ -209,12 +206,12 @@ While we do not currently have too much explicit SQL code in our codebases, we w
 
 We mainly use YAML in two places - the OpenAPI 3 specifications for our APIs, and any OpenShift / Kubernetes templates. Since YAML is technically a superset language of JSON ([ref](https://yaml.org/spec/1.2/spec.html#id2759572)) and focuses on human readability, we suggest the following general guidelines:
 
--   All YAML files shall start with an explicit `---` to denote the beginning of a YAML document
-    -   Should there be other YAML documents within the same file, they will also start with an explicit `---`
--   2 spaces for indentation
--   Always indent children elements
--   Do not align values as this makes it harder to parse and manage
--   Insert newlines between modules in an array
+- All YAML files shall start with an explicit `---` to denote the beginning of a YAML document
+  - Should there be other YAML documents within the same file, they will also start with an explicit `---`
+- 2 spaces for indentation
+- Always indent children elements
+- Do not align values as this makes it harder to parse and manage
+- Insert newlines between modules in an array
 
 Generally we will want to let our IDE's formatter handle the formatting as the .editorconfig file will express the desired formatting style. An example of a well formatted YAML is as follows:
 
@@ -259,7 +256,7 @@ objects:
           - "openshift.io/deployer-pod.type=hook-pre"
       destination:
         - - "$namespace=${NAMESPACE}"
-          - "cluster-name=${JOB_NAME}"
-          - "statefulset=patroni-${JOB_NAME}"
-          - role=master
+          - "postgres-operator.crunchydata.com/cluster=crunchy"
 ```
+
+> *Note: The above YAML is for style demonstration purposes. Application network policies in PCNS are managed directly within the Helm chart (`charts/pcns/templates/networkpolicy.yaml`). See [Database](Database) for cluster labels and endpoint conventions.*

@@ -1,21 +1,22 @@
+<!-- markdownlint-disable MD041 -->
 This page outlines the architecture and design principles of the Permit Connect Navigator Service (PCNS) role based access control (RBAC) system.
 
 ## Table of Contents
 
-- [Database schema](#Database-schema)
-- [Group](#Group)
-- [Role](#Role)
-- [Policy](#Policy)
-- [Resource](#Resource)
-- [Action](#Action)
-- [Attribute](#Attribute)
-- [Database](#Database)
-- [Implementation](#Implementation)
+- [Database schema](#database-schema)
+- [Group](#group)
+- [Role](#role)
+- [Policy](#policy)
+- [Resource](#resource)
+- [Action](#action)
+- [Attribute](#attribute)
+- [Database](#database)
+- [Implementation](#implementation)
 
 ## Database schema
 
 ![yarsschema](https://github.com/user-attachments/assets/4472fd84-1b79-48d8-aa4b-64e5d3d88cc4)
-
+<!-- markdownlint-disable MD036 -->
 **Audit columns removed from image for readability**
 
 ## Group
@@ -24,7 +25,7 @@ Users can belong to one or many groups. A group is associated with a specific in
 
 ## Role
 
-Roles are defined by a unique name. Roles are a collection of zero to many policies. 
+Roles are defined by a unique name. Roles are a collection of zero to many policies.
 
 ## Policy
 
@@ -35,7 +36,6 @@ A policy is a unique set of an Action and a Resource. This defines a specific pe
 A Resource is a collection of data. These are typically defined by existing API routes and database tables, but could be extended to anything, including front end application concerns.
 
 Examples: `Submission` & `Permit`
-
 
 ## Action
 
@@ -51,117 +51,117 @@ An attribute is an optional modifier for a policy. They can apply globally to al
 
 ### New tables
 
-| **group**  |                   |
-|--------|-----------------------|
-| PK     | group_id: int           |
-| FK     | initiative_id: uuid |
-|        | name : text       |
-|        | description : text |
-|        | created_by: text      |
-|        | created_at: timestamp |
-|        | updated_by: text      |
-|        | updated_at: timestamp |
-| UNIQUE | group_id, initiative_id|
+| **group** | |
+| --- | --- |
+| PK | group_id: int |
+| FK | initiative_id: uuid |
+| | name : text |
+| | description : text |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
+| UNIQUE | group_id, initiative_id |
 
-| **role**   |                 |
-|--------|-----------------------|
-| PK     | role_id: int         |
-|        | name: text            |
-|        | created_by: text      |
-|        | created_at: timestamp |
-|        | updated_by: text      |
-|        | updated_at: timestamp |
-| UNIQUE | name                  |
+| **role** | |
+| --- | --- |
+| PK | role_id: int |
+| | name: text |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
+| UNIQUE | name |
 
-| **policy**   |                  |
-|--------|-----------------------|
-| PK     | policy_id: int          |
-| FK     | resource_id: int          |
-| FK     | action_id: int          |
-|        | created_by: text      |
-|        | created_at: timestamp |
-|        | updated_by: text      |
-|        | updated_at: timestamp |
+| **policy** | |
+| --- | --- |
+| PK | policy_id: int |
+| FK | resource_id: int |
+| FK | action_id: int |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
 
-| **resource**   |               |
-|--------|-----------------------|
-| PK     | resource_id: int       |
-|        | name: text            |
-|        | created_by: text      |
-|        | created_at: timestamp |
-|        | updated_by: text      |
-|        | updated_at: timestamp |
-| UNIQUE | name                  |
+| **resource** | |
+| --- | --- |
+| PK | resource_id: int |
+| | name: text |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
+| UNIQUE | name |
 
-| **action**   |                 |
-|--------|-----------------------|
-| PK     | action_id: int         |
-|        | name: text            |
-|        | created_by: text      |
-|        | created_at: timestamp |
-|        | updated_by: text      |
-|        | updated_at: timestamp |
-| UNIQUE | name                  |
+| **action** | |
+| --- | --- |
+| PK | action_id: int |
+| | name: text |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
+| UNIQUE | name |
 
-| **attribute**   |                 |
-|--------|-----------------------|
-| PK     | attribute_id: int         |
-|        | name: text            |
-|        | description: text            |
-|        | created_by: text      |
-|        | created_at: timestamp |
-|        | updated_by: text      |
-|        | updated_at: timestamp |
-| UNIQUE | name                  |
+| **attribute** | |
+| --- | --- |
+| PK | attribute_id: int |
+| | name: text |
+| | description: text |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
+| UNIQUE | name |
 
-| **subject_group**   |          |
-|--------|---------------------------|
-| FK     | sub: int             |
-| FK     | group_id: int         |
-|        | created_by: text          |
-|        | created_at: timestamp     |
-|        | updated_by: text          |
-|        | updated_at: timestamp     |
+| **subject_group** | |
+| --- | --- |
+| FK | sub: int |
+| FK | group_id: int |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
 | UNIQUE | sub, group_id |
 
-| **group_role**   |            |
-|--------|-----------------------|
-| FK     | group_id: int           |
-| FK     | role_id: int         |
-|        | created_by: text      |
-|        | created_at: timestamp |
-|        | updated_by: text      |
-|        | updated_at: timestamp |
-| UNIQUE | group_id, role_id      |
+| **group_role** | |
+| --- | --- |
+| FK | group_id: int |
+| FK | role_id: int |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
+| UNIQUE | group_id, role_id |
 
-| **role_policy**   |            |
-|--------|-----------------------|
-| FK     | role_id: int           |
-| FK     | policy_id: int         |
-|        | created_by: text      |
-|        | created_at: timestamp |
-|        | updated_by: text      |
-|        | updated_at: timestamp |
-| UNIQUE | role_id, policy_id  |
+| **role_policy** | |
+| --- | --- |
+| FK | role_id: int |
+| FK | policy_id: int |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
+| UNIQUE | role_id, policy_id |
 
-| **policy_attribute**   |          |
-|--------|---------------------------|
-| FK     | policy_id: int             |
-| FK     | attribute_id: int         |
-|        | created_by: text          |
-|        | created_at: timestamp     |
-|        | updated_by: text          |
-|        | updated_at: timestamp     |
+| **policy_attribute** | |
+| --- | --- |
+| FK | policy_id: int |
+| FK | attribute_id: int |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
 | UNIQUE | policy_id, attribute_id |
 
-| **attribute_group**   |          |
-|--------|---------------------------|
-| FK     | attribute_id: int             |
-| FK     | group_id: int         |
-|        | created_by: text          |
-|        | created_at: timestamp     |
-|        | updated_by: text          |
-|        | updated_at: timestamp     |
+| **attribute_group** | |
+| --- | --- |
+| FK | attribute_id: int |
+| FK | group_id: int |
+| | created_by: text |
+| | created_at: timestamp |
+| | updated_by: text |
+| | updated_at: timestamp |
 | UNIQUE | attribute_id, group_id |
 
 ## Implementation

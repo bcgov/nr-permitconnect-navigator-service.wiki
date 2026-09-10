@@ -14,7 +14,7 @@ Changes to the following tsconfig values will be required:
 * "noEmit": true
 * "allowImportingTsExtensions": true
 
-### package.json 
+### package.json
 
 Add the following key-value to the top level of package.json:
 
@@ -65,7 +65,7 @@ Start by regex searching with the following regex to handle imports starting wit
 
 `import(?:["'\s]*([\w*{}\n\r\t, ]+)\s)from\s*?["'](.\/\w.*)';`
 
-With the replacement statement: 
+With the replacement statement:
 
 `import $1 from '$2.ts'`
 
@@ -73,7 +73,7 @@ Then replace imports starting with `../`:
 
 `import(?:["'\s]*([\w*{}\n\r\t, ]+)\s)from\s*?["'](..\/\w.*)';`
 
-With the replacement statement: 
+With the replacement statement:
 
 `import $1 from '$2.ts'`
 
@@ -89,7 +89,7 @@ As named imports from a JSON file into an ECMAScript module are not allowed when
 
 Currently only `app.ts` has an import for `package.json`, but please check if other imports have occurred.
 
-Named imports suchs as: 
+Named imports suchs as:
 
 ```js
 import { name as appName } from './package.json';

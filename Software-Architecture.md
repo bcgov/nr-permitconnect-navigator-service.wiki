@@ -1,37 +1,39 @@
+<!-- markdownlint-disable MD041 -->
 This page outlines the general architecture and design principles of the Permit Connect Navigator Service (PCNS). It is mainly intended for a technical audience, and for people who want to have a better understanding of how the system works.
 
 ## Table of Contents
 
-- [Infrastructure](#Infrastructure)
-- [Database Schema](#Database-Schema)
-- [Code Design](#Code-Design)
+- [Infrastructure](#infrastructure)
+- [Database Schema](#database-schema)
+- [Code Design](#code-design)
 
 ## Infrastructure
 
 * [PCNS high level Infrastructure overview](https://github.com/user-attachments/assets/ed06135a-e15a-4283-8b90-ea434ac34046)
 
 ### 3rd Party APIs
-* Common Object Management Service (COMS) ([ref](https://github.com/bcgov/common-object-management-service/))
-* BC Address Geocoder ([ref](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder)]
-* OpenStreet Map ([ref](https://operations.osmfoundation.org/policies/tiles/)]
-* Orgbook ([ref](https://orgbook.gov.bc.ca/search)]
-* ATS
-* Common Hosted Email Service ([ref](https://github.com/bcgov/common-hosted-email-service)]
-* NR Permitting Exchange, Aggregation and Collection Hub (PEACH) ([ref](https://github.com/bcgov/nr-peach)]
+
+- Common Object Management Service (COMS) ([ref](https://github.com/bcgov/common-object-management-service/))
+- BC Address Geocoder ([ref](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder)]
+- OpenStreet Map ([ref](https://operations.osmfoundation.org/policies/tiles/)]
+- Orgbook ([ref](https://orgbook.gov.bc.ca/search)]
+- ATS
+- Common Hosted Email Service ([ref](https://github.com/bcgov/common-hosted-email-service)]
+- NR Permitting Exchange, Aggregation and Collection Hub (PEACH) ([ref](https://github.com/bcgov/nr-peach)]
 
 ## Database Schema
 
-The PostgreSQL database is written and handled via managed, code-first migrations. We generally store tables containing activities, initiatives, enquiries, permits, projects, users, and how they relate to each other. We enforce foreign key integrity by invoking `onUpdate` and `onDelete` cascades in Postgres. This ensures that we do not have dangling references when entries are removed from the system.
+The PostgreSQL database is written and handled via managed, code-first migrations (executed automatically during application pod startup via a Knex `migrate` initContainer; see [Database](Database#database-schema-migrations)). We generally store tables containing activities, initiatives, enquiries, permits, projects, users, and how they relate to each other. We enforce foreign key integrity by invoking `onUpdate` and `onDelete` cascades in Postgres. This ensures that we do not have dangling references when entries are removed from the system.
 
 The following figures depict the database schema structure as of Dec 2025.
 
-* [PCNS Schema](https://github.com/user-attachments/assets/703cfdc4-5556-4c7d-8394-0b8e203bcf73)
+- [PCNS Schema](https://github.com/user-attachments/assets/703cfdc4-5556-4c7d-8394-0b8e203bcf73)
 
 ### Auditing
 
 We use a generic audit schema table to track any update and delete operations done on the database. This table is only modified by database via table triggers, and is not accessible by the PCNS application itself. This meets most general security, tracking and auditing requirements.
 
-* [Audit Schema](https://github.com/bcgov/nr-permitconnect-navigator-service/assets/29000578/24600408-1f9a-4ff8-b40a-eb449c65e8ab)
+- [Audit Schema](https://github.com/bcgov/nr-permitconnect-navigator-service/assets/29000578/24600408-1f9a-4ff8-b40a-eb449c65e8ab)
 
 ## Code Design
 

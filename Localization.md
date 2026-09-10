@@ -1,9 +1,10 @@
+<!-- markdownlint-disable MD041 -->
 This page outlines the general design principles of the Permit Connect Navigator Service (PCNS) localization.
 
 ## Table of Contents
 
-- [Supported Languages](#Supported-languages)
-- [Developers](#Developers)
+- [Supported Languages](#supported-languages)
+- [Developers](#developers)
 
 ## Supported Languages
 
@@ -19,7 +20,7 @@ Localization files are stored in `/frontend/src/locales/`
 
 ### JSON Format
 
-Each view, component, enum, & constant should have its own grouping. This may result in duplication of strings but allows each to be translated on it's own instead of referencing common values. Ideally nesting should never go below 2 levels for speed purposes. Key naming is to be done in camel case. 
+Each view, component, enum, & constant should have its own grouping. This may result in duplication of strings but allows each to be translated on it's own instead of referencing common values. Ideally nesting should never go below 2 levels for speed purposes. Key naming is to be done in camel case.
 
 In the below example `groupName` is the name of an application enum, `homeView` is a top level view, and `loginButton` is a component.
 
@@ -81,4 +82,3 @@ Using the `t` object, reference the translation key.
   </p>
 </template>
 ```
-
