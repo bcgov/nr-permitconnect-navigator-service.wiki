@@ -9,7 +9,17 @@ This page outlines the general architecture and design principles of the Permit 
 
 ## Infrastructure
 
-* [PCNS high level Infrastructure overview](https://github.com/user-attachments/assets/ed06135a-e15a-4283-8b90-ea434ac34046)
+- [PCNS high level Infrastructure overview](https://github.com/user-attachments/assets/ed06135a-e15a-4283-8b90-ea434ac34046)
+
+### Database Infrastructure
+
+PCNS utilizes a standalone PostgreSQL cluster managed by the Crunchy PostgreSQL Operator (PGO) on the BC Gov Silver cluster. Application pods connect through a high-availability pgBouncer connection pooler (`crunchy-pgbouncer`), while database administration and schema migrations target the primary instance (`crunchy-primary`). Automated backups and continuous WAL archiving are handled by pgBackRest to local NetApp storage and remote S3 object storage.
+
+For detailed database architecture, topologies, and deployment workflows, see:
+
+- [Database](Database)
+- [Database Deployment](Database-Deployment)
+- [Database Backup and Restore](Database-Backup-and-Restore)
 
 ### 3rd Party APIs
 

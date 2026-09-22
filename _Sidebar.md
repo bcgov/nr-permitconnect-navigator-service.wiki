@@ -10,12 +10,15 @@ Table of Contents
   - [Permitting Exchange, Aggregation and Collection Hub (PEACH)](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/PEACH-Integration)
 
 - Developer Resources
-    -   [Database Backup](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Database-Backup-and-Restore)
-    -   [Coding Style Guide](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide)
-    -   [Release Checklist](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Release-Checklist)
-    -   [Node Typescript Preparations](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Node-Typescript-Preparations)
-    -   [Foreign Key Relation Actions](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Foreign-Key-Relation-Actions)
-    -   [Metabase](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Metabase)
+  - [Coding Style Guide](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Coding-Style-Guide)
+  - [Database](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Database)
+  - [Database Deployment](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Database-Deployment)
+  - [Database Backup and Restore](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Database-Backup-and-Restore)
+  - [Legacy Patroni Database (Deprecated)](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Legacy-Patroni-Database)
+  - [Foreign Key Relation Actions](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Foreign-Key-Relation-Actions)
+  - [Metabase](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Metabase)
+  - [Node Typescript Preparations](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Node-Typescript-Preparations)
+  - [Release Checklist](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Release-Checklist)
 
 - Product Roadmap
   - [Product Roadmap](https://github.com/bcgov/nr-permitconnect-navigator-service/wiki/Product-Roadmap)

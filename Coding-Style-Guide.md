@@ -243,17 +243,17 @@ objects:
   - apiVersion: secops.pathfinder.gov.bc.ca/v1alpha1
     kind: NetworkSecurityPolicy
     metadata:
-      name: "${APP_NAME}-app-${JOB_NAME}-pods-to-patroni-master-${NAMESPACE}"
+      name: "${APP_NAME}-app-${JOB_NAME}-pods-to-crunchydb-${NAMESPACE}"
     spec:
       description: |
-        Allow pods to open connections to patroni cluster
+        Allow pods to open connections to CrunchyDB cluster (pgBouncer / primary)
       source:
         - - "$namespace=${NAMESPACE}"
           - "app=${APP_NAME}-${JOB_NAME}"
-          - "deploymentconfig=${APP_NAME}-app-${JOB_NAME}"
+          - "deployment=${APP_NAME}-app-${JOB_NAME}"
           - role=app
         - - "$namespace=${NAMESPACE}"
-          - "openshift.io/deployer-pod.type=hook-pre"
+          - "helm.sh/chart=pcns"
       destination:
         - - "$namespace=${NAMESPACE}"
           - "postgres-operator.crunchydata.com/cluster=crunchy"

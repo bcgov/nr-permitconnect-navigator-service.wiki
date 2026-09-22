@@ -98,14 +98,15 @@ PCNS maintains two distinct Helm charts: the application chart (`charts/pcns`) a
   - This README is programmatically generated — do NOT edit it manually.
 - **Published Chart Lag Gotcha:** Remember that `deployer.yaml` installs the application from the published GitHub Pages repository (`https://bcgov.github.io/nr-permitconnect-navigator-service/`), not from local files. New chart modifications will only take effect in target environments after the PR is merged to `master` and the `charts-release.yaml` workflow publishes the package.
 
-    -   `version` should get a patch bump (e.g. `0.0.15` -> `0.0.16`).
-    -   `appVersion` should get the actual application version change (e.g. `0.4.0` -> `0.5.0`).
--   In a unix terminal, `cd` to the `/charts/<appname>` directory wherever the `Chart.yaml` file is at.
+#### Database Infrastructure Chart (`infra/crunchydb`)
 
--   Run `helm-docs`. This will automatically update the README.md that is in the helm chart.
+- The database chart is located in `infra/crunchydb` and is **not** published to GitHub Pages (it is kept internal to the repository).
+- If updating dependencies (such as `crunchy-postgres` or `crunchy-postgres-tools`) or cluster parameters in `infra/crunchydb/values.yaml`:
+  - Bump `version` in `infra/crunchydb/Chart.yaml`.
+  - Run `helm-docs` inside `infra/crunchydb` to update `infra/crunchydb/README.md`.
+  - **Deployment Order:** Any database infrastructure or configuration changes must be deployed **first** via the manual GitHub Actions workflow `database.yaml` before running application releases. See [Database Deployment](Database-Deployment).
 
-    -   This README is always programatically generated from our helm chart - you should NOT be updating this README manually without a good reason.
--   Commit the changes with the following commit message:
+- Commit the changes with the following commit message:
 
     ```text-adblock
     Routine Dockerfile and Helm chart version bumps
