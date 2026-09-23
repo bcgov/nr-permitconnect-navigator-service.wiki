@@ -1,5 +1,5 @@
 <!-- markdownlint-disable MD041 -->
-> [WARNING]
+> [!WARNING]
 > **DEPRECATED — LEGACY PATRONI INFRASTRUCTURE**
 > This page documents the legacy subchart Patroni database setup and the BCDevOps `backup-container` CronJob strategy.
 > PCNS has migrated to standalone CrunchyDB (PGO) on PostgreSQL 18.

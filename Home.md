@@ -13,8 +13,11 @@ PCNS is a case management application meant to serve the needs of the NRM Permit
 
 - [Coding Style Guide](Coding-Style-Guide)
 - [Database](Database)
-- [Database Deployment](Database-Deployment)
-- [Database Backup and Restore](Database-Backup-and-Restore)
+  - [Database Architecture](Database-Architecture)
+  - [Database Deployment](Database-Deployment)
+  - [Database Operations](Database-Operations)
+  - [Database Backup and Restore](Database-Backup-and-Restore)
+  - [Legacy Patroni Database (Deprecated)](Legacy-Patroni-Database)
 - [Foreign Key Relation Actions](Foreign-Key-Relation-Actions)
 - [Metabase](Metabase)
 - [Node Typescript Preparations](Node-Typescript-Preparations)

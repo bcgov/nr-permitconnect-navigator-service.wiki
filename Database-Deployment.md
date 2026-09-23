@@ -3,10 +3,9 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [Repository Layout](#repository-layout)
 - [One-Time Namespace Setup](#one-time-namespace-setup)
   - [S3 Backup Secret Configuration (`s3-pgbackrest`)](#s3-backup-secret-configuration-s3-pgbackrest)
-  - [PR Shared Database Role (`pruser` - Dev Only)](#pr-shared-database-role-pruser---dev-only)
+  - [PR Shared Database Role: `pruser` (Dev Only)](#pr-shared-database-role-pruser-dev-only)
 - [Two-Stage Deployment Model](#two-stage-deployment-model)
   - [Stage 1: Database Infrastructure (`database.yaml`)](#stage-1-database-infrastructure-databaseyaml)
   - [Stage 2: Application Release (`deployer.yaml`)](#stage-2-application-release-deployeryaml)
@@ -15,13 +14,6 @@
   - [Wildcard Routing via pgBouncer](#wildcard-routing-via-pgbouncer)
   - [PR Deployment and Teardown Lifecycle](#pr-deployment-and-teardown-lifecycle)
   - [Recreating or Recovering a Destroyed PR Database](#recreating-or-recovering-a-destroyed-pr-database)
-- [Cluster Sizing and Quotas](#cluster-sizing-and-quotas)
-  - [Per-Environment Allocations](#per-environment-allocations)
-  - [Storage Sizing Gotcha (PGDATA and WAL)](#storage-sizing-gotcha-pgdata-and-wal)
-  - [Quota and Sidecar Overhead of a 3rd Replica](#quota-and-sidecar-overhead-of-a-3rd-replica)
-- [Architectural Workarounds and Design Decisions](#architectural-workarounds-and-design-decisions)
-  - [The Five Essential Workarounds](#the-five-essential-workarounds)
-  - [Explicitly Rejected Patterns and Non-Workarounds](#explicitly-rejected-patterns-and-non-workarounds)
 - [Deployment Troubleshooting](#deployment-troubleshooting)
   - [Pre-Flight DB Check Failures](#pre-flight-db-check-failures)
   - [Missing `s3-pgbackrest` Secret Wedges Cluster](#missing-s3-pgbackrest-secret-wedges-cluster)
@@ -35,48 +27,6 @@
 The Permit Connect Navigator Service (PCNS) decouples database infrastructure from the application release lifecycle.
 
 Deployments follow a strict **Two-Stage Model**: Database infrastructure must be provisioned and verified healthy before any application chart deployment begins.
-
----
-
-## Repository Layout
-
-The relevant database and deployment files in the repository are organized as follows:
-
-```plaintext
-infra/crunchydb/
-  Chart.yaml                  # Chart; dependencies: crunchy-postgres, crunchy-postgres-tools
-  values.yaml                 # Base cluster defaults
-  README.md                   # Auto-generated documentation
-  templates/
-    networkpolicy.yaml        # Database ingress network traffic policy
-
-charts/pcns/
-  Chart.yaml                  # Chart version
-  values.yaml                 # Base app values, includes default `database:` connection settings
-  README.md                   # Auto-generated documentation
-  templates/
-    dbpermissions.yaml        # Pre-install / pre-upgrade hook Job 
-    deployment.yaml           # App Deployment with `migrate` initContainer 
-    peachsynccronjob.yaml     # Background sync job, shares the same database wiring
-    networkpolicy.yaml        # App ingress network traffic policy
-
-.github/environments/
-  values.dev.yaml             # App chart values for Dev
-  values.test.yaml            # App chart values for Test
-  values.prod.yaml            # App chart values for Prod
-  values.pr.yaml              # App chart values for PR deployments
-  values.db.dev.yaml          # Database chart values for Dev
-  values.db.test.yaml         # Database chart values for Test
-  values.db.prod.yaml         # Database chart values for Prod
-
-.github/workflows/
-  database.yaml               # Manual workflow_dispatch: Deploys CrunchyDB per environment
-  deployer.yaml               # Reusable deployment workflow (pre-flight check + helm upgrade)
-  push.yaml                   # Release pipeline on master: Dev -> Test -> Prod
-  pull-request.yaml           # PR ephemeral lifecycle: deploy, seed, teardown
-  charts-lint.yaml            # PR linter, template renderer, version bump validation
-  charts-release.yaml         # Publishes charts/** to gh-pages via chart-releaser
-```
 
 ---
 
@@ -129,7 +79,7 @@ stringData:
 EOF
 ```
 
-### PR Shared Database Role (`pruser` - Dev Only)
+### PR Shared Database Role: `pruser` (Dev Only)
 
 In `d9d78e-dev`, pull requests share the central CrunchyDB instance using an isolated database pattern. This requires a dedicated PostgreSQL role `pruser` and matching Kubernetes secret `crunchy-pr-user`.
 
@@ -286,81 +236,6 @@ If you need the PR database populated with realistic test records instead of an 
 
 ---
 
-## Cluster Sizing and Quotas
-
-### Per-Environment Allocations
-
-| Environment | Namespace Quota (CPU / Mem / Storage) | CrunchyDB Configuration |
-| --- | --- | --- |
-| **Dev (`d9d78e-dev`)** | 4 CPU / 8 GiB / 32 GiB | `values.db.dev.yaml`: Data PVC `4Gi`, Memory requests `512Mi` / limits `1Gi`, 2 HA replicas |
-| **Test (`d9d78e-test`)** | 2 CPU / 2 GiB / 32 GiB | `values.db.test.yaml`: Chart defaults (`{}`): Data PVC `2Gi`, Memory requests `256Mi` / limits `512Mi`, 2 HA replicas |
-| **Prod (`d9d78e-prod`)** | 2 CPU / 4 GiB / 32 GiB | `values.db.prod.yaml`: Data PVC `3Gi`, Memory requests `1Gi` / limits `1536Mi`, Repo1 backup PVC `3Gi`, pgBouncer limits `200m` / `256Mi` |
-
-**Production Tuning Parameters:**
-`values.db.prod.yaml` tunes internal Patroni parameters for the production workload:
-
-- `shared_buffers: 192MB`
-- `wal_buffers: 8MB`
-- `min_wal_size: 128MB`
-- `max_wal_size: 256MB`
-- `max_slot_wal_keep_size: 512MB`
-
-> [!NOTE]
-> The `patroni:` configuration blocks in `values.db.*.yaml` configure Crunchy's **internal Patroni consensus manager**. These are active configuration directives for PGO, not remnants of the old subchart.
-
-### Storage Sizing Gotcha (PGDATA and WAL)
-
-The Crunchy PostgreSQL subchart (0.6.6) does not expose an independent `walVolume` configuration. Consequently:
-
-- Both **`PGDATA`** and **Write-Ahead Logs (`pg_wal`)** reside on the **same data PVC**.
-- An empty PostgreSQL 18 installation requires approximately 40–60 MiB for base catalog files.
-- However, based on `max_wal_size` (256 MiB) and `max_slot_wal_keep_size` (512 MiB), an active or newly initialized cluster can immediately consume **250 MiB to 800 MiB** before storing any user tables.
-- **Rule:** Never allocate a data PVC smaller than `1Gi` (minimum recommended: `2Gi`–`4Gi`).
-- **Backup storage (repo1):** Volume consumption on `netapp-file-backup` is dominated by **archived WAL files**, not baseline database dumps. PGO enforces a short archive timeout, causing continuous WAL archiving even during low application activity.
-
-### Quota and Sidecar Overhead of a 3rd Replica
-
-Each Crunchy PostgreSQL replica runs **three sidecars** (`replicaCertCopy`, `pgbackrest`, and `pgbackrestConfig`), adding **~160 MiB memory** and dedicated CPU requests per pod.
-
-Moving from 2 to 3 replicas increases database resource usage by 50%:
-
-- **Storage:** During the migration cutover when Patroni and Crunchy coexist, 3 replicas pushes namespace storage to **~27 GiB / 32 GiB**, leaving almost no headroom for WAL spikes. 2 replicas uses **~24 GiB**.
-- **Memory:** In `test` (`d9d78e-test`), the total namespace memory quota is capped at **2 GiB**. 3 replicas cannot physically schedule alongside pgBouncer (2 replicas) and the application.
-
----
-
-## Architectural Workarounds and Design Decisions
-
-### The Five Essential Workarounds
-
-To support BC Gov OpenShift constraints, the upstream `crunchy-postgres` 0.6.6 chart required five specific patterns:
-
-1. **PostgreSQL 15+ Public Schema Permissions:**
-   - _Problem:_ Starting in PostgreSQL 15, the `CREATE` permission on the `public` schema was revoked from all users except the database owner. Chart 0.6.6 does not expose `spec.databaseInitSQL` or annotations like `autoCreateUserSchema`.
-   - _Workaround:_ Solved via the Helm pre-install/pre-upgrade hook Job `dbpermissions.yaml`, which connects to `crunchy-primary` as `postgres` to run `GRANT ALL ON SCHEMA public TO "<appuser>"`.
-2. **Dynamic Ephemeral PR Databases:**
-   - _Problem:_ Chart 0.6.6 hardcodes `spec.users` to `[<cluster_name>, postgres]`.
-   - _Workaround:_ Static shared role `pruser` + dynamic `CREATE DATABASE "pr-N" OWNER pruser` handled in the `dbpermissions` hook.
-3. **Dual Retention Split (repo1 vs repo2):**
-   - _Problem:_ The subchart writes a single `retention` parameter across both local PVC (repo1) and remote S3 (repo2). We need 7-day retention locally on PVC, but 365-day retention on remote S3.
-   - _Workaround:_ `database.yaml` applies a post-deployment patch to set retention count to 365.
-4. **Chart Publication Isolation:**
-   - _Problem:_ `chart-releaser` automatically packages and publishes all charts in the `charts/` root directory to GitHub Pages.
-   - _Workaround:_ The CrunchyDB chart was placed in `infra/crunchydb/` so it remains internal to the repo.
-5. **Decoupled S3 Secrets:**
-   - _Problem:_ Upstream chart attempts to generate and own the S3 credential secret.
-   - _Workaround:_ Configured `createS3Secret: false` and referenced the pre-existing secret via `s3Secret: s3-pgbackrest`.
-
-### Explicitly Rejected Patterns and Non-Workarounds
-
-- **`bcgov/action-crunchy` (Rejected):** Enforces a rigid `<release>-crunchy` naming convention, packages its own chart version, and limits custom retention policies.
-- **Forking `crunchy-postgres` (Rejected):** High maintenance burden to track upstream changes.
-- **Patching `spec.users` dynamically (Rejected):** Every subsequent Helm upgrade resets the specification. When PGO detects a removed user from `spec.users`, it deletes the Kubernetes secret but **orphans the database and role** in PostgreSQL.
-- **Three-instance HA topology (Rejected):** Crunchy PGO coordinates primary election through Kubernetes leader leases, so two database instances can provide automatic failover. A third instance would preserve standby redundancy during a failure, but the additional storage and memory would exceed or severely constrain current quotas (~27 GiB / 32 GiB storage during cutover; 2 GiB memory cap in `test`). See [High Availability Architecture](Database#high-availability-architecture-2-vs-3-replicas).
-- **Disabled `podNetworkPolicy` (Design Choice, Not a Workaround):** `crunchy-postgres-tools.networking.podNetworkPolicy` is deliberately set to `false`. The subchart's rendered policy is unconstrained and permits all traffic. All pod ingress network policies are explicitly authored and managed within the application chart (`charts/pcns/templates/networkpolicy.yaml`).
-
----
-
 ## Deployment Troubleshooting
 
 ### Pre-Flight DB Check Failures
@@ -425,7 +300,7 @@ If database pods stay in `Pending` with scheduling failure events:
 oc describe resourcequota -n $NAMESPACE
 ```
 
-Review PVC storage capacity, memory limits, and CPU limits against the table in [Per-Environment Allocations](#per-environment-allocations). If necessary, clean up orphaned PVCs from uninstalled releases or request a quota adjustment.
+Review PVC storage capacity, memory limits, and CPU limits against the table in [Per-Environment Allocations](Database-Architecture#per-environment-allocations). If necessary, clean up orphaned PVCs from uninstalled releases or request a quota adjustment.
 
 ---
 
