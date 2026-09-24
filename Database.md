@@ -9,7 +9,6 @@
   - [Deployment](#deployment)
   - [Backup and Restore](#backup-and-restore)
   - [Legacy Patroni Database](#legacy-patroni-database)
-- [Recommended Reading Order](#recommended-reading-order)
 - [Related Documentation](#related-documentation)
 
 ---
