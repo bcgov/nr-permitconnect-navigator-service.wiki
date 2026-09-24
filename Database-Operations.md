@@ -9,6 +9,7 @@
   - [Superuser vs Pooler Connection Rule](#superuser-vs-pooler-connection-rule)
   - [Retrieving Credentials](#retrieving-credentials)
   - [Local Access via Port-Forward](#local-access-via-port-forward)
+    - [Connecting to a PR Database](#connecting-to-a-pr-database)
   - [Exporting and Importing Logical Dumps](#exporting-and-importing-logical-dumps)
 - [Database Schema Migrations](#database-schema-migrations)
   - [In-Cluster Execution](#in-cluster-execution)
@@ -107,6 +108,40 @@ PGPASSWORD=$ADMIN_PASS psql "host=localhost port=15433 dbname=$ADMIN_DB_NAME use
 
 > [!IMPORTANT]
 > Direct connections to the HA primary use the `postgres` superuser credentials and require SSL mode `require` in both CLI and GUI clients.
+
+#### Connecting to a PR Database
+
+PR databases share the CrunchyDB cluster in `d9d78e-dev`. Each PR database is named `pr-<PR_NUMBER>` and uses the shared `pruser` credentials from the `crunchy-pr-user` secret.
+
+In one terminal, start the pgBouncer port-forward:
+
+```bash
+export NAMESPACE=d9d78e-dev
+
+oc -n $NAMESPACE port-forward svc/crunchy-pgbouncer 15432:5432
+```
+
+In a second terminal, retrieve the PR credentials and connect:
+
+```bash
+export NAMESPACE=d9d78e-dev
+export PR_USER=$(oc -n $NAMESPACE get secret crunchy-pr-user -o jsonpath='{.data.user}' | base64 -d)
+export PR_PASS=$(oc -n $NAMESPACE get secret crunchy-pr-user -o jsonpath='{.data.password}' | base64 -d)
+
+PGPASSWORD=$PR_PASS psql -h localhost -p 15432 -U $PR_USER -d $PR_DB
+```
+
+> [!NOTE]
+> For a GUI like DBeaver, create a PostgreSQL connection using **Host** connection type with this configuration:
+>
+> - Host: `localhost`
+> - Port: `15432` *(or the local port used in the `port-forward` command)*
+> - Database: `crunchy`
+> - Username: `pruser`
+> - Password: value from `$PR_PASS`
+> - Show all databases: enabled *(if this isn't enabled you will only see the `dev` crunchy database)*
+>
+> **Only** use the pgBouncer connection for PR application queries.
 
 ### Exporting and Importing Logical Dumps
 
