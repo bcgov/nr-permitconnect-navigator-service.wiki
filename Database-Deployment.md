@@ -9,6 +9,7 @@
 - [Two-Stage Deployment Model](#two-stage-deployment-model)
   - [Stage 1: Database Infrastructure (`database.yaml`)](#stage-1-database-infrastructure-databaseyaml)
   - [Stage 2: Application Release (`deployer.yaml`)](#stage-2-application-release-deployeryaml)
+- [CrunchyDB Image Upgrade Procedure](#crunchydb-image-upgrade-procedure)
 - [Ephemeral PR Database Isolation](#ephemeral-pr-database-isolation)
   - [Shared Cluster, Isolated Databases](#shared-cluster-isolated-databases)
   - [Wildcard Routing via pgBouncer](#wildcard-routing-via-pgbouncer)
@@ -172,6 +173,118 @@ Invoked automatically by `push.yaml` (master commits) or `pull-request.yaml` (PR
 4. **Migration initContainer:** The `migrate` container invokes the Knex CLI with the production `sbin/knexfile.js`. The main container remains blocked until this step finishes.
 5. **Application start:** The API container starts and serves traffic through `crunchy-pgbouncer:5432`.
 6. **PR seed (PRs only):** Runs `npx knex seed:run --specific=dev_groups.js` to populate mock permission groups.
+
+## CrunchyDB Image Upgrade Procedure
+
+> [!WARNING]
+> This procedure is **only** for a new CrunchyDB image that remains on the same PostgreSQL major version. A PostgreSQL major-version upgrade, such as PostgreSQL 18 to 19, is a separate migration project and must not be treated as a routine image update.
+
+### 1. Confirm the Upgrade Type
+
+For a rebuild or minor/patch update within current PostgreSQL major version, update the image tag and leave `postgresVersion` unchanged:
+
+```yaml
+crunchyImage: artifacts.developer.gov.bc.ca/bcgov-docker-local/crunchy-postgres:<new-tag>
+postgresVersion: 18 # Keep this unchanged for an image update that has a postgres minor/patch update
+```
+
+Before making the change, confirm that:
+
+- The new image exists in the [BC Government registry](https://artifacts.developer.gov.bc.ca/ui/packages/docker:%2F%2Fcrunchy-postgres).
+- The image contains the expected PostgreSQL major version.
+- The image is compatible with the deployed [`crunchy-postgres`](https://github.com/bcgov/crunchy-postgres) chart version.
+- The bundled pgBackRest version supports the configured repositories.
+- Required PostgreSQL extensions are available in the image.
+- A recent backup exists and can be inspected.
+
+### 2. Update Every Image Reference
+
+Update both chart values that use the database image:
+
+1. The database chart's `crunchyImage` value in `infra/crunchydb/values.yaml`.
+2. The application chart's `database.bootstrapImage` value in `charts/pcns/values.yaml`, used by the database-permissions Job.
+
+Also update documentation that use the deployed image. Search the application repository and wiki for stale references to: `crunchy-postgres`, `crunchyImage`, `bootstrapImage`.
+
+For example, the inspection-cluster example in [Database Backup and Restore](Database-Backup-and-Restore) should remain synchronized with the deployed image tag.
+
+The two image values have different deployment roles: `crunchyImage` controls the PostgreSQL server deployed by the database chart, while `database.bootstrapImage` is used only by the application chart's database-permissions Job for `pg_isready` and `psql`. The application chart does not deploy a second database cluster. Keep both values synchronized so the permissions job and the database server use the same image tag.
+
+### 3. Update Helm Chart Versions and Generated Documentation
+
+When the database chart changes:
+
+1. Bump `version` in `infra/crunchydb/Chart.yaml`.
+2. Keep the current `appVersion` for an image update that remains on PostgreSQL major version.
+3. Bump the application chart `version` in `charts/pcns/Chart.yaml` as its `database.bootstrapImage` value changes.
+4. Regenerate both chart READMEs by running the `helm-docs` command in the application root. Do not edit the generated READMEs manually.
+
+### 4. Validate the Rendered Charts
+
+Update dependencies and lint the database chart:
+
+```bash
+helm dependency update ./infra/crunchydb
+helm lint ./infra/crunchydb
+```
+
+Render the chart with each environment's values file:
+
+```bash
+helm template crunchydb ./infra/crunchydb \
+  --namespace d9d78e-dev \
+  --values .github/environments/values.db.dev.yaml
+
+helm template crunchydb ./infra/crunchydb \
+  --namespace d9d78e-test \
+  --values .github/environments/values.db.test.yaml
+
+helm template crunchydb ./infra/crunchydb \
+  --namespace d9d78e-prod \
+  --values .github/environments/values.db.prod.yaml
+```
+
+Confirm that the rendered `PostgresCluster` contains the new image, the expected PostgreSQL major version, and unchanged backup and S3 configuration. Confirm that the application chart renders the same image in its database-permissions Job.
+
+### 5. Deploy in Environment Order
+
+For each environment, deploy the database before the application chart. The application deployment runs after changes are merged to `master`, while the database deployment is a separate manual `database.yaml` workflow. For a database-first rollout, push the completed change to a working branch and run the database workflow for `dev` from that branch before merging working branch to `master`.
+
+After the branch-first `dev` database deployment is healthy, merge the change and allow the application deployment workflow to deploy the published chart. Then run the manual `database.yaml` workflow for each remaining environment.
+
+**Do not** continue to the next environment until the current environment is healthy. The workflow waits for the documented database readiness gates.
+
+### 6. Verify Each Environment
+
+Check cluster, pod, and recent event status:
+
+```bash
+oc get postgrescluster crunchy -n <namespace>
+oc get pods -n <namespace>
+oc get events -n <namespace> --sort-by=.lastTimestamp
+```
+
+Confirm that the running database pods use the expected image:
+
+```bash
+oc get pods -n <namespace> \
+  -l postgres-operator.crunchydata.com/cluster=crunchy \
+  -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.spec.containers[*].image}{"\n"}{end}'
+```
+
+Also verify that:
+
+- The cluster reaches `PGBackRestReplicaCreate` and `ProxyAvailable`.
+- A new backup completes successfully.
+- Production can still access the S3 repository.
+- The inspection or PITR restore procedure can create a temporary cluster using the synchronized image tag.
+
+After the database workflow succeeds in an environment, deploy the application workflow and verify that the application connects through `crunchy-pgbouncer`, existing migrations and normal queries succeed, and the database-permissions Job uses the synchronized `database.bootstrapImage`. Complete these checks in `dev` after the merge-triggered application deployment, then in `test` and `prod` after their database and application deployment workflows.
+
+> [!NOTE]
+> If the new image fails before the PostgreSQL data files have been upgraded, revert both image references and redeploy the previous chart versions.
+>
+> If the failure is caused by the application deploying before the database change, restore the previous application chart/image references and correct the workflow ordering or automation gate before retrying. **Do not** merge the working branch first.
 
 ---
 
