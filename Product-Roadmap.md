@@ -95,9 +95,12 @@
 
 ## v0.11.0 Technical Debt, Innovation and Prototyping
 
-* [ ] Show On Hold reasons from PEACH to Navigators
+* [x] Show On Hold reasons from PEACH to Navigators
 * [X] Add Target Date to authorization status updates for Navigator case management
-* [ ] Navigation bar redesign
-* [ ] Add generic project types to PCNS (non-IDIR users - PENDING CHANGE MANAGEMENT)
+* [x] Navigation bar redesign
+* [x] Add generic project types to PCNS (non-IDIR users - PENDING CHANGE MANAGEMENT)
+
+## v0.12.0 Technical Debt, Innovation and Prototyping
+
 * [ ] Addition of more PEACH integrations
 * [ ] New features based on business requirements (update this as known)
