@@ -169,6 +169,7 @@ Invoked automatically by `push.yaml` (master commits) or `pull-request.yaml` (PR
    - Waits for `pg_isready` on `crunchy-primary:5432`.
    - Connects as `postgres` to ensure the target database exists: `CREATE DATABASE "<dbname>" OWNER "<appuser>"`.
    - Executes `GRANT ALL ON SCHEMA public TO "<appuser>"` to resolve the PostgreSQL 15+ public schema permission constraint.
+   - Sets the target database owner to `<appuser>`; this does not change ownership of existing tables or other objects imported from a logical dump. See [Logical Dump Ownership](Database-Operations#logical-dump-ownership).
 4. **Migration initContainer:** The `migrate` container invokes the Knex CLI with the production `sbin/knexfile.js`. The main container remains blocked until this step finishes.
 5. **Application start:** The API container starts and serves traffic through `crunchy-pgbouncer:5432`.
 6. **PR seed (PRs only):** Runs `npx knex seed:run --specific=dev_groups.js` to populate mock permission groups.

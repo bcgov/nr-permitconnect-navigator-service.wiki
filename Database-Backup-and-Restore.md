@@ -394,7 +394,7 @@ Once the clean historical state is identified in `crunchy-inspect`, surgically e
 #### Step 1: Forward Port to Live Primary Database
 
 ```bash
-export LOCAL_PORT_PRIMARY=15433
+export LOCAL_PORT_PRIMARY=15432
 export PRIMARY_POD=$(oc get pod -n $NAMESPACE \
   -l postgres-operator.crunchydata.com/cluster=crunchy,postgres-operator.crunchydata.com/role=master \
   -o jsonpath='{.items[0].metadata.name}')
@@ -666,16 +666,16 @@ Before scaling the application back up, connect to the primary database to verif
 export PRIMARY_POD=$(oc get pod -n $NAMESPACE \
   -l postgres-operator.crunchydata.com/cluster=crunchy,postgres-operator.crunchydata.com/role=master \
   -o jsonpath='{.items[0].metadata.name}')
-oc -n $NAMESPACE port-forward pod/$PRIMARY_POD 15433:5432
+oc -n $NAMESPACE port-forward pod/$PRIMARY_POD 15432:5432
 ```
 
-In another terminal (or using DBeaver with SSL and user `postgres`), connect to `localhost:15433`:
+In another terminal (or using DBeaver with SSL and user `postgres`), connect to `localhost:15432`:
 
 ```bash
 # Retrieve the postgres superuser password:
 export ADMIN_PASS=$(oc -n $NAMESPACE get secret crunchy-pguser-postgres -o jsonpath='{.data.password}' | base64 -d)
 
-PGPASSWORD=$ADMIN_PASS psql "host=localhost port=15433 dbname=crunchy user=postgres sslmode=require"
+PGPASSWORD=$ADMIN_PASS psql "host=localhost port=15432 dbname=crunchy user=postgres sslmode=require"
 ```
 
 Check the active timeline ID and inspect table state:
@@ -687,6 +687,8 @@ SELECT timeline_id, redo_lsn FROM pg_control_checkpoint();
 -- Verify latest records match your intended restore window:
 SELECT max(created_at), max(updated_at) FROM enquiry;
 ```
+
+Physical pgBackRest recovery preserves the database and object owners recorded in the backup. If instead you imported a **logical SQL dump** as `postgres`, check ownership separately before restarting the app; see [Logical Dump Ownership](Database-Operations#logical-dump-ownership).
 
 ---
 

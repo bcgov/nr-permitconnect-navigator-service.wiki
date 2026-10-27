@@ -11,6 +11,7 @@
   - [Local Access via Port-Forward](#local-access-via-port-forward)
     - [Connecting to a PR Database](#connecting-to-a-pr-database)
   - [Exporting and Importing Logical Dumps](#exporting-and-importing-logical-dumps)
+    - [Logical Dump Ownership](#logical-dump-ownership)
 - [Database Schema Migrations](#database-schema-migrations)
   - [In-Cluster Execution](#in-cluster-execution)
   - [Authoring New Migrations](#authoring-new-migrations)
@@ -102,8 +103,8 @@ This connection uses the `crunchy` application credentials. Do not use the `post
 export PRIMARY_DB=$(oc get pod -n $NAMESPACE \
   -l postgres-operator.crunchydata.com/cluster=crunchy,postgres-operator.crunchydata.com/role=master \
   -o jsonpath='{.items[0].metadata.name}')
-oc -n $NAMESPACE port-forward pod/$PRIMARY_DB 15433:5432
-PGPASSWORD=$ADMIN_PASS psql "host=localhost port=15433 dbname=$ADMIN_DB_NAME user=$ADMIN_USER sslmode=require"
+oc -n $NAMESPACE port-forward pod/$PRIMARY_DB 15432:5432
+PGPASSWORD=$ADMIN_PASS psql "host=localhost port=15432 dbname=$ADMIN_DB_NAME user=$ADMIN_USER sslmode=require"
 ```
 
 > [!IMPORTANT]
@@ -153,11 +154,11 @@ For local developer testing, seeding a local PostgreSQL instance, or creating ad
 
 #### 1. Export a Logical Dump from the Cluster
 
-With a primary port-forward active on `15433:5432`:
+With a primary port-forward active on `15432:5432`:
 
 ```bash
 export BACKUP_FILE=$DB_NAME-$(date +%Y%m%d).sql
-PGPASSWORD=$ADMIN_PASS pg_dump "host=localhost port=15433 dbname=$DB_NAME user=$ADMIN_USER sslmode=require" \
+PGPASSWORD=$ADMIN_PASS pg_dump "host=localhost port=15432 dbname=$DB_NAME user=$ADMIN_USER sslmode=require" \
   --no-owner \
   --no-privileges \
   > /tmp/$BACKUP_FILE
@@ -170,6 +171,40 @@ PGPASSWORD=$ADMIN_PASS pg_dump "host=localhost port=15433 dbname=$DB_NAME user=$
 ```bash
 psql -h localhost -p 5432 -U postgres -d crunchy < /tmp/$BACKUP_FILE
 ```
+
+#### Logical Dump Ownership
+
+For a logical dump imported into **PCNS's CrunchyDB cluster** via the direct primary as `postgres`, check ownership before bringing application writers back. A dump made with `--no-owner` does not restore object owners: tables, sequences, functions, and other objects *created* by the import may be owned by `postgres`. This is different from a physical pgBackRest restore, which preserves ownership from the backup.
+
+Connect as `postgres` directly to the primary, not pgBouncer. First check the **target database** (**do not** run this against a `pr-*` database, which uses `pruser`):
+
+```bash
+oc -n "$NAMESPACE" exec "$PRIMARY_POD" -c database -- \
+  psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "
+    SELECT datname, pg_get_userbyid(datdba) AS owner
+    FROM pg_database WHERE datname = 'crunchy';
+  "
+```
+
+For a full ownership inventory, use the read-only [ownership inspection query](assets/sql-scripts/database-ownership-inspection.sql) while connected to `crunchy`. Confirm which objects belong to the application before changing any owners. PostgreSQL's database owner, schema owner, and object owners are independent; `ALTER DATABASE crunchy OWNER TO crunchy` alone does not transfer tables.
+
+If a **completed import** into `crunchy` has left application objects owned by `postgres`, use the [scoped ownership transfer script](assets/sql-scripts/database-ownership-transfer.sql). Keep application writers stopped and retain a verified backup before applying ownership changes. The script prints its proposed changes by default and changes nothing until explicitly invoked with `apply=on`. Review the plan before applying: it handles the `crunchy` database and `postgres`-owned objects in `public`, `audit`, and `yars`, excluding extension members, indexes, and sequences owned by tables. It does not sweep unrelated schemas or `pr-*` databases.
+
+From the wiki repository root, with the primary port-forward running on `15432` and `$ADMIN_PASS` set as in [Retrieving Credentials](#retrieving-credentials):
+
+```bash
+PGPASSWORD=$ADMIN_PASS psql "host=localhost port=15432 dbname=crunchy user=postgres sslmode=require" \
+  -v ON_ERROR_STOP=1 -f assets/sql-scripts/database-ownership-inspection.sql
+
+PGPASSWORD=$ADMIN_PASS psql "host=localhost port=15432 dbname=crunchy user=postgres sslmode=require" \
+  -v ON_ERROR_STOP=1 -f assets/sql-scripts/database-ownership-transfer.sql
+
+# Only after inspecting and approving the printed plan:
+PGPASSWORD=$ADMIN_PASS psql "host=localhost port=15432 dbname=crunchy user=postgres sslmode=require" \
+  -v ON_ERROR_STOP=1 -v apply=on --single-transaction -f assets/sql-scripts/database-ownership-transfer.sql
+```
+
+Run the [ownership inspection query](assets/sql-scripts/database-ownership-inspection.sql) again afterward and verify the app role owns the expected objects. A later Helm install/upgrade runs the [database-permissions hook](https://github.com/bcgov/nr-permitconnect-navigator-service/blob/master/charts/pcns/templates/dbpermissions.yaml), which can correct **database** ownership and grant access to the `public` schema; it does not fix ownership of existing imported objects. For a local-only import into your workstation's PostgreSQL instance, choose the appropriate local role instead of using this cluster-specific transfer script.
 
 ---
 
