@@ -76,7 +76,6 @@ stringData:
     [global]
     repo2-s3-key=${S3_KEY}
     repo2-s3-key-secret=${S3_KEY_SECRET}
-    repo2-s3-uri-style=path
 EOF
 ```
 
@@ -232,21 +231,22 @@ Render the chart with each environment's values file:
 
 ```bash
 helm template crunchydb ./infra/crunchydb \
-  --namespace d9d78e-dev \
-  --values .github/environments/values.db.dev.yaml
-
-helm template crunchydb ./infra/crunchydb \
-  --namespace d9d78e-test \
-  --values .github/environments/values.db.test.yaml
-
-helm template crunchydb ./infra/crunchydb \
-  --namespace d9d78e-prod \
-  --values .github/environments/values.db.prod.yaml
+  --namespace d9d78e-<ENV> \
+  --values .github/environments/values.db.<ENV>.yaml |
+  oc diff -n d9d78e-<ENV> -f -
 ```
 
 Confirm that the rendered `PostgresCluster` contains the new image, the expected PostgreSQL major version, and unchanged backup and S3 configuration. Confirm that the application chart renders the same image in its database-permissions Job.
 
+> [!IMPORTANT]
+> All environment diffs will also show a change to the `generation` field and should be incremented by 1.
+>
+> Prod environment diff will show a change to the `repo2-retention-full` setting from `"365"` to `"7"`. This will be corrected back to `"365"` during the GitHub Action workflow for prod infra deployment.
+
 ### 5. Deploy in Environment Order
+
+> [!WARNING]
+> **Do NOT run standalone DB deployments.** Always follow the environment and chart order and use the GitHub action workflows to ensure proper workflow sequencing and avoid potential failures.
 
 For each environment, deploy the database before the application chart. The application deployment runs after changes are merged to `master`, while the database deployment is a separate manual `database.yaml` workflow. For a database-first rollout, push the completed change to a working branch and run the database workflow for `dev` from that branch before merging working branch to `master`.
 
