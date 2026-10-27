@@ -70,7 +70,7 @@ charts/pcns/
 | Resource / Parameter | Value | Description |
 | --- | --- | --- |
 | **PostgresCluster Name** | `crunchy` | Defined by `fullnameOverride: crunchy` |
-| **PostgreSQL Version** | 18 | `artifacts.developer.gov.bc.ca/bcgov-docker-local/crunchy-postgres:ubi9-18.1-2547` |
+| **PostgreSQL Version** | 18 | `artifacts.developer.gov.bc.ca/bcgov-docker-local/crunchy-postgres:ubi9-18.1-20260910` |
 | **High Availability (HA)** | 2 replicas | `instances.name: ha`, pods named `crunchy-ha-<hash>-<index>` |
 | **Connection Pooler** | pgBouncer (2 replicas) | Service `crunchy-pgbouncer:5432` |
 | **Primary / Direct Endpoint** | Direct PostgreSQL primary | Service `crunchy-primary:5432` |

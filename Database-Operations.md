@@ -168,7 +168,7 @@ PGPASSWORD=$ADMIN_PASS pg_dump "host=localhost port=15433 dbname=$DB_NAME user=$
 #### 2. Import into a Local Development Database
 
 ```bash
-psql -h localhost -p 5432 -U crunchy -d crunchy < /tmp/$BACKUP_FILE
+psql -h localhost -p 5432 -U postgres -d crunchy < /tmp/$BACKUP_FILE
 ```
 
 ---

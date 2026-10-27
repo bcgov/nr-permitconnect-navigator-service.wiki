@@ -275,7 +275,7 @@ metadata:
   name: crunchy-inspect
 spec:
   openshift: true
-  image: artifacts.developer.gov.bc.ca/bcgov-docker-local/crunchy-postgres:ubi9-18.1-2547
+  image: artifacts.developer.gov.bc.ca/bcgov-docker-local/crunchy-postgres:ubi9-18.1-20260910
   postgresVersion: 18
   instances:
     - name: inspect
