@@ -43,18 +43,7 @@ Before the first database deployment, configure S3 credentials in production and
 
 Create the `s3-pgbackrest` secret in the production namespace.
 
-**Retrieve S3 credentials from existing object storage.** Bucket credentials are account-scoped (not folder-scoped), so you can copy the existing credentials from the object storage secret in the target namespace.
-
-```bash
-export NAMESPACE=<YOURPRODNAMESPACE>
-export OBJECTSTORAGE_SECRET=<APP_OBJECTSTORAGE_SECRET_NAME>
-
-# access-key-id
-oc get secret $OBJECTSTORAGE_SECRET -n $NAMESPACE -o jsonpath='{.data.username}' | base64 -d
-
-# secret-access-key
-oc get secret $OBJECTSTORAGE_SECRET -n $NAMESPACE -o jsonpath='{.data.password}' | base64 -d
-```
+**Retrieve S3 credentials from existing s3 bucket object storage.**
 
 **Create the `s3-pgbackrest` secret.** The secret must contain a single key named `s3.conf` formatted as an INI file:
 
