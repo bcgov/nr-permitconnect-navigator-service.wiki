@@ -260,15 +260,15 @@ After the branch-first `dev` database deployment is healthy, merge the change an
 Check cluster, pod, and recent event status:
 
 ```bash
-oc get postgrescluster crunchy -n <namespace>
-oc get pods -n <namespace>
-oc get events -n <namespace> --sort-by=.lastTimestamp
+oc get postgrescluster crunchy -n $NAMESPACE
+oc get pods -n $NAMESPACE
+oc get events -n $NAMESPACE --sort-by=.lastTimestamp
 ```
 
 Confirm that the running database pods use the expected image:
 
 ```bash
-oc get pods -n <namespace> \
+oc get pods -n $NAMESPACE \
   -l postgres-operator.crunchydata.com/cluster=crunchy \
   -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.spec.containers[*].image}{"\n"}{end}'
 ```
