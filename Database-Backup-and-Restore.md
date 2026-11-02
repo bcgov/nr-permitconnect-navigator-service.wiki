@@ -61,7 +61,7 @@ flowchart LR
 | **Dev** | `repo1` (PVC) | `netapp-file-backup` (2Gi) | `0 8 * * *` (08:00 UTC) | `0 0,12,20 * * *` | 7 count |
 | **Test** | `repo1` (PVC) | `netapp-file-backup` (2Gi) | `0 8 * * *` | `0 0,12,20 * * *` | 7 count |
 | **Prod** | `repo1` (PVC) | `netapp-file-backup` (3Gi) | `0 9 * * *` (09:00 UTC) | `0 1,13,21 * * *` | 7 count |
-| **Prod** | `repo2` (S3) | `pcnspr` (`/padprd`) | `0 9 * * *` | `0 1,13,21 * * *` | 365 count (Full) |
+| **Prod** | `repo2` (S3) | `padprd` (`/crunchy`) | `0 9 * * *` | `0 1,13,21 * * *` | 365 count (Full) |
 
 > [!NOTE]
 > The upstream `crunchy-postgres` subchart writes one retention value across both repositories. The `database.yaml` workflow applies a post-deployment patch that sets `repo2-retention-full: "365"`, retaining daily S3 full backups for one year without filling the local NetApp PVC.
